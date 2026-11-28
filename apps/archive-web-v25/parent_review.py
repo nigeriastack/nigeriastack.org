@@ -17,6 +17,8 @@ from review_data import ATLAS_SOURCE, CHARTER, GAP_LABELS, GUIDES, LEDGER_SOURCE
 
 GITHUB_ORG = 'https://github.com/nigeriastack'
 SPECIFICATION_REPO = GITHUB_ORG + '/protocol-specifications'
+CONTRIBUTION_ISSUES = GITHUB_ORG + '/nigeriastack.org/issues'
+CONTRIBUTION_TYPES = {'proposal': 'Proposal', 'erratum': 'Correction', 'concern': 'Public concern'}
 NUMBERING = re.compile(r'^\s*\d+\.(?:\d+(?:\.\d+)*)?\.?\s*')
 TASK_TOPICS = tuple(dict.fromkeys(row[1] for row in GUIDES.values()))
 REVIEW_ASSETS = ('tokens.css', 'review.css', 'review.mjs')
@@ -193,6 +195,7 @@ def conformance():
 def group_record(model, identifier, group):
     actions = [('proposal', 'Draft a proposal'), ('erratum', 'Draft a correction'), ('concern', 'Draft a concern')]
     draft = links((f'/governance?{urlencode({"group": identifier, "task": key})}#contribute', label) for key, label in actions)
+    issue = CONTRIBUTION_ISSUES + '/new?' + urlencode({'title': f'{identifier.upper()} — '})
     specs = []
     for rfc in group['rfcs']:
         joint = ' (joint review)' if rfc == 'NS-RFC-014' and identifier == 'wg-03' else ''
@@ -200,7 +203,8 @@ def group_record(model, identifier, group):
     return (f'<details class="working-group" id="{identifier}" data-working-group>'
             f'<summary>{escape(group["title"])}</summary>{paragraph(group["remit"])}{paragraph(group["examples"])}'
             f'<ul class="link-list">{"".join(specs)}</ul>{paragraph(CONTRIBUTION_COPY["evidence_unavailable"])}'
-            f'<p>{link(CHARTER + "#5-multi-stakeholder-governance--the-6-standards-working-groups", "Read the charter remit")}</p>{draft}</details>')
+            f'<p>{link(CHARTER + "#5-multi-stakeholder-governance--the-6-standards-working-groups", "Read the charter remit")}</p>{draft}'
+            f'<p>{link(issue, "Open a public GitHub issue for this group", " data-group-intake rel=\"noreferrer\"")}</p></details>')
 
 
 def draft_form():
@@ -208,7 +212,9 @@ def draft_form():
              ('expected', 'Expected change'), ('example', 'Example with sample data'), ('disclosure', 'Relevant interests to disclose')]
     textareas = ''.join(f'<label>{label}<textarea rows="2" maxlength="2000" name="{field}"{" required" if field == "problem" else ""}></textarea></label>' for field, label in names)
     groups = native_select('group', 'Working Group', [(key, row['title']) for key, row in WORKING_GROUPS.items()], 'Choose a group')
-    tasks = native_select('task', 'Type of contribution', [('proposal', 'Proposal'), ('erratum', 'Correction'), ('concern', 'Concern')], 'Choose a type')
+    tasks = native_select('task', 'Type of contribution', CONTRIBUTION_TYPES.items(), 'Choose a type')
+    issue = link(CONTRIBUTION_ISSUES + '/new', 'Open public issue on GitHub',
+                 ' data-open-intake aria-describedby="intake-steps" target="_blank" rel="noopener noreferrer"')
     return f'''<form data-proposal-draft method="dialog" class="tool draft-form" aria-label="Prepare a local draft">
 {paragraph(CONTRIBUTION_COPY['availability'])}{paragraph(CONTRIBUTION_COPY['instructions'])}
 <div class="filter-fields">{groups}{tasks}{input_field('rfc', 'RFC identifier, if applicable')}{input_field('revision', 'Source revision, if known')}</div>
@@ -216,7 +222,9 @@ def draft_form():
 <div class="form-actions"><button type="submit">Prepare draft</button><button type="button" data-copy-draft>Copy draft</button>
 <button type="button" data-download-draft>Download draft</button></div>
 <label>Local draft<textarea data-draft-output rows="6" readonly></textarea></label><p role="status" data-draft-status></p>
-<noscript><p>Preparing a draft uses JavaScript. Use the checklist above to prepare a draft offline.</p></noscript></form>'''
+<p id="intake-steps">Copy your draft, open the public GitHub form in a new tab, then paste and review it before submitting. Keep the issue link to follow replies.</p>
+<p>{issue} · {link(CONTRIBUTION_ISSUES, 'Browse existing issues')}</p>
+<noscript><p>Use the checklist to write your contribution in the GitHub form.</p></noscript></form>'''
 
 
 FAQ_TOPICS = {

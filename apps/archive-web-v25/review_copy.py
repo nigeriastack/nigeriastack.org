@@ -230,11 +230,11 @@ WORKING_GROUPS = {
 }
 
 CONTRIBUTION_COPY = {
-    "availability": "You can prepare a local draft. A verified submission channel is unavailable.",
+    "availability": "Send a proposal, correction or public concern through NigeriaStack’s GitHub issues. A GitHub account is required to post.",
     "instructions": "Say what happened, who is affected and what should change. For a specification, include the RFC, revision and relevant clause. Disclose any interests that could affect your proposal.",
     "action": "Download draft",
     "success": "Draft downloaded. It has not been submitted.",
-    "disclosure": "Use sample data. Keep personal, customer and payment details out of your draft.",
+    "disclosure": "GitHub issues are public. Use sample data and public references. Keep personal, customer, payment and confidential details out of your contribution.",
     "evidence_unavailable": "A public decision record for this group has not been verified.",
 }
 

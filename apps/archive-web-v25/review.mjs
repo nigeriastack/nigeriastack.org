@@ -17,6 +17,7 @@ const draftFields = {
 const pageSize = 12;
 const maximumQueryLength = 120;
 const maximumReturnLength = 768;
+const contributionTypes = new Map([['proposal', 'Proposal'], ['erratum', 'Correction'], ['concern', 'Public concern']]);
 const collator = new Intl.Collator('en-NG', { numeric: true, sensitivity: 'base' });
 const pendingIndexes = new Map();
 
@@ -500,6 +501,13 @@ function connectDisclosures() {
   openTarget();
 }
 
+export function contributionURL(group, task) {
+  const url = new URL('https://github.com/nigeriastack/nigeriastack.org/issues/new');
+  const context = [/^wg-0[1-6]$/u.test(group) ? group.toUpperCase() : '', contributionTypes.get(task)].filter(Boolean);
+  if (context.length) url.searchParams.set('title', `${context.join(' — ')}: `);
+  return url.href;
+}
+
 function connectDraft(form) {
   const params = new URLSearchParams(location.search);
   for (const name of ['group', 'task', 'rfc', 'revision']) {
@@ -509,6 +517,13 @@ function connectDraft(form) {
   const status = form.querySelector('[data-draft-status]');
   const copy = form.querySelector('[data-copy-draft]');
   const download = form.querySelector('[data-download-draft]');
+  const intake = form.querySelector('[data-open-intake]');
+
+  function syncIntake() {
+    if (intake) intake.href = contributionURL(form.elements.namedItem('group').value, form.elements.namedItem('task').value);
+  }
+  syncIntake();
+  form.addEventListener('change', syncIntake);
 
   function update() {
     const data = new FormData(form);
@@ -532,7 +547,7 @@ function connectDraft(form) {
   form.addEventListener('submit', event => {
     event.preventDefault();
     update();
-    say('Local draft prepared. You can copy or download it.');
+    say('Draft prepared. Copy it and open the public GitHub form when you are ready to submit.');
   });
   form.addEventListener('input', () => {
     if (output && !output.hidden) output.hidden = true;

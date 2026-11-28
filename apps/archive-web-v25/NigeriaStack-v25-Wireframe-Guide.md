@@ -10,7 +10,7 @@ Extract the wireframe archive to open the seven entry pages below or find any ad
 | [Specifications](wireframes/rfcs/index.md) | Use an exact ID or browse by topic, lifecycle and track, then inspect the requirement with its source. | [Safe workflow retry](wireframes/rfcs/NS-RFC-003/index.md) or [Municipal specification](wireframes/rfcs/NS-RFC-014/index.md) |
 | [Conformance](wireframes/conformance/index.md) | Run a browser-local synthetic digest comparison and inspect an unsigned result. | The result and receipt controls stay within the Conformance page. |
 | [Atlas](wireframes/atlas/index.md) | Search council identities or browse jurisdiction readiness by name. | [Council directory](wireframes/atlas/lga-774/index.md), [AMAC](wireframes/atlas/lga-774/FC/FC-AC-02/index.md), [State and FCT directory](wireframes/atlas/states/index.md) or [FCT readiness](wireframes/atlas/states/FC/index.md) |
-| [Governance](wireframes/governance/index.md) | Read the charter and safeguards, find a Working Group, prepare a local draft or open an answer. | Group records, the draft form and FAQs are addressable sections within Governance. |
+| [Governance](wireframes/governance/index.md) | Read the charter and safeguards, find a Working Group, prepare and submit a public contribution or open an answer. | Group records, the draft form and FAQs are addressable sections within Governance. |
 
 ## How the page paths work
 
@@ -41,14 +41,14 @@ A list result names the destination and its evidence status. A shared record lin
                                   |
                     [ Individual group record ]
                     /                         \
-[ Remit, references, decision status ]  [ Prepare draft ]
+[ Remit, references, decision status ]  [ Prepare contribution ]
                                               |
                        [ Proposal | Erratum | Concern ]
                                               |
-                            [ Copy draft ] [ Download draft ]
+                            [ Copy draft ] [ Open public GitHub issue ]
 ```
 
-Record links use the six individually addressable Working Group anchors. Contribution links carry the named group to the existing contribution section. The draft screen states the absence of a verified submission channel. When a FAQ or group is opened through a shared anchor, expand the target in place and focus its label. Retain the distinction between the four archive inventory fragments and the six added group anchors.
+Record links use the six individually addressable Working Group anchors. Contribution links carry the named group to the existing contribution section. The contribution screen identifies the public GitHub destination and explains when the visitor is posting publicly. The group and contribution type carry through to the issue title. The visitor reviews and posts the contribution on GitHub. When a FAQ or group is opened through a shared anchor, expand the target in place and focus its label. Retain the distinction between the four archive inventory fragments and the six added group anchors.
 
 ## Visual and interaction notes
 

@@ -7,12 +7,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from urllib.parse import parse_qs, urlsplit
 
 from lxml import html
 
-from parent_review import GITHUB_ORG, SPECIFICATION_REPO
+from parent_review import CONTRIBUTION_ISSUES, CONTRIBUTION_TYPES, GITHUB_ORG, SPECIFICATION_REPO
 from governed_copy import ANSWERS, ENTITY_GRAPH, FAQS, ROOT_METADATA
-from review_copy import GUIDE_COPY, PARENT_COPY
+from review_copy import GUIDE_COPY, PARENT_COPY, WORKING_GROUPS
 
 DECORATIVE = re.compile(r'[✓☑]')
 NOTICE = 'Open Standards & Non-Impersonation Notice'
@@ -122,6 +123,20 @@ def verify_copy(directory, receipt):
                    [(item['name'], item['acceptedAnswer']['text']) for item in items] == from_source == visible_answers,
                    'Governance FAQ source, disclosures and JSON-LD differ')
             observed['faqPairs'] += len(items)
+            composer = CONTRIBUTION_ISSUES + '/new'
+            verify(main.xpath('.//*[@data-open-intake]/@href') == [composer], 'Missing public submission handoff')
+            groups = main.xpath('.//details[@data-working-group]')
+            verify({node.get('id') for node in groups} == set(WORKING_GROUPS), 'Working Group intake coverage changed')
+            for group in groups:
+                identity = group.get('id')
+                intake, = group.xpath('.//*[@data-group-intake]/@href')
+                verify(intake.split('?', 1)[0] == composer and
+                       parse_qs(urlsplit(intake).query) == {'title': [identity.upper() + ' — ']},
+                       f'Wrong public submission destination: {identity}')
+                flows = [parse_qs(urlsplit(path).query) for path in group.xpath('.//a[contains(@href,"#contribute")]/@href')]
+                expected = [{'group': [identity], 'task': [task]} for task in CONTRIBUTION_TYPES]
+                verify(flows == expected, f'Working Group contribution choices changed: {identity}')
+                observed['workingGroupContributionRoutes'] += len(flows)
         primary = ' '.join(main.xpath('.//text()[not(ancestor::details[not(@open)]) and not(ancestor::*[@hidden])]'))
         details = [normalized(node) for node in main.xpath('.//details[not(@open) and not(ancestor::details[not(@open)])]')]
         rows.append((route, title, description, normalized(heading), normalized(lead), ' '.join(primary.split()), '\n\n'.join(details)))
