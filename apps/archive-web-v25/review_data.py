@@ -10,11 +10,15 @@ import unicodedata
 APP = Path(__file__).resolve().parent
 REPOSITORY = APP.parents[1]
 CONTENT = REPOSITORY / 'content'
-PROTOCOL_SOURCE = 'https://github.com/nigeriastack/protocol-specifications'
-PROTOCOL_REVISION = 'cf1dbcb84b8768a19e7ea5464fb9d97882d045d8'
-ATLAS_SOURCE = 'https://github.com/nigeriastack/subnational-readiness-atlas/blob/main'
-LEDGER_SOURCE = 'https://github.com/nigeriastack/industry-capability-ledger/blob/main/taxonomy/master-32-industry-matrix.json'
-CHARTER = 'https://github.com/nigeriastack/nigeriastack.org/blob/main/docs/governance/NIGERIA_STACK_INSTITUTIONAL_CHARTER.md'
+# The public website repository contains byte-identical copies of these
+# reviewed records. Use that immutable revision for links visible to visitors.
+PUBLIC_SOURCE = 'https://github.com/nigeriastack/nigeriastack.org'
+PUBLIC_SOURCE_REVISION = '3269c867717b6272246ddc5f4c65630ec281a1e8'
+SOURCE_BLOB_ROOT = f'{PUBLIC_SOURCE}/blob/{PUBLIC_SOURCE_REVISION}'
+SPECIFICATION_REPO = f'{PUBLIC_SOURCE}/tree/{PUBLIC_SOURCE_REVISION}/specs/rfcs'
+ATLAS_SOURCE = f'{SOURCE_BLOB_ROOT}/content/atlas'
+LEDGER_SOURCE = f'{SOURCE_BLOB_ROOT}/content/taxonomy/master-32-industry-matrix.json'
+CHARTER = f'{SOURCE_BLOB_ROOT}/docs/governance/NIGERIA_STACK_INSTITUTIONAL_CHARTER.md'
 
 RFC_TITLES = (
     'The Hourglass reference model', 'Confluence signed asynchronous transport',
@@ -86,7 +90,7 @@ def read_rfc_sources():
             raise ValueError(f'Working Group needs review for {identifier}')
         result[identifier] = dict(title=RFC_TITLES[position], summary=RFC_SUMMARIES[position],
                                   group='wg-' + RFC_GROUPS[position], blob=fingerprint,
-                                  url=f'{PROTOCOL_SOURCE}/blob/{PROTOCOL_REVISION}/rfcs/{binding["file"]}',
+                                  url=f'{SOURCE_BLOB_ROOT}/specs/rfcs/{binding["file"]}',
                                   markdown=markdown)
     return result
 

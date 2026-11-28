@@ -34,6 +34,8 @@ python apps/archive-web-v25/verify_package.py /path/to/site.tar.gz /path/to/rece
 
 Add `--review` to build the approved 955-URL design candidate from the same immutable archive and corrected route index. The current archive-only mode remains available for provenance comparisons. The successor applies the 26 November corrective decisions and the footer placement instruction.
 
+Visitor-facing source links use the public website repository at `3269c867717b6272246ddc5f4c65630ec281a1e8`. Its fourteen RFC files match the verified primary blobs from the specialist repository at `cf1dbcb84b8768a19e7ea5464fb9d97882d045d8`. The linked industry ledger, Atlas datasets and institutional charter also match the local source files byte for byte.
+
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python apps/archive-web-v25/build.py \
   /path/to/NigeriaStack-Master-Webcopy-934-Routes.zip \

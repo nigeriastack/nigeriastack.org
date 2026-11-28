@@ -13,10 +13,9 @@ from review_copy import (ATLAS_TASKS, CHECK_COPY, CONTRIBUTION_COPY,
                          GUIDE_COPY, HEADING_COPY, HOME_TASKS, PARENT_COPY,
                          PARENT_RETURN_LABELS, RFC_STATUS_COPY, SECTION_COPY,
                          SECONDARY_COPY, WORKING_GROUPS)
-from review_data import ATLAS_SOURCE, CHARTER, GAP_LABELS, GUIDES, LEDGER_SOURCE
+from review_data import ATLAS_SOURCE, CHARTER, GAP_LABELS, GUIDES, LEDGER_SOURCE, SPECIFICATION_REPO
 
 GITHUB_ORG = 'https://github.com/nigeriastack'
-SPECIFICATION_REPO = GITHUB_ORG + '/protocol-specifications'
 CONTRIBUTION_ISSUES = GITHUB_ORG + '/nigeriastack.org/issues'
 CONTRIBUTION_TYPES = {'proposal': 'Proposal', 'erratum': 'Correction', 'concern': 'Public concern'}
 NUMBERING = re.compile(r'^\s*\d+\.(?:\d+(?:\.\d+)*)?\.?\s*')
@@ -507,7 +506,7 @@ def state_record(route, archive, model):
     sections = [('Directory record', paragraph(f'{record["zone"]}. Administrative seat: {record["capital"]}. Council records: {record["lgaCount"]}.')),
                 ('Service readiness', f'<dl class="fact-list">{values}</dl>' + paragraph(f'Reviewed {next(iter(provenance.values()))["reviewedOn"]}. The atlas has no qualifying observations for these dimensions.')),
                 ('Councils in this jurisdiction', f'<p>{link(f"/atlas/lga-774?jurisdiction={code}", "Browse and filter councils")}</p>' + links((url, model.councils[url]['name']) for url in model.councils_by_state[code])),
-                ('Source', links([(ATLAS_SOURCE + '/states/subnational-36states-fct-atlas.json', 'Read the state and FCT evidence')]))]
+                ('Source', links([(ATLAS_SOURCE + '/subnational-36states-fct-atlas.json', 'Read the state and FCT evidence')]))]
     return record['stateName'], f'Find councils in {record["stateName"]} and see the dimensions tracked in the readiness assessment.', child_sections(archive, sections), {
         'kind': 'states', 'id': code, 'jurisdiction': code, 'aliases': [record['zone']], 'status': 'Not yet assessed',
         'dimension': list(model.dimensions),
@@ -530,7 +529,7 @@ def council_record(route, archive, model):
                  + f'<p>{link(f"/atlas/states/{code}", jurisdiction)}</p>' + (links(sources) if sources else '')),
                 ('Proposed municipal workflows', links([('/protocols/lga-governance-stack', 'Browse municipal workflows'), ('/rfcs/NS-RFC-014', 'Read the municipal specification')])),
                 ('Service availability', paragraph('The Atlas has not assessed local services. Ask the responsible authority which services are available.')
-                 + f'<p>{link(ATLAS_SOURCE + "/lga-774/lga-774-constitutional-registry.json", "Read the council registry")}</p>')]
+                 + f'<p>{link(ATLAS_SOURCE + "/lga-774-constitutional-registry.json", "Read the council registry")}</p>')]
     return title, f'Council directory entry in {jurisdiction}.', child_sections(archive, sections), {
         'kind': 'councils', 'id': record['code'], 'jurisdiction': code, 'place': jurisdiction, 'aliases': record['aliases'] + [jurisdiction], 'status': 'Directory record',
         'meta': {'title': f'{title} in {jurisdiction} | NigeriaStack Atlas',
@@ -563,7 +562,7 @@ def module_record(route, archive, model):
     sections = [('Proposed workflow', paragraph(action)),
                 ('Authority and service availability', paragraph('Implementation and service availability are unassessed. Confirm the competent authority, access channels and any service fees before use.')),
                 ('Specifications and directory', record_links(model, ('NS-RFC-014', 'NS-RFC-004'))
-                 + links([('/atlas/lga-774', 'Find a council'), ('/governance#wg-05', 'Find the Working Group'), (ATLAS_SOURCE + '/lga-774/lga-14-service-modules-spec.json', 'Read the module source')]))]
+                 + links([('/atlas/lga-774', 'Find a council'), ('/governance#wg-05', 'Find the Working Group'), (ATLAS_SOURCE + '/lga-14-service-modules-spec.json', 'Read the module source')]))]
     return title, f'{record["canonicalName"]}. A proposed municipal workflow for the institutions responsible for this service.', child_sections(archive, sections), {
         'kind': 'municipal', 'id': identifier, 'status': 'Research proposal', 'aliases': [record['canonicalName']],
     }
