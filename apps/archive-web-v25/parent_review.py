@@ -124,16 +124,20 @@ def industries(model):
     return collection('industries', 'Filter industries', fields, table=True, export=True, filters=filters) + browse(directory, 'Browse all industries')
 
 
+def municipal_selector(model):
+    options = ''.join(f'<option value="{row["moduleId"]}" data-module-route="{route}">{escape(row["canonicalName"])}</option>'
+                      for route, row in model.modules.items())
+    return f'<label>Choose a municipal workflow<select name="id"><option value="">All workflows</option>{options}</select></label>'
+
+
 def protocols(model):
     fields = input_field('q', 'Search guides', 'Safe retry') + native_select('topic', 'What do you need to do?', [(value, value) for value in TASK_TOPICS], 'Any task')
     directory = [(route, GUIDE_COPY[route]['h1']) for route in GUIDES]
-    modules = [(row['moduleId'], row['canonicalName']) for row in model.modules.values()]
     municipal = '/protocols/lga-governance-stack'
     return (collection('guides', 'Find a protocol guide', fields) + browse(directory, 'Browse all protocol guides')
             + f'<section class="record-section" aria-label="Municipal integration">'
-            + f'<form class="tool" action="{municipal}/" method="get">'
-            + native_select('id', 'Choose a municipal workflow', modules, 'All workflows')
-            + '<button type="submit">Show workflow</button></form>'
+            + f'<form class="tool" action="{municipal}/" method="get" data-workflow-select>'
+            + municipal_selector(model) + '<button type="submit">Show workflow</button></form>'
             + links([(municipal, 'Browse municipal workflows'), ('/atlas/lga-774', 'Find a council'),
                      ('/rfcs/NS-RFC-014', 'View implementation requirements')]) + '</section>')
 
@@ -584,7 +588,8 @@ def secondary(route, archive, model):
         output = atlas_tools(model, 'states' if route.endswith('/states') else 'councils')
     else:
         directory = [(path, MODULE_DETAILS[int(item['moduleId'][4:]) - 1][0]) for path, item in model.modules.items()]
-        output = collection('municipal', 'Find a municipal workflow', input_field('q', 'Task or module name')) + browse(directory, 'Browse all municipal workflows')
+        fields = input_field('q', 'Task or module name') + municipal_selector(model)
+        output = collection('municipal', 'Find a municipal workflow', fields) + browse(directory, 'Browse all municipal workflows')
         output += f'<p>{rfc_link(model, "NS-RFC-014")}</p>' + links([('/atlas/lga-774', 'Find a council'), ('/governance#wg-05', 'Find the Working Group')])
         params['kind'] = 'guides'
     return copy['h1'], copy['lead'], output + archive_outline(route, archive, model), {**params, 'meta': copy}

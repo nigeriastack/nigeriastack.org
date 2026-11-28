@@ -561,6 +561,13 @@ function connectDraft(form) {
 if (typeof document !== 'undefined') {
   document.querySelectorAll('form[data-collection]').forEach(connectCollection);
   document.querySelectorAll('form[data-proposal-draft]').forEach(connectDraft);
+  const workflow = document.querySelector('form[data-workflow-select]');
+  workflow?.addEventListener('submit', event => {
+    const route = workflow.elements.namedItem('id').selectedOptions[0]?.dataset.moduleRoute;
+    if (!route) return;
+    event.preventDefault();
+    location.assign(directoryHref(route));
+  });
   connectReturnLinks();
   connectDisclosures();
 }
