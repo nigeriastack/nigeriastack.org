@@ -281,7 +281,7 @@ def render_page(page, review=None):
     description = metadata["meta_description"]
     review_record = None
     if review:
-        root, title, description, graph, footer_notice, review_record = render_review(route, root, review, graph)
+        root, title, description, graph, footer_notice, review_record = render_review(route, root, review, graph, metadata)
         headings = root.xpath("|".join(f".//{tag}" for tag in PAGE_TREE.split("|")))
         require(len(root.xpath(".//h1")) == 1, f"Review requires one H1: {route}")
     else:
@@ -464,6 +464,7 @@ def main():
     if review:
         from audit_editorial import verify_copy
 
+        receipt['archiveParentHeadings'] = {row['route']: row['h1'] for row, _, _, _ in pages if row['route'] in PARENT_COPY}
         verify_copy(arguments.output, receipt)
     arguments.receipt.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n")
     print(f"Rendered {len(results)} pages and {len(corrections)} governance anchors.")

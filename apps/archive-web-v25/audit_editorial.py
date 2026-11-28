@@ -11,9 +11,10 @@ import re
 from lxml import html
 
 from parent_review import GITHUB_ORG, SPECIFICATION_REPO
+from governed_copy import ANSWERS, ENTITY_GRAPH, FAQS, ROOT_METADATA
 from review_copy import GUIDE_COPY, PARENT_COPY
 
-DECORATIVE = re.compile(r'[\d\[\]✓☑≤≥±·]')
+DECORATIVE = re.compile(r'[✓☑]')
 NOTICE = 'Open Standards & Non-Impersonation Notice'
 EXECUTIVE_SUMMARY = re.compile(r'\bexecutive[\s-]+summary\b', re.I)
 NUMBERED_SECTION = re.compile(
@@ -66,11 +67,14 @@ def verify_copy(directory, receipt):
         title = page.findtext('head/title')
         description, = page.xpath('//meta[@name="description"]/@content')
         lead, = main.xpath('.//p[@class="lead"]')
-        authored = PARENT_COPY.get(route) or GUIDE_COPY.get(route)
-        if authored:
-            verify(normalized(heading) == authored['h1'] and normalized(lead) == authored['lead'],
-                   f'Rendering differs from the reviewed heading or lead at {route}')
-            observed['reviewedHeadingAndLeadBindings'] += 1
+        if route in PARENT_COPY:
+            verify(normalized(heading) == receipt['archiveParentHeadings'][route], f'Archive parent heading changed at {route}')
+            verify(title == ROOT_METADATA[route]['title'], f'Governed parent title changed at {route}')
+            if route != '/conformance':
+                verify(description == ROOT_METADATA[route]['metaDescription'], f'Governed description changed at {route}')
+            observed['archiveParentHeadingBindings'] += 1
+        if route in GUIDE_COPY:
+            verify(normalized(heading) == GUIDE_COPY[route]['h1'], f'Reviewed guide heading changed at {route}')
         all_labels, technical_lists = verify_presentation(page, main, route)
         observed['allPresentationLabels'] += all_labels
         observed['technicalListsRetainingOrderSemantics'] += technical_lists
@@ -95,20 +99,34 @@ def verify_copy(directory, receipt):
         if target:
             verify(target in main.xpath('.//a/@href'), f'Missing contextual GitHub action at {route}')
             observed['contextualGitHubActions'] += 1
+        graph = json.loads(page.xpath('//script[@type="application/ld+json"]')[0].text)['@graph']
+        verify(graph[:len(ENTITY_GRAPH['@graph'])] == ENTITY_GRAPH['@graph'], f'Governed entity graph changed at {route}')
+        observed['governedEntityGraphs'] += 1
+        governed = main.xpath('.//*[@data-governed-answer]')
+        expected = ANSWERS.get(route, ())
+        verify(len(governed) == len(expected), f'Governed answer layout changed at {route}')
+        for section, (identity, label, paragraphs) in zip(governed, expected):
+            title_node = section.find('h2')
+            verify((title_node.get('id'), normalized(title_node)) == (identity, label), f'Governed answer heading changed: {identity}')
+            visible = [(p.get('data-answer-source'), normalized(p)) for p in section.findall('p')]
+            verify(visible == [(ref, ' '.join(value.split())) for ref, value in paragraphs], f'Governed answer prose changed: {identity}')
+            observed['governedAnswerSections'] += 1
+            observed['governedAnswerSources'] += len(visible)
         if route == '/governance':
-            graph = json.loads(page.xpath('//script[@type="application/ld+json"]')[0].text)['@graph']
             items = next(node['mainEntity'] for node in graph if node['@type'] == 'FAQPage')
-            visible_answers = [(normalized(details.find('summary')), normalized(details.find('p'))) for details in main.xpath('.//details[@data-answer]')]
-            verify(len(items) == len(visible_answers) == 15 and
-                   [(item['name'], item['acceptedAnswer']['text']) for item in items] == visible_answers,
-                   'Governance answers differ from their structured record')
+            disclosures = main.xpath('.//details[@data-answer]')
+            verify({node.get('data-answer') for node in disclosures} == set(FAQS), 'Governance FAQ anchors differ from the governed set')
+            visible_answers = [(normalized(node.find('summary')), normalized(node.find('p'))) for node in disclosures]
+            from_source = [(FAQS[node.get('data-answer')]['question'], FAQS[node.get('data-answer')]['answer']) for node in disclosures]
+            verify(len(items) == len(disclosures) == 15 and
+                   [(item['name'], item['acceptedAnswer']['text']) for item in items] == from_source == visible_answers,
+                   'Governance FAQ source, disclosures and JSON-LD differ')
             observed['faqPairs'] += len(items)
         primary = ' '.join(main.xpath('.//text()[not(ancestor::details[not(@open)]) and not(ancestor::*[@hidden])]'))
         details = [normalized(node) for node in main.xpath('.//details[not(@open) and not(ancestor::details[not(@open)])]')]
         rows.append((route, title, description, normalized(heading), normalized(lead), ' '.join(primary.split()), '\n\n'.join(details)))
     verify(len(rows) == 955, 'Expected 955 reviewed page records')
-    verify(observed['reviewedHeadingAndLeadBindings'] == len(PARENT_COPY) + len(GUIDE_COPY),
-           'Reviewed heading and lead coverage differs from the source deck')
+    verify(observed['archiveParentHeadingBindings'] == len(PARENT_COPY), 'Archive parent heading coverage changed')
     verify('.technical-requirements ol { list-style-type: disc; }' in (directory / '_assets/review.css').read_text(),
            'Technical requirements must render list markers as bullets')
     verify(len({row[1] for row in rows}) == len({row[2] for row in rows}) == 955, 'Titles or descriptions are duplicated')

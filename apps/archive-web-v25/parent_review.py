@@ -8,7 +8,8 @@ from urllib.parse import urlencode
 
 from lxml import html
 
-from review_copy import (ATLAS_TASKS, CHECK_COPY, CONTRIBUTION_COPY, FAQ_ANSWERS,
+from governed_copy import ENTITY_GRAPH, FAQS, ROOT_METADATA, render_answers
+from review_copy import (ATLAS_TASKS, CHECK_COPY, CONTRIBUTION_COPY,
                          GUIDE_COPY, HEADING_COPY, HOME_TASKS, PARENT_COPY,
                          PARENT_RETURN_LABELS, RFC_STATUS_COPY, SECTION_COPY,
                          SECONDARY_COPY, WORKING_GROUPS)
@@ -101,11 +102,13 @@ def home(model):
         ('Trusted records', '/protocols/sure-evidence'), ('Public institution systems', '/governance#charter'),
         ('Offline operations', '/protocols/kioskbase-registries'),
     )
-    layers = ''.join(f'<li>{link(url, label)}</li>' for label, url in architecture)
+    layers = ''.join(f'<li><details><summary>{escape(label)}</summary>{link(url, "Find the relevant standards")}</details></li>'
+                     for label, url in architecture)
     return ('<div class="home-composition">' + task_nav(tasks, 'Choose a task')
             + f'<section class="architecture" aria-label="How systems connect"><p class="panel-title">How systems connect</p><ul>{layers}</ul>'
               f'<p>{rfc_link(model, "NS-RFC-001")}</p></section></div>'
-            + f'<p class="source-action">{link(GITHUB_ORG, "Browse NigeriaStack on GitHub")}</p>')
+            + links([('/governance#preservation-of-statutory-custody--authority', 'Who owns the records?'),
+                     ('/conformance#RAG-H2-14', 'View published test evidence'), (GITHUB_ORG, 'Browse NigeriaStack on GitHub')]))
 
 
 def industries(model):
@@ -124,14 +127,22 @@ def industries(model):
 def protocols(model):
     fields = input_field('q', 'Search guides', 'Safe retry') + native_select('topic', 'What do you need to do?', [(value, value) for value in TASK_TOPICS], 'Any task')
     directory = [(route, GUIDE_COPY[route]['h1']) for route in GUIDES]
+    modules = [(row['moduleId'], row['canonicalName']) for row in model.modules.values()]
+    municipal = '/protocols/lga-governance-stack'
     return (collection('guides', 'Find a protocol guide', fields) + browse(directory, 'Browse all protocol guides')
-            + f'<div class="context-link">{link("/protocols/lga-governance-stack", "Explore municipal workflows")}</div>')
+            + f'<section class="record-section" aria-label="Municipal integration">'
+            + f'<form class="tool" action="{municipal}/" method="get">'
+            + native_select('id', 'Choose a municipal workflow', modules, 'All workflows')
+            + '<button type="submit">Show workflow</button></form>'
+            + links([(municipal, 'Browse municipal workflows'), ('/atlas/lga-774', 'Find a council'),
+                     ('/rfcs/NS-RFC-014', 'View implementation requirements')]) + '</section>')
 
 
 def registrations(model):
     fields = input_field('id', 'Exact RFC identifier', 'NS-RFC-001') + input_field('q', 'Topic', 'Safe retry')
     filters = (native_select('status', 'Approval status', [(label, label) for label in ('Candidate standard', 'Draft', 'Ratified standard', 'Unverified')])
-               + native_select('track', 'Track', [('Core', 'Core'), ('Extended', 'Extended archive')]))
+               + native_select('track', 'Track', [('Core', 'Core'), ('Extended', 'Extended archive')])
+               + native_select('group', 'Working Group', [(key, row['title']) for key, row in WORKING_GROUPS.items()]))
     directory = [(route, record['title']) for identifier, record in model.rfcs.items() for route in [f'/rfcs/{identifier}']]
     directory.extend((route, f'Archive profile {route.rsplit("/", 1)[1]}') for route in model.pages
                      if route.startswith('/rfcs/') and route.rsplit('/', 1)[1] not in model.rfcs)
@@ -147,6 +158,8 @@ def atlas_tools(model, scope):
     if scope in ('atlas', 'councils'):
         options = [(code, label) for code, label in sorted(state_options(model), key=lambda row: row[1])]
         field += native_select('jurisdiction', 'State or territory', options)
+    if scope == 'states':
+        field += native_select('dimension', 'Service dimension', model.dimensions.items(), 'All dimensions')
     if scope == 'atlas':
         fallback = task_nav(ATLAS_TASKS, 'Browse a directory')
         return fallback + collection(scope, 'Find a place', field, fallback='/atlas/lga-774') + f'<p>{link("/protocols/lga-governance-stack", "Explore proposed municipal workflows")}</p>'
@@ -162,11 +175,14 @@ def conformance():
     return f'''<span class="bookmark" id="test-input"></span><span class="bookmark" id="payload-input-and-sandbox-configuration"></span>
 <form class="tool check-tool" id="local-verifier" aria-label="Sample payload check">
 <p id="test-scope">{escape(CHECK_COPY['scope'])}</p>
+<button type="button" data-example>{escape(CHECK_COPY['example'])}</button>
 <label for="test-payload">{escape(CHECK_COPY['input'])}</label>
 <textarea id="test-payload" rows="5" maxlength="8192" aria-describedby="test-scope" required></textarea>
-<div class="form-actions"><button type="button" data-example>{escape(CHECK_COPY['example'])}</button>
+<div class="form-actions">
 <button type="submit">{escape(CHECK_COPY['run'])}</button><button type="button" data-receipt hidden>{escape(CHECK_COPY['download'])}</button></div>
-<p role="status" data-status></p><noscript><p>The check uses JavaScript.</p></noscript>
+<p role="status" data-status></p>
+<details class="reference"><summary>Technical details</summary><p>The browser compares the SHA-256 digest of the sample document. The result is unsigned and covers only this comparison.</p></details>
+<p>{link('#RAG-H2-14', 'Read the reference test results')}</p><noscript><p>The check uses JavaScript.</p></noscript>
 </form>'''
 
 
@@ -199,13 +215,26 @@ def draft_form():
 <noscript><p>Preparing a draft uses JavaScript. Use the checklist above to prepare a draft offline.</p></noscript></form>'''
 
 
-def governance(model, heading, label, section):
+FAQ_TOPICS = {
+    'institutional-status--statutory-agency-boundaries': 'Role and responsibilities',
+    'technical-protocol--data-security-clarifications': 'Protocols and the Atlas',
+    'legal-admissibility--regulatory-scope-definitions': 'Participation and reuse',
+}
+
+
+def governance(model, heading, label, section, faq_topic):
     anchor = heading.get('id')
-    if anchor in FAQ_ANSWERS:
-        return (f'<details class="answer" data-answer="{anchor}"><summary>{escape(label)}</summary>'
-                f'<h4 id="{anchor}">{escape(label)}</h4>{paragraph(FAQ_ANSWERS[anchor])}'
+    if anchor in FAQS:
+        faq = FAQS[anchor]
+        question = escape(faq['question'])
+        return (f'<details class="answer" data-answer="{anchor}" data-faq-topic="{faq_topic}"><summary>{question}</summary>'
+                f'{heading_markup(heading, faq["question"])}{paragraph(faq["answer"])}'
                 '<button type="button" data-copy-answer>Copy answer link</button><p role="status" data-answer-status></p></details>')
     result = heading_markup(heading, label) + section
+    if anchor == 'faqs':
+        choices = ''.join(f'<option value="{key}">{topic}</option>' for key, topic in FAQ_TOPICS.items())
+        result += ('<label>Choose a topic<select data-faq-filter><option value="">All questions</option>'
+                   + choices + '</select></label><p role="status" data-faq-status></p>')
     if anchor == 'charter':
         result += paragraph('The institutional charter sets the independence and participation rules for the commons.') + f'<p>{link(CHARTER, "Read the institutional charter")}</p>'
     if anchor == 'safeguards':
@@ -231,17 +260,42 @@ def heading_markup(node, value):
     return f'<{node.tag}{attribute}>{escape(value)}</{node.tag}>'
 
 
+PRESERVED_SECTIONS = {
+    '/': {'open-specifications-and-reference-tooling', 'decoupled-interoperability-without-centralized-databases',
+          'core-capability-layer', 'statutory-authority-of-record', 'vendor-neutrality-and-open-licensing-standards'},
+    '/governance': {'operational-independence-and-purpose', 'preservation-of-statutory-custody--authority',
+                    'specification-licensing-cc0-standard'},
+}
+
+
+def source_paragraphs(heading):
+    siblings = []
+    for next_node in heading.itersiblings():
+        if next_node.tag != 'p':
+            break
+        siblings.append(html.tostring(next_node, encoding='unicode', with_tail=False))
+    return ''.join(siblings)
+
+
 def archive_outline(route, root, model):
     sections = []
-    headings = HEADING_COPY.get(route, {})
+    # Archive labels are the wireframe reference. Keep scoped labels where the
+    # old headings themselves assert unsupported browser or sandbox features.
+    headings = HEADING_COPY.get(route, {}) if route == '/conformance' else {}
     copy = SECTION_COPY.get(route, {})
+    faq_topic = ''
     for node in root.xpath('.//h2|.//h3|.//h4|.//h5|.//h6'):
         anchor = node.get('id', '')
         original = node.text_content()
         label = headings.get(anchor, NUMBERING.sub('', original))
-        text = paragraph(copy[anchor]) if anchor in copy else ''
+        if anchor in PRESERVED_SECTIONS.get(route, ()):
+            text = source_paragraphs(node)
+        else:
+            text = paragraph(copy[anchor]) if anchor in copy else ''
         if route == '/governance':
-            sections.append(governance(model, node, label, text))
+            if anchor in FAQ_TOPICS:
+                faq_topic = anchor
+            sections.append(governance(model, node, label, text, faq_topic))
             continue
         if route == '/rfcs':
             match = re.match(r'(NS-RFC-\d{3}):', original)
@@ -373,7 +427,7 @@ def rfc_reader(route, archive, model):
     identifier = route.rsplit('/', 1)[1]
     record = model.rfcs.get(identifier)
     if record is None:
-        title = 'Extended specification profile'
+        title = f'{identifier} archive profile'
         lead = RFC_STATUS_COPY['extended_scope']
         sections = [('Find a current specification', links([('/rfcs?track=Core', 'Browse core specifications'), ('/governance#working-groups', 'Find a Working Group')])
                      + f'<details class="reference"><summary>Source identifier</summary><p><code>{identifier}</code></p></details>')]
@@ -400,8 +454,9 @@ def rfc_reader(route, archive, model):
                + '<details class="reference technical-requirements"><summary>Read technical requirements</summary>'
                + reader_requirements(record) + '</details></section><aside aria-label="Source and verification"><h2>Source and verification</h2>'
                + artifacts + '</aside></div>')
-    return title, record['summary'], content, {
+    return f'{title} ({identifier})', record['summary'], content, {
         'id': identifier, 'kind': 'specifications', 'status': RFC_STATUS_COPY['core'], 'track': 'Core',
+        'group': [group, 'wg-03'] if identifier == 'NS-RFC-014' else [group],
         'meta': {'title': f'{title} | NigeriaStack specification'},
     }
 
@@ -443,6 +498,7 @@ def state_record(route, archive, model):
                 ('Source', links([(ATLAS_SOURCE + '/states/subnational-36states-fct-atlas.json', 'Read the state and FCT evidence')]))]
     return record['stateName'], f'Find councils in {record["stateName"]} and see the dimensions tracked in the readiness assessment.', child_sections(archive, sections), {
         'kind': 'states', 'id': code, 'jurisdiction': code, 'aliases': [record['zone']], 'status': 'Not yet assessed',
+        'dimension': list(model.dimensions),
         'meta': {'description': f'Read the {record["stateName"]} profile, related council directory and evidence available for service readiness.'},
     }
 
@@ -535,28 +591,29 @@ def secondary(route, archive, model):
 
 
 def update_graph(graph, route, title, summary, faq):
-    data = json.loads(graph)
-    for node in data['@graph']:
-        if node.get('@type') == 'BreadcrumbList':
-            if node.get('itemListElement'):
-                node['itemListElement'][-1]['name'] = title
-        if node.get('@id') == f'https://nigeriastack.org{route}#entity':
-            node['name'] = title
-            node['description'] = summary
-            for key in ('citation', 'version', 'keywords', 'featureList'):
-                node.pop(key, None)
-            if faq:
-                node['mainEntity'] = [{'@type': 'Question', 'name': question, 'url': f'https://nigeriastack.org/governance#{anchor}',
-                                       'acceptedAnswer': {'@type': 'Answer', 'text': answer}} for anchor, question, answer in faq]
+    source = json.loads(graph)
+    breadcrumb = next(node for node in source['@graph'] if node.get('@type') == 'BreadcrumbList')
+    breadcrumb['itemListElement'][-1]['name'] = title
+    url = f'https://nigeriastack.org{route}'
+    entity = {'@type': 'FAQPage' if faq else 'WebPage', '@id': url + '#entity', 'url': url,
+              'name': title, 'description': summary, 'inLanguage': 'en-NG',
+              'isPartOf': {'@id': 'https://nigeriastack.org/#website'},
+              'publisher': {'@id': 'https://nigeriastack.org/#organization'},
+              'breadcrumb': {'@id': breadcrumb['@id']}}
+    if faq:
+        entity['mainEntity'] = [{'@type': 'Question', 'name': row['question'], 'url': url + '#' + anchor,
+                                 'acceptedAnswer': {'@type': 'Answer', 'text': row['answer']}}
+                                for anchor, row in faq]
+    data = {'@context': ENTITY_GRAPH['@context'], '@graph': [*ENTITY_GRAPH['@graph'], breadcrumb, entity]}
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
 
-def render_review(route, archive, model, graph):
+def render_review(route, archive, model, graph, archive_metadata):
     original_h1 = archive.xpath('.//h1')[0]
     notice = source_notice(archive) if route in PARENT_COPY else ''
     if route in PARENT_COPY:
         copy = PARENT_COPY[route]
-        title, lead = copy['h1'], copy['lead']
+        title, lead = original_h1.text_content(), copy['lead']
         body = known_parent(route, model) + archive_outline(route, archive, model)
         fields = {'kind': 'parents', 'meta': copy}
     else:
@@ -579,8 +636,29 @@ def render_review(route, archive, model, graph):
         title, lead, body, fields = render(route, archive, model)
         body = child_navigation(route) + body
     meta = fields.pop('meta', {})
-    faq = [(anchor, HEADING_COPY['/governance'].get(anchor, archive.get_element_by_id(anchor).text_content()), answer)
-           for anchor, answer in FAQ_ANSWERS.items()] if route == '/governance' else []
-    description = meta.get('description', lead)
-    root = html.fragment_fromstring(heading_markup(original_h1, title) + f'<p class="lead">{escape(lead)}</p>' + body, create_parent='div')
-    return root, meta.get('title', title + ' | NigeriaStack'), description, update_graph(graph, route, title, description, faq), notice, {'title': title, **fields}
+    if route == '/governance':
+        faq = [(node.get('id'), FAQS[node.get('id')]) for node in archive.xpath('.//*[@id]') if node.get('id') in FAQS]
+        if len(faq) != len(FAQS):
+            raise ValueError('A reviewed question lost its existing Governance fragment')
+    else:
+        faq = []
+    if route in ROOT_METADATA:
+        governed = ROOT_METADATA[route]
+        seo_title = governed['title']
+        # The historical description spans executable suites. Scope this build
+        # to the one verified browser check and link the reference receipt.
+        description = meta['description'] if route == '/conformance' else governed['metaDescription']
+    elif route == '/search':
+        seo_title = archive_metadata['seo_title']
+        description = meta['description']
+    else:
+        seo_title = meta.get('title', title + ' | NigeriaStack')
+        description = meta.get('description', lead)
+    opening = original_h1.getnext()
+    if route in ('/', '/atlas', '/governance') and opening is not None and opening.tag == 'p':
+        opening.set('class', 'lead')
+        intro = html.tostring(opening, encoding='unicode', with_tail=False)
+    else:
+        intro = f'<p class="lead">{escape(lead)}</p>'
+    root = html.fragment_fromstring(heading_markup(original_h1, title) + intro + body + render_answers(route), create_parent='div')
+    return root, seo_title, description, update_graph(graph, route, title, description, faq), notice, {'title': title, **fields}

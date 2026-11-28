@@ -18,7 +18,7 @@ PARENT_COPY = {
         "description": "Compare industries by sector, gaps and maturity. See what has been assessed and find standards that may help.",
     },
     "/protocols": {
-        "h1": "Find a protocol guide",
+        "h1": "Choose a protocol for your integration",
         "lead": "Choose what your systems need to do. Find a guide to check a record, share data with permission or recover after a timeout.",
         "title": "Protocol guides and municipal workflows | NigeriaStack",
         "description": "Find protocol guides for safe retries, consent, verified records and offline work. Each guide links to the relevant specifications.",
@@ -30,7 +30,7 @@ PARENT_COPY = {
         "description": "Find NigeriaStack specifications by identifier or topic. Check approval status and source revisions, or browse archived profiles.",
     },
     "/conformance": {
-        "h1": "Check a sample payload",
+        "h1": "Test an integration rule",
         "lead": "Check whether a sample document matches its SHA-256 digest. Run the check in your browser and download an unsigned result.",
         "title": "Check a sample payload in your browser | NigeriaStack",
         "description": "Check a sample document against its SHA-256 digest in your browser and download the unsigned result.",
@@ -51,9 +51,9 @@ PARENT_COPY = {
 
 HOME_TASKS = (
     ("/sectors", "Find industry standards", "Compare industry profiles and see what has been assessed."),
-    ("/protocols", "Connect systems", "Find a guide for sharing data, verifying records or recovering after an interruption."),
-    ("/rfcs", "Find a specification", "Find an RFC and check which revision and approval status apply."),
-    ("/conformance", "Check a sample payload", "See whether a sample document matches its digest."),
+    ("/protocols", "Choose an integration protocol", "Find a guide for sharing data, verifying records or recovering after an interruption."),
+    ("/rfcs", "Read a specification", "Find an RFC and check which revision and approval status apply."),
+    ("/conformance", "Test an integration rule", "See whether a sample document matches its digest."),
     ("/atlas", "Find a state or council", "Find a directory entry and check its sources."),
     ("/governance", "Inspect safeguards", "See who keeps official records and how to prepare a contribution."),
 )
@@ -188,24 +188,6 @@ HEADING_COPY = {
         "how-do-nigeriastack-specifications-accommodate-citizens-without-smartphones": "How can people access services without a smartphone?",
         "does-mentioning-a-nigerian-technology-provider-imply-endorsement": "Does NigeriaStack endorse providers it mentions?",
     },
-}
-
-FAQ_ANSWERS = {
-    "is-nigeriastack-a-nigerian-government-agency": "NigeriaStack is an independent standards commons designed in Nigeria. Its charter credits the Digital Economic Development Initiative (DIGITECO). Public authorities keep their legal powers.",
-    "is-nigeriastack-the-same-organization-as-india-stack": "NigeriaStack and India Stack are separate initiatives. Each operates within its own legal and institutional setting.",
-    "are-nigeriastack-rfcs-and-its-institutional-charter-governed-by-the-same-approval-status": "The charter has been ratified. Each RFC has its own approval status, which you can check in the specification registry.",
-    "does-nigeriastack-take-over-or-centralize-government-master-databases": "Public institutions keep their official records and decide who can access them. NigeriaStack publishes rules their systems can use to share permitted data.",
-    "does-nigeriastack-operate-as-a-payment-processor-or-treasury": "Licensed payment providers and the responsible treasuries handle settlement. NigeriaStack publishes SplitDirect (NS-RFC-009), which describes how public funds may be routed.",
-    "how-does-sureevidence-support-trustworthy-digital-records": "SureEvidence (NS-RFC-005) describes how to check who issued a record, whether it has changed and where it came from. The authority receiving the record decides whether to accept it.",
-    "what-does-clearam-provide-for-data-consent-and-revocation": "ClearAm (NS-RFC-006) sets out how systems record what a person agreed to share, why and for how long. It also describes how systems communicate consent withdrawal.",
-    "does-the-nigeriastack-atlas-cover-all-774-lgas": "The Atlas lists 768 local government areas across the states and six area councils in the Federal Capital Territory. Each profile identifies the council and lists any evidence that its services are running.",
-    "how-does-nigeriastack-address-interoperability-across-32-industries": "Use the industry directory to see which organisations need to exchange data and which standards may help. Each profile shows what has been assessed and what remains unverified.",
-    "what-can-developers-verify-through-the-interoperability-test-bed": "You can check whether a sample document matches its SHA-256 digest and download an unsigned result. Live testing, signature verification and certification require different checks.",
-    "how-do-nigeriastack-specifications-accommodate-citizens-without-smartphones": "The offline and council specifications describe ways to offer assisted access and work with limited connectivity. Ask the institution responsible for the service which options it offers.",
-    "can-institutions-contribute-to-nigeriastack-standards-and-documentation": "Choose the Working Group for your topic. Prepare and download a draft proposal, correction or concern. If the group lists a verified submission channel, use it to send your draft.",
-    "can-developers-reuse-or-implement-nigeriastack-specifications": "You can reuse the specifications under CC0 1.0. Check the licence for any software, data or other material you want to reuse.",
-    "does-mentioning-a-nigerian-technology-provider-imply-endorsement": "Provider references point to examples and sources. They carry no recommendation or procurement preference.",
-    "can-nigeriastack-agent-delegation-tools-authorize-changes-to-official-records": "The institution responsible for an official record decides who can change it. GivePower (NS-RFC-008) describes how to limit what an agent can do and require a person’s approval.",
 }
 
 WORKING_GROUPS = {

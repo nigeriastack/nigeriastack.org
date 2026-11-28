@@ -5,10 +5,10 @@ const returnPaths = new Set([
 ]);
 const collectionFields = [
   'q', 'id', 'sector', 'gap', 'maturity', 'status', 'track',
-  'jurisdiction', 'scope', 'topic', 'sort'
+  'jurisdiction', 'scope', 'topic', 'sort', 'group', 'dimension'
 ];
-const facetFields = ['sector', 'gap', 'maturity', 'status', 'track', 'jurisdiction'];
-const returnParams = new Set([...collectionFields, 'page', 'wg']);
+const facetFields = ['sector', 'gap', 'maturity', 'status', 'track', 'jurisdiction', 'group', 'dimension'];
+const returnParams = new Set([...collectionFields, 'page', 'wg', 'faq']);
 const draftFields = {
   group: 'Working Group', task: 'Type of contribution', rfc: 'Specification', revision: 'Revision',
   problem: 'Problem', affected: 'People or systems affected', binding: 'Current requirement or source',
@@ -403,6 +403,23 @@ function connectDisclosures() {
   const groups = [...document.querySelectorAll('details[data-working-group]')];
   const groupStatus = document.querySelector('[data-group-status]');
   const optionExists = id => groups.some(group => group.id === id);
+  const faqFilter = document.querySelector('[data-faq-filter]');
+  const answers = [...document.querySelectorAll('details[data-answer]')];
+  const faqStatus = document.querySelector('[data-faq-status]');
+
+  function applyFaqTopic(value) {
+    const selected = answers.some(answer => answer.dataset.faqTopic === value) ? value : '';
+    faqFilter.value = selected;
+    for (const answer of answers) answer.hidden = Boolean(selected && answer.dataset.faqTopic !== selected);
+    for (const option of faqFilter.options) {
+      if (option.value) document.getElementById(option.value).hidden = Boolean(selected && option.value !== selected);
+    }
+    const url = new URL(location.href);
+    if (selected) url.searchParams.set('faq', selected);
+    else url.searchParams.delete('faq');
+    history.replaceState(null, '', url);
+    faqStatus.textContent = selected ? 'Showing questions for this topic.' : 'Showing all questions.';
+  }
 
   function applyGroup(value) {
     const selected = optionExists(value) ? value : '';
@@ -425,6 +442,7 @@ function connectDisclosures() {
       return;
     }
     if (details.hidden && details.matches('[data-working-group]')) applyGroup(details.id);
+    if (details.hidden && details.matches('[data-answer]')) applyFaqTopic(details.dataset.faqTopic);
     details.open = true;
     const summary = details.querySelector('summary');
     requestAnimationFrame(() => {
@@ -444,6 +462,10 @@ function connectDisclosures() {
       applyGroup(selected);
       if (selected) document.getElementById(selected).open = true;
     });
+  }
+  if (faqFilter) {
+    applyFaqTopic(new URL(location.href).searchParams.get('faq'));
+    faqFilter.addEventListener('change', () => applyFaqTopic(faqFilter.value));
   }
   for (const element of document.querySelectorAll('details[data-working-group], details[data-answer]')) {
     const summary = element.querySelector('summary');

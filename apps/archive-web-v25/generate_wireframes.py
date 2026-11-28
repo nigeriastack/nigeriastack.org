@@ -541,9 +541,8 @@ def main():
     names = {route: clean_title(route, row, core, states, identities, modules) for route, row in rows.items()}
     names.update({route: text['h1'] for route, text in reviewed_copy.items() if route in rows and 'h1' in text})
     names.update({route: next(title for level, title, _ in page.headings if level == 'h1') for route, (page, _) in parsed.items()})
-    govt_headings = copy.get('HEADING_COPY', {}).get('/governance', {})
-    faq_names = tuple((govt_headings.get(anchor, label), anchor)
-                      for level, label, anchor in source_heading_register['/governance'] if level == 'h4')
+    reviewed_faq = load_json(args.project / 'content/canonical/reviewed-v2.1/faq.json')
+    faq_names = tuple((row['question'], re.sub(r'[^a-z0-9]+', '-', row['question'].casefold()).strip('-')) for row in reviewed_faq)
     if args.dist:
         final_governance = {anchor: title for _, title, anchor in parsed['/governance'][0].headings if anchor}
         faq_names = tuple((final_governance.get(anchor, label), anchor) for label, anchor in faq_names)
