@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from lxml import html
 
-from parent_review import CONTRIBUTION_ISSUES, CONTRIBUTION_TYPES, GITHUB_ORG, SPECIFICATION_REPO
+from parent_review import API_PORTAL, CONTRIBUTION_ISSUES, CONTRIBUTION_TYPES, GITHUB_ORG, SPECIFICATION_REPO
 from governed_copy import ANSWERS, ENTITY_GRAPH, FAQS, ROOT_METADATA
 from review_copy import GUIDE_COPY, PARENT_COPY, WORKING_GROUPS
 
@@ -68,8 +68,10 @@ def verify_copy(directory, receipt):
         title = page.findtext('head/title')
         description, = page.xpath('//meta[@name="description"]/@content')
         lead, = main.xpath('.//p[@class="lead"]')
+        verify(bool(title.strip() and description.strip()), f'Missing title or description at {route}')
         if route in PARENT_COPY:
-            verify(normalized(heading) == receipt['archiveParentHeadings'][route], f'Archive parent heading changed at {route}')
+            verify(normalized(heading) == receipt['archiveParentHeadings'][route] == PARENT_COPY[route]['h1'],
+                   f'Archive or wireframe parent heading changed at {route}')
             verify(title == ROOT_METADATA[route]['title'], f'Governed parent title changed at {route}')
             if route != '/conformance':
                 verify(description == ROOT_METADATA[route]['metaDescription'], f'Governed description changed at {route}')
@@ -94,7 +96,10 @@ def verify_copy(directory, receipt):
         observed['noticeFooters'] += len(notices)
         footer_links = set(page.xpath('//footer//a/@href'))
         verify({GITHUB_ORG, SPECIFICATION_REPO}.issubset(footer_links), f'Missing source links at {route}')
-        verify(not any('api.net.ng' in link for link in footer_links), f'Unavailable external service exposed at {route}')
+        portal_links = page.xpath('//footer//a[@href=$url]', url=API_PORTAL)
+        verify(len(portal_links) == 1 and normalized(portal_links[0]) == 'API.net.ng (planned portal)',
+               f'Planned portal link is absent or implies availability at {route}')
+        observed['plannedPortalFooterLinks'] += 1
         observed['footersWithGitHub'] += 1
         target = {'/': GITHUB_ORG, '/rfcs': SPECIFICATION_REPO, '/governance': GITHUB_ORG}.get(route)
         if target:
@@ -102,6 +107,12 @@ def verify_copy(directory, receipt):
             observed['contextualGitHubActions'] += 1
         graph = json.loads(page.xpath('//script[@type="application/ld+json"]')[0].text)['@graph']
         verify(graph[:len(ENTITY_GRAPH['@graph'])] == ENTITY_GRAPH['@graph'], f'Governed entity graph changed at {route}')
+        breadcrumb, entity = graph[len(ENTITY_GRAPH['@graph']):]
+        verify((entity['name'], entity['description'], entity['url'], entity['inLanguage']) ==
+               (normalized(heading), description, 'https://nigeriastack.org' + route, 'en-NG'),
+               f'Structured data differs from page identity at {route}')
+        verify(breadcrumb['itemListElement'][-1]['name'] == entity['name'],
+               f'Structured breadcrumb does not identify its page at {route}')
         observed['governedEntityGraphs'] += 1
         governed = main.xpath('.//*[@data-governed-answer]')
         expected = ANSWERS.get(route, ())

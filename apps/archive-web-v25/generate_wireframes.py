@@ -31,6 +31,7 @@ PARENTS = {
 COLLECTIONS = {**PARENTS, '/atlas/states': 'States and FCT',
                '/atlas/lga-774': 'Councils', '/search': 'Search',
                '/protocols/lga-governance-stack': 'Municipal workflows'}
+PUBLIC_ISSUES = 'https://github.com/nigeriastack/nigeriastack.org/issues'
 GROUPS = (
     ('wg-01', 'Architecture and reliable data exchange', '001 002 003', 'Describe an exchange, timeout or retry problem.'),
     ('wg-02', 'Digital evidence and legal records', '005 013', 'Show the document provenance requirement or clause to correct.'),
@@ -100,6 +101,7 @@ class RenderedPage(HTMLParser):
         self.summary_anchor = ''
         self.headings = []
         self.fragments = set()
+        self.disclosure_fragments = set()
         self.links = set()
         self.main_links = set()
         self.feed(source)
@@ -114,6 +116,8 @@ class RenderedPage(HTMLParser):
             self.notice = self.footer, []
         if 'id' in attrs:
             self.fragments.add(attrs['id'])
+        if self.main and tag == 'details' and ('data-working-group' in attrs or 'data-answer' in attrs):
+            self.disclosure_fragments.add(attrs.get('data-answer') or attrs['id'])
         if tag == 'a' and 'href' in attrs:
             self.links.add(attrs['href'])
             if self.main:
@@ -164,7 +168,7 @@ def rfc(number):
     return f'/rfcs/NS-RFC-{number}'
 
 
-def design_for(route, names, core, categories, industries, states, identities, modules, faq_names):
+def design_for(route, names, core, categories, industries, states, identities, modules, faq_names, specification_repo):
     title = names[route]
     if route == '/':
         return Design(title, 'Open standards for services and systems in Nigeria.',
@@ -205,7 +209,7 @@ def design_for(route, names, core, categories, industries, states, identities, m
             (Panel('Core specifications', ('Current candidate status stays visible.',), core_links[2:]),
              Panel('Extended archive', ('Extended entries remain available by ID with their research status.',),
                   (action('Open an extended archive record', rfc('015')),)),
-             Panel('Project source', (), (action('Browse specification source', 'https://github.com/nigeriastack/protocol-specifications'),))), 'table')
+             Panel('Project source', (), (action('Browse specification source', specification_repo),))), 'table')
     if route == '/conformance':
         return Design(title, 'Compare a synthetic value with its expected digest on this device.',
             Panel('Synthetic digest check', ('Local reference check | Unsigned result', '[Load example]',
@@ -224,11 +228,12 @@ def design_for(route, names, core, categories, industries, states, identities, m
             (Panel('Local workflows', ('Municipal workflows describe proposals. Each council record states its evidence scope.',),
                    (action('Read municipal workflow proposals', '/protocols/lga-governance-stack'),)),), 'split')
     if route == '/governance':
-        groups = tuple(Panel(name, (task, 'No public record verified for this group.'),
+        groups = tuple(Panel(name, (task, 'Public GitHub issues accept contributions for this group.'),
                       tuple(action(names[rfc(number)], rfc(number)) for number in refs.split()) +
                       tuple(action(label, f'/governance?group={group}&task={task_id}#contribute')
                             for task_id, label in (('proposal', 'Draft a proposal'), ('erratum', 'Draft a correction'),
-                                                   ('concern', 'Draft a concern'))))
+                                                   ('concern', 'Draft a concern'))) +
+                      (action('Open a public GitHub issue for this group', f'{PUBLIC_ISSUES}/new?title=' + quote(group.upper() + ' — ')),))
                       for group, name, refs, task in GROUPS)
         return Design(title, 'See who holds records, how standards are reviewed and where to start a contribution.',
             Panel('Explore governance', (), (action('Read the charter', '/governance#charter'),
@@ -236,9 +241,11 @@ def design_for(route, names, core, categories, industries, states, identities, m
                   action('Prepare a contribution', '/governance#contribute'), action('Find answers', '/governance#faqs'))),
             Panel('Working groups', ('[Show all topics v]', 'Choose a group to read its remit and references.'),
                   tuple(action(name, f'/governance#{group}') for group, name, _, _ in GROUPS)),
-            groups + (Panel('Prepare a contribution', ('[Group v] [Proposal, erratum or concern v]',
+            groups + (Panel('Prepare a contribution', ('[Group v] [Proposal, correction or public concern v]',
                       '[Issue and effect] [Current rule] [Expected behaviour]', '[Safe example] [Disclosure]',
-                      '[Copy draft] [Download draft]', 'Submission channel unavailable. Your draft stays on this device.')),
+                      '[Copy draft] [Download draft]', 'Copy your draft and review it on GitHub before posting. Keep the issue link to follow replies.'),
+                      (action('Open public issue on GitHub', f'{PUBLIC_ISSUES}/new'),
+                       action('Browse existing issues', PUBLIC_ISSUES))),
                     Panel('Common questions', (), tuple(action(f'Expand: {name}', f'/governance#{anchor}')
                           for name, anchor in faq_names))), 'split')
     if route == '/search':
@@ -475,7 +482,10 @@ def main():
     identity_path = atlas / 'lga-774-constitutional-registry.json'
     module_path = atlas / 'lga-14-service-modules-spec.json'
     readback = load_json(args.readback)
-    core = {item['id'][-3:]: item for item in readback['rfc']}
+    app = args.project / 'apps' / 'archive-web-v25'
+    public_sources = runpy.run_path(str(app / 'review_data.py'))
+    verified_rfcs = public_sources['read_rfc_sources']()
+    core = {item['id'][-3:]: {**item, 'url': verified_rfcs[item['id']]['url']} for item in readback['rfc']}
     categories = {item_id: group['name'] for group in load_json(taxonomy_path)['groups'] for item_id in group['industryIds']}
     industries = {item['industryId']: item for item in load_json(industry_path)['industries']}
     states = {item['code']: item for item in load_json(state_path)['jurisdictions']}
@@ -501,7 +511,6 @@ def main():
             raise ValueError(f'Area council identity requires a single name match: {route}')
         identities[archive_id] = matches[0]
 
-    app = args.project / 'apps' / 'archive-web-v25'
     copy_path = app / 'review_copy.py'
     copy = runpy.run_path(str(copy_path)) if copy_path.is_file() else {}
     parent_copy = copy.get('PARENT_COPY', {})
@@ -535,6 +544,8 @@ def main():
         for route, (page, _) in parsed.items():
             if sum(level == 'h1' for level, _, _ in page.headings) != 1:
                 raise ValueError(f'{route} does not have exactly one main H1')
+            if route in parent_copy and page.headings[0][1] != parent_copy[route]['h1']:
+                raise ValueError(f'{route} differs from the governed parent H1')
             expected_notices = [(True, NOTICE_TEXT)] if route in PARENTS else []
             if args.verify_footer_notice and page.notices != expected_notices:
                 raise ValueError(f'{route} differs from the approved footer notice placement or text')
@@ -561,7 +572,8 @@ def main():
 
     with ZipFile(output, 'w') as zip_out:
         for route, row in rows.items():
-            design = design_for(route, names, core, categories, industries, states, identities, modules, faq_names)
+            design = design_for(route, names, core, categories, industries, states, identities, modules, faq_names,
+                                public_sources['SPECIFICATION_REPO'])
             if route in reviewed_copy:
                 design = replace(design, context=reviewed_copy[route].get('lead', design.context))
             if route == '/' and 'HOME_TASKS' in copy:
@@ -596,7 +608,12 @@ def main():
                 elif parts.path not in rows or parts.fragment and (parts.path + '#' + parts.fragment) not in flow_target_paths:
                     raise ValueError(f'Unknown approved handoff from {route}: {edge.target}')
                 result = dict(origin=route, target=edge.target, action=edge.label, kind='artboard_action')
-                if page_data and not parts.scheme:
+                if page_data and parts.scheme:
+                    result['rendered_external_link_present'] = any(
+                        (link.scheme, link.netloc, link.path, parse_qsl(link.query)) ==
+                        (parts.scheme, parts.netloc, parts.path, parse_qsl(parts.query))
+                        for link in map(urlsplit, page_data.links))
+                elif page_data:
                     matches = []
                     for href in page_data.links:
                         link = urlsplit(href)
@@ -607,7 +624,16 @@ def main():
                     result['rendered_exact_query_present'] = any(parse_qsl(x.query) == parse_qsl(parts.query) for x in matches)
                     if parts.fragment:
                         result['rendered_target_fragment_present'] = parts.fragment in parsed[parts.path][0].fragments
-                    live_coverage['present' if matches else 'not_present'] += 1
+                    if matches:
+                        live_coverage['present'] += 1
+                    elif parts.path == route and parts.fragment in page_data.disclosure_fragments:
+                        result['rendered_disclosure_present'] = True
+                        live_coverage['disclosure_control'] += 1
+                    elif route == '/search' and edge.label.startswith('Example result: ') and parts.path in public_index:
+                        result['indexed_example_present'] = True
+                        live_coverage['indexed_example'] += 1
+                    else:
+                        live_coverage['not_present'] += 1
                 edge_data.append(result)
             doc = [f'# {design.title}', '', f'Route `{route}` · Parent `{row["navigation_parent"]}`', '',
                    f'Source `{row["source_sha256"]}`' + (f' · Candidate `{rendered_sha}`' if rendered_sha else ''), '',

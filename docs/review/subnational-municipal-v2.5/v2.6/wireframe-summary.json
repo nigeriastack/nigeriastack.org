@@ -1,0 +1,84 @@
+{
+  "routes": 955,
+  "viewports": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "artboards": 3820,
+  "navigation_parent_counts": {
+    "/": 2,
+    "/sectors": 33,
+    "/protocols": 23,
+    "/rfcs": 81,
+    "/conformance": 1,
+    "/atlas": 814,
+    "/governance": 1
+  },
+  "ledger_bindings": 960,
+  "legacy_governance_fragments": [
+    "/governance#charter",
+    "/governance#safeguards",
+    "/governance#contribute",
+    "/governance#faqs"
+  ],
+  "new_working_group_fragments": [
+    "/governance#wg-01",
+    "/governance#wg-02",
+    "/governance#wg-03",
+    "/governance#wg-04",
+    "/governance#wg-05",
+    "/governance#wg-06"
+  ],
+  "legacy_faq_fragments": [
+    "/governance#are-nigeriastack-rfcs-and-its-institutional-charter-governed-by-the-same-approval-status",
+    "/governance#can-developers-reuse-or-implement-nigeriastack-specifications",
+    "/governance#can-institutions-contribute-to-nigeriastack-standards-and-documentation",
+    "/governance#can-nigeriastack-agent-delegation-tools-authorize-changes-to-official-records",
+    "/governance#does-mentioning-a-nigerian-technology-provider-imply-endorsement",
+    "/governance#does-nigeriastack-operate-as-a-payment-processor-or-treasury",
+    "/governance#does-nigeriastack-take-over-or-centralize-government-master-databases",
+    "/governance#does-the-nigeriastack-atlas-cover-all-774-lgas",
+    "/governance#how-do-nigeriastack-specifications-accommodate-citizens-without-smartphones",
+    "/governance#how-does-nigeriastack-address-interoperability-across-32-industries",
+    "/governance#how-does-sureevidence-support-trustworthy-digital-records",
+    "/governance#is-nigeriastack-a-nigerian-government-agency",
+    "/governance#is-nigeriastack-the-same-organization-as-india-stack",
+    "/governance#what-can-developers-verify-through-the-interoperability-test-bed",
+    "/governance#what-does-clearam-provide-for-data-consent-and-revocation"
+  ],
+  "source_sha256": {
+    "NigeriaStack-v25-Route-Admission-and-Parent-Ledger.csv": "04d60d93bf782b7eafa1cd7aeece25578c5c9ab3da194e63a5ea3461dceb8efb",
+    "source-readback.json": "e3ce711793713909e1496f1f84aa9902a26f0af535ecaaf35f163c1bea700a1e",
+    "route-groups.json": "c831bcb56b459c1fc306ad222fb276c472d1cf91433975979d0fe1ab36e82b18",
+    "master-32-industry-matrix.json": "976d621dc88ddc4fc38088ad44554a5db7cc446c5a609299ec7e94f059896f31",
+    "subnational-36states-fct-atlas.json": "292c7c11acf08c4edd0ee6067023b041bbf3d455a37df7315a2baf64d1a0cc42",
+    "lga-774-constitutional-registry.json": "d5c869803305c6b8bd0e7f7d2f1d5335a9b51f5849054ffe58d598cad22573fa",
+    "lga-14-service-modules-spec.json": "2c19b1d881927e3ab6c2115a5ce82a12494675c466321b0b3937702ab36d26cd",
+    "review_copy.py": "cce12cd66c055ea62323bd4aaa93bdeb88b76c22074578aea4a3781b3a3a74eb"
+  },
+  "input_candidate_html_pages": 955,
+  "candidate_search_index_routes": 955,
+  "rendered_href_observations": {
+    "present": 2916,
+    "disclosure_control": 21,
+    "indexed_example": 2
+  },
+  "artboard_footer_notice_routes": [
+    "/",
+    "/atlas",
+    "/conformance",
+    "/governance",
+    "/protocols",
+    "/rfcs",
+    "/sectors"
+  ],
+  "candidate_parent_notices_verified": true,
+  "candidate_governance_fragment_coverage": 26,
+  "intended_governance_fragments": 26,
+  "parent_to_child_entry_edges": 948,
+  "global_navigation_edges": 6,
+  "verification_scope": "Exact route set, frame dimensions, source join and intended linkage. Browser geometry, task completion and rendered behavior require separate observation.",
+  "archive_sha256": "161d2c07c2e5909615dd7d984dacf8c761f3551423cd94a1bfec2d332e13acda"
+}

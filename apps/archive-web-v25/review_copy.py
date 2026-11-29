@@ -307,7 +307,7 @@ SECTION_COPY = {
         "core-architecture--evidence-working-groups-wg-01--wg-02": "Find the group for message exchange, evidence checks or legal sources.",
         "financial-consent--commerce-working-groups-wg-03--wg-04": "Find the group for data permissions, treasury rules or commerce.",
         "civic-offline--agent-safety-working-groups-wg-05--wg-06": "Find the group for local services, offline records or agent permissions.",
-        "submitting-standards-extensions--errata": "Prepare a local draft. Send it through the group’s verified submission channel when one is listed.",
+        "submitting-standards-extensions--errata": "Prepare a local draft and review it in the group’s public GitHub issue form before you submit.",
     },
     "/search": {
         "input-parameters-name-topic-specification-id": "Search by name, topic or identifier. Try AMAC, safe retries or NS-RFC-004.",

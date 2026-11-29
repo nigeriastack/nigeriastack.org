@@ -52,7 +52,7 @@ Record links use the six individually addressable Working Group anchors. Contrib
 
 ## Visual and interaction notes
 
-- Put the full Open Standards & Non-Impersonation notice below the footer links as fine print on the seven entry pages. Keep a shared footer with Explore, Project and Developer resources. Link to NigeriaStack on GitHub and the specification source.
+- Put the full Open Standards & Non-Impersonation notice below the footer links as fine print on the seven entry pages. Keep a shared footer with Explore, Project and Developer resources. Link to NigeriaStack on GitHub, the specification source and the planned API.net.ng portal.
 - Frame the full approved v2.3 lockup around the visible mark. Use the project’s parchment, forest ink, deep emerald and typography tokens. Keep structural borders sharp, use ordinary tool labels and place the first task ahead of supporting copy. Reserve identifiers for record lookup, policy references and source detail.
 - Keep narrow list results in reading order. Group additional controls behind a labelled disclosure and announce changes to the result count. Keep active facets visible or summarised. Align the normative text and reference panes on wide readers, then read them in order on small screens.
 - The use cases leave sensitive or personal information out of example payloads and Working Group drafts. Scope, evidence and current status appear beside each action.
@@ -74,4 +74,4 @@ python3 generate_wireframes.py \
   --output /path/to/output
 ```
 
-Omitting `--dist` and `--verify-footer-notice` emits the design against the ledger and sources. Linking a candidate checks the exact page set and binds each artboard to the candidate’s H1 and HTML digest. The link observations identify where intended handoffs have HTML anchors. Browser history, focus, button actions, filters, disclosure and draft behavior need separate tests.
+Omitting `--dist` and `--verify-footer-notice` emits the design against the ledger and sources. Linking a candidate checks the exact page set, verifies the governed parent headings and binds each artboard to the candidate’s H1 and HTML digest. The handoff observations record static links, same-page disclosure controls and example paths in the search index. The browser tests exercise history, focus, filters, disclosure and draft behavior.

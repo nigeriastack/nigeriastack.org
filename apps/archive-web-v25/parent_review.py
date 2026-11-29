@@ -16,6 +16,7 @@ from review_copy import (ATLAS_TASKS, CHECK_COPY, CONTRIBUTION_COPY,
 from review_data import ATLAS_SOURCE, CHARTER, GAP_LABELS, GUIDES, LEDGER_SOURCE, SPECIFICATION_REPO
 
 GITHUB_ORG = 'https://github.com/nigeriastack'
+API_PORTAL = 'https://api.net.ng/'
 CONTRIBUTION_ISSUES = GITHUB_ORG + '/nigeriastack.org/issues'
 CONTRIBUTION_TYPES = {'proposal': 'Proposal', 'erratum': 'Correction', 'concern': 'Public concern'}
 NUMBERING = re.compile(r'^\s*\d+\.(?:\d+(?:\.\d+)*)?\.?\s*')
@@ -106,8 +107,8 @@ def home(model):
     layers = ''.join(f'<li><details><summary>{escape(label)}</summary>{link(url, "Find the relevant standards")}</details></li>'
                      for label, url in architecture)
     return ('<div class="home-composition">' + task_nav(tasks, 'Choose a task')
-            + f'<section class="architecture" aria-label="How systems connect"><p class="panel-title">How systems connect</p><ul>{layers}</ul>'
-              f'<p>{rfc_link(model, "NS-RFC-001")}</p></section></div>'
+            + f'<section class="architecture" id="architecture" aria-label="How systems connect"><p class="panel-title">How systems connect</p><ul>{layers}</ul>'
+              f'<p>{link("/rfcs/NS-RFC-001?" + urlencode({"from": "/#architecture"}), model.rfcs["NS-RFC-001"]["title"])}</p></section></div>'
             + links([('/governance#preservation-of-statutory-custody--authority', 'Who owns the records?'),
                      ('/conformance#RAG-H2-14', 'View published test evidence'), (GITHUB_ORG, 'Browse NigeriaStack on GitHub')]))
 
@@ -195,6 +196,8 @@ def group_record(model, identifier, group):
     actions = [('proposal', 'Draft a proposal'), ('erratum', 'Draft a correction'), ('concern', 'Draft a concern')]
     draft = links((f'/governance?{urlencode({"group": identifier, "task": key})}#contribute', label) for key, label in actions)
     issue = CONTRIBUTION_ISSUES + '/new?' + urlencode({'title': f'{identifier.upper()} — '})
+    issue_tasks = links((CONTRIBUTION_ISSUES + '/new?' + urlencode({'title': f'{identifier.upper()} — {label}: '}),
+                         f'Post a {label.lower()} on GitHub') for label in CONTRIBUTION_TYPES.values())
     specs = []
     for rfc in group['rfcs']:
         joint = ' (joint review)' if rfc == 'NS-RFC-014' and identifier == 'wg-03' else ''
@@ -202,7 +205,8 @@ def group_record(model, identifier, group):
     return (f'<details class="working-group" id="{identifier}" data-working-group>'
             f'<summary>{escape(group["title"])}</summary>{paragraph(group["remit"])}{paragraph(group["examples"])}'
             f'<ul class="link-list">{"".join(specs)}</ul>{paragraph(CONTRIBUTION_COPY["evidence_unavailable"])}'
-            f'<p>{link(CHARTER + "#5-multi-stakeholder-governance--the-6-standards-working-groups", "Read the charter remit")}</p>{draft}'
+            f'<p>{link(CHARTER + "#5-multi-stakeholder-governance--the-6-standards-working-groups", "Read the charter remit")}</p>'
+            f'<div data-draft-actions hidden>{draft}</div><noscript>{issue_tasks}</noscript>'
             f'<p>{link(issue, "Open a public GitHub issue for this group", " data-group-intake rel=\"noreferrer\"")}</p></details>')
 
 
@@ -214,7 +218,7 @@ def draft_form():
     tasks = native_select('task', 'Type of contribution', CONTRIBUTION_TYPES.items(), 'Choose a type')
     issue = link(CONTRIBUTION_ISSUES + '/new', 'Open public issue on GitHub',
                  ' data-open-intake aria-describedby="intake-steps" target="_blank" rel="noopener noreferrer"')
-    return f'''<form data-proposal-draft method="dialog" class="tool draft-form" aria-label="Prepare a local draft">
+    return f'''<form data-proposal-draft method="dialog" class="tool draft-form" aria-label="Prepare a local draft" hidden>
 {paragraph(CONTRIBUTION_COPY['availability'])}{paragraph(CONTRIBUTION_COPY['instructions'])}
 <div class="filter-fields">{groups}{tasks}{input_field('rfc', 'RFC identifier, if applicable')}{input_field('revision', 'Source revision, if known')}</div>
 {paragraph(CONTRIBUTION_COPY['disclosure'])}{textareas}
@@ -223,7 +227,8 @@ def draft_form():
 <label>Local draft<textarea data-draft-output rows="6" readonly></textarea></label><p role="status" data-draft-status></p>
 <p id="intake-steps">Copy your draft, open the public GitHub form in a new tab, then paste and review it before submitting. Keep the issue link to follow replies.</p>
 <p>{issue} · {link(CONTRIBUTION_ISSUES, 'Browse existing issues')}</p>
-<noscript><p>Use the checklist to write your contribution in the GitHub form.</p></noscript></form>'''
+</form><noscript>{paragraph(CONTRIBUTION_COPY['availability'])}{paragraph(CONTRIBUTION_COPY['instructions'])}
+{paragraph(CONTRIBUTION_COPY['disclosure'])}<p>{link('#working-groups', 'Find your Working Group and choose a contribution type')}.</p></noscript>'''
 
 
 FAQ_TOPICS = {
@@ -358,7 +363,8 @@ def review_footer(wordmark, notice, attribution):
                      ('/rfcs', 'Specifications'), ('/atlas', 'Atlas'))),
         ('Project', (('/governance#charter', 'Charter'), ('/governance#working-groups', 'Working Groups'),
                      ('https://creativecommons.org/publicdomain/zero/1.0/', 'Open licence'))),
-        ('Developer resources', ((GITHUB_ORG, 'NigeriaStack on GitHub'), (SPECIFICATION_REPO, 'Specification source'))),
+        ('Developer resources', ((GITHUB_ORG, 'NigeriaStack on GitHub'), (SPECIFICATION_REPO, 'Specification source'),
+                                 (API_PORTAL, 'API.net.ng (planned portal)'))),
     )
     navigation = ''.join(f'<nav aria-label="{label}"><p class="footer-label">{label}</p>{links(items)}</nav>'
                          for label, items in groups)
@@ -385,30 +391,48 @@ def child_navigation(route):
         collection_route = '/atlas/lga-774'
     destinations = tuple(dict.fromkeys((family, collection_route)))
     entries = [link(url, PARENT_RETURN_LABELS[url], ' data-return-collection') for url in destinations]
+    if route == '/rfcs/NS-RFC-001':
+        entries.append(link('/#architecture', 'Back to how systems connect', ' data-return-architecture hidden'))
     entries.append(link('/search', 'Back to search', ' data-return-search hidden'))
     return '<nav class="record-return" aria-label="Return to browse">' + ''.join(entries) + '</nav>'
 
 
-def compatibility_anchors(source, excluded=()):
-    ids = [node.get('id') for node in source.xpath('.//*[@id]')]
-    return ''.join(f'<span class="bookmark" id="{escape(identifier)}"></span>' for identifier in dict.fromkeys(ids) if identifier not in excluded)
+def archive_sections(source):
+    groups = {}
+    for heading in source.xpath('./h2'):
+        aliases = []
+        for element in heading.itersiblings():
+            if element.tag == 'h2':
+                break
+            aliases.extend(element.xpath('descendant-or-self::*[@id]/@id'))
+        groups[heading.get('id')] = aliases
+    return groups
+
+
+def section_body(anchor, aliases, title, content):
+    seen = set()
+    bookmarks = []
+    for alias in aliases:
+        if alias not in seen:
+            bookmarks.append(f'<span class="bookmark" id="{escape(alias)}"></span>')
+            seen.add(alias)
+    heading = f'<h2 id="{escape(anchor)}">{escape(title)}</h2>' if anchor else f'<h2>{escape(title)}</h2>'
+    return ''.join(bookmarks) + heading + content
 
 
 def child_sections(source, sections):
-    old_sections = source.xpath('./h2')
-    groups = [[] for _ in old_sections]
-    for pos, heading in enumerate(old_sections):
-        groups[pos].append(heading.get('id'))
-        element = heading.getnext()
-        while element is not None and element.tag != 'h2':
-            groups[pos].extend(element.xpath('descendant-or-self::*[@id]/@id'))
-            element = element.getnext()
+    groups = archive_sections(source)
     output = []
-    for index, (title, content) in enumerate(sections):
-        ids = [identifier for group in (groups[index:] if index == len(sections) - 1 else groups[index:index + 1]) for identifier in group if identifier]
-        heading_attr = f' id="{escape(ids[0])}"' if ids else ''
-        anchors = ''.join(f'<span class="bookmark" id="{escape(identifier)}"></span>' for identifier in dict.fromkeys(ids[1:]))
-        output.append(f'<section class="record-section">{anchors}<h2{heading_attr}>{escape(title)}</h2>{content}</section>')
+    for topic, title, content in sections:
+        anchor = None
+        aliases = ()
+        if topic:
+            # Some source IDs include a jurisdiction-specific council count.
+            anchor, = (identifier for identifier in groups if identifier.startswith(topic))
+            aliases = groups.pop(anchor)
+        output.append(f'<section class="record-section">{section_body(anchor, aliases, title, content)}</section>')
+    if groups:
+        raise ValueError(f'Unmapped archive topics: {", ".join(groups)}')
     return ''.join(output)
 
 
@@ -440,8 +464,13 @@ def rfc_reader(route, archive, model):
     if record is None:
         title = f'{identifier} archive profile'
         lead = RFC_STATUS_COPY['extended_scope']
-        sections = [('Find a current specification', links([('/rfcs?track=Core', 'Browse core specifications'), ('/governance#working-groups', 'Find a Working Group')])
-                     + f'<details class="reference"><summary>Source identifier</summary><p><code>{identifier}</code></p></details>')]
+        sections = [
+            ('1-governance-metadata', 'Source identifier', f'<p><code>{identifier}</code></p>'
+             + f'<p>{link("/governance#working-groups", "Find a Working Group")}</p>'),
+            ('2-normative-requirements', 'Find a current specification',
+             paragraph('Use the current specification registry to look up requirements and their sources.')
+             + links([('/rfcs?track=Core', 'Browse core specifications'), ('/conformance', 'See what the browser can check')])),
+        ]
         return title, lead, child_sections(archive, sections), {'id': identifier, 'kind': 'specifications', 'status': 'Unverified', 'track': 'Extended',
             'meta': {'title': f'{identifier} archive profile | NigeriaStack',
                      'description': f'Read the preserved {identifier} profile and see which approval and Working Group details require verification.'},
@@ -452,19 +481,20 @@ def rfc_reader(route, archive, model):
     related = [(f'/governance#{group}', WORKING_GROUPS[group]['title'])]
     if identifier == 'NS-RFC-014':
         related.extend([('/governance#wg-03', 'Joint review with the consent, privacy and public revenue group'), ('/protocols/lga-governance-stack', 'Browse municipal workflows')])
-    artifacts = (paragraph(CHECK_COPY['reference_only']) + links([(record['url'], 'Read the source specification'),
-                   (contribution, 'Prepare a correction for this revision')])
-                 + f'<details class="reference"><summary>Source identifiers</summary><p>Specification <code>{identifier}</code></p>'
-                   f'<p>Source revision <code>{record["blob"]}</code></p></details>')
-    heading = archive.xpath('./h2[1]')[0]
-    req_heading = archive.xpath('./h2[2]')[0]
-    kept_ids = {heading.get('id'), req_heading.get('id'), archive.xpath('./h1')[0].get('id')}
-    content = (f'<section class="record-section">{heading_markup(heading, "Status and Working Group")}'
-               + paragraph(RFC_STATUS_COPY['core']) + links(related) + '</section>'
-               + f'<div class="reader">{compatibility_anchors(archive, kept_ids)}<section>{heading_markup(req_heading, "Requirements")}'
-               + '<details class="reference technical-requirements"><summary>Read technical requirements</summary>'
-               + reader_requirements(record) + '</details></section><aside aria-label="Source and verification"><h2>Source and verification</h2>'
-               + artifacts + '</aside></div>')
+    metadata = (paragraph(RFC_STATUS_COPY['core']) + links(related)
+                + '<details class="reference"><summary>Source revision</summary>'
+                + f'<p><code>{record["blob"]}</code></p></details>')
+    requirements = ('<details class="reference technical-requirements"><summary>Read technical requirements</summary>'
+                    + reader_requirements(record) + '</details>')
+    check = paragraph(CHECK_COPY['reference_only'])
+    source = links([(record['url'], 'Read the source specification'), (contribution, 'Prepare a correction for this revision')])
+    groups = archive_sections(archive)
+    labels = ('Status and Working Group', 'Requirements', 'Verification scope', 'Source and corrections')
+    sections = [section_body(anchor, aliases, label, body) for (anchor, aliases), label, body
+                in zip(groups.items(), labels, (metadata, requirements, check, source), strict=True)]
+    content = (f'<section class="record-section">{sections[0]}</section>'
+               f'<div class="reader"><section>{sections[1]}</section>'
+               f'<aside aria-label="Source and verification">{sections[2]}{sections[3]}</aside></div>')
     return f'{title} ({identifier})', record['summary'], content, {
         'id': identifier, 'kind': 'specifications', 'status': RFC_STATUS_COPY['core'], 'track': 'Core',
         'group': [group, 'wg-03'] if identifier == 'NS-RFC-014' else [group],
@@ -475,9 +505,10 @@ def rfc_reader(route, archive, model):
 def guide_record(route, archive, model):
     copy = GUIDE_COPY[route]
     topic, primary, related = GUIDES[route][1:4]
-    sections = [(topic, paragraph(GUIDES[route][4])),
-                ('Applicable specifications', record_links(model, (primary, *related))),
-                ('Check and reference', paragraph(CHECK_COPY['reference_only']) + f'<p>{link(model.rfcs[primary]["url"], "Read the source")}</p>')]
+    sections = [('1-exchange-overview', topic, paragraph(GUIDES[route][4])),
+                ('2-protocol-workflow', 'Applicable specifications', record_links(model, (primary, *related))),
+                ('3-normative-specification', 'Verification and source', paragraph(CHECK_COPY['reference_only'])
+                 + f'<p>{link(model.rfcs[primary]["url"], "Read the source")}</p>')]
     return copy['h1'], copy['lead'], child_sections(archive, sections), {'kind': 'guides', 'topics': [topic]}
 
 
@@ -487,11 +518,16 @@ def industry_record(route, archive, model):
     category = model.sector_by_industry[identifier]
     proposals = tuple(key for key in record['nigeriaStackIntervention']['rfcs'] if key in model.rfcs)
     provenance = record['assessmentProvenance']
-    sections = [('Evidence and gaps', paragraph(f'Assessment: Not yet assessed. Gap: Unassigned. Maturity: Research proposal. Reviewed {provenance["reviewedOn"]}.')
-                 + f'<p>{link(LEDGER_SOURCE, "Read the industry ledger")}</p>'),
-                ('Related specifications', record_links(model, proposals) + paragraph('These are proposed bindings. Confirm which specifications fit your workflow before adoption.')),
-                ('Prepare a correction', f'<p>{link("/governance#contribute", "Share a source or prepare a local draft")}</p>')]
-    return record['name'], f'{category}. See the proposed integration references and current evidence.', child_sections(archive, sections), {
+    sections = [
+        ('1-existing-nigerian-services', 'Industry evidence', paragraph('NigeriaStack has yet to assess current services and coverage in this industry.')),
+        ('2-cross-provider-interoperability', 'Workflows to assess',
+         paragraph('No integration gap has been assigned to this industry. If you share a source, describe where the workflow breaks and who it affects.')),
+        ('3-relevant-open-specifications', 'Proposed specifications', record_links(model, proposals)),
+        ('4-industry-evidence-ledger', 'Sources and corrections',
+         paragraph(f'Industry ledger reviewed {provenance["reviewedOn"]}.')
+         + links([(LEDGER_SOURCE, 'Read the industry ledger'), ('/governance#contribute', 'Share a source or prepare a correction')])),
+    ]
+    return record['name'], f'{category}. The specifications below are research proposals for this industry.', child_sections(archive, sections), {
         'kind': 'industries', 'id': identifier, 'sector': category, 'gap': 'Unassigned', 'maturity': 'Research proposal', 'status': 'Not yet assessed',
         'aliases': [model.rfcs[rfc]['title'] for rfc in proposals],
         'meta': {'description': f'Find proposed NigeriaStack specifications for {record["name"]} and see the current industry assessment.'},
@@ -503,11 +539,18 @@ def state_record(route, archive, model):
     record = model.states[code]
     provenance = model.readiness[code]['assessmentProvenance']
     values = ''.join(f'<div><dt>{escape(label)}</dt><dd>Not yet assessed</dd></div>' for label in model.dimensions.values())
-    sections = [('Directory record', paragraph(f'{record["zone"]}. Administrative seat: {record["capital"]}. Council records: {record["lgaCount"]}.')),
-                ('Service readiness', f'<dl class="fact-list">{values}</dl>' + paragraph(f'Reviewed {next(iter(provenance.values()))["reviewedOn"]}. The atlas has no qualifying observations for these dimensions.')),
-                ('Councils in this jurisdiction', f'<p>{link(f"/atlas/lga-774?jurisdiction={code}", "Browse and filter councils")}</p>' + links((url, model.councils[url]['name']) for url in model.councils_by_state[code])),
-                ('Source', links([(ATLAS_SOURCE + '/subnational-36states-fct-atlas.json', 'Read the state and FCT evidence')]))]
-    return record['stateName'], f'Find councils in {record["stateName"]} and see the dimensions tracked in the readiness assessment.', child_sections(archive, sections), {
+    sections = [
+        ('1-jurisdictional-overview', 'Directory record',
+         paragraph(f'{record["zone"]}. Administrative seat: {record["capital"]}. Council records: {record["lgaCount"]}.')),
+        ('2-eight-dimension-service-readiness', 'Service readiness', f'<dl class="fact-list">{values}</dl>'),
+        ('3-constitutional-council-roster', 'Councils in this jurisdiction',
+         f'<p>{link(f"/atlas/lga-774?jurisdiction={code}", "Browse and filter councils")}</p>'
+         + links((url, model.councils[url]['name']) for url in model.councils_by_state[code])),
+        ('4-data-provenance', 'Sources and assessment limits',
+         paragraph(f'The Atlas found no evidence sufficient to assess these services as of the {next(iter(provenance.values()))["reviewedOn"]} review.')
+         + links([(ATLAS_SOURCE + '/subnational-36states-fct-atlas.json', 'Read the state and FCT evidence')])),
+    ]
+    return record['stateName'], f'Find councils and check what the Atlas has assessed in {record["stateName"]}.', child_sections(archive, sections), {
         'kind': 'states', 'id': code, 'jurisdiction': code, 'aliases': [record['zone']], 'status': 'Not yet assessed',
         'dimension': list(model.dimensions),
         'meta': {'description': f'Read the {record["stateName"]} profile, related council directory and evidence available for service readiness.'},
@@ -525,11 +568,17 @@ def council_record(route, archive, model):
     identity = 'The reviewed source corroborates the directory name.' if record['checked'] and sources else 'The directory name or source match still needs review.'
     if not record['checked']:
         identity += f' The reviewed registry lists the spelling {record["reviewed_name"]}. Confirm the name with the responsible authority.'
-    sections = [('Council identity', paragraph(identity) + paragraph(f'Directory code: {record["code"]}. Reviewed {audit["reviewedOn"]}.')
-                 + f'<p>{link(f"/atlas/states/{code}", jurisdiction)}</p>' + (links(sources) if sources else '')),
-                ('Proposed municipal workflows', links([('/protocols/lga-governance-stack', 'Browse municipal workflows'), ('/rfcs/NS-RFC-014', 'Read the municipal specification')])),
-                ('Service availability', paragraph('The Atlas has not assessed local services. Ask the responsible authority which services are available.')
-                 + f'<p>{link(ATLAS_SOURCE + "/lga-774-constitutional-registry.json", "Read the council registry")}</p>')]
+    sections = [
+        ('1-local-government-overview', 'Council identity',
+         paragraph(f'Directory code: {record["code"]}.') + f'<p>{link(f"/atlas/states/{code}", jurisdiction)}</p>'),
+        ('2-municipal-service-workflows', 'Proposed municipal workflows',
+         links([('/protocols/lga-governance-stack', 'Browse municipal workflows'), ('/rfcs/NS-RFC-014', 'Read the municipal specification')])),
+        ('3-canonical-name-provenance', 'Name and sources', paragraph(identity)
+         + paragraph(f'Name reviewed {audit["reviewedOn"]}.')
+         + links([*sources, (ATLAS_SOURCE + '/lga-774-constitutional-registry.json', 'Read the council registry')])),
+        ('4-local-integration-provenance', 'Service availability',
+         paragraph('Ask the council which services are open. The Atlas has yet to assess local service availability.')),
+    ]
     return title, f'Council directory entry in {jurisdiction}.', child_sections(archive, sections), {
         'kind': 'councils', 'id': record['code'], 'jurisdiction': code, 'place': jurisdiction, 'aliases': record['aliases'] + [jurisdiction], 'status': 'Directory record',
         'meta': {'title': f'{title} in {jurisdiction} | NigeriaStack Atlas',
@@ -559,10 +608,14 @@ def module_record(route, archive, model):
     record = model.modules[route]
     identifier = record['moduleId']
     title, action = MODULE_DETAILS[int(identifier[4:]) - 1]
-    sections = [('Proposed workflow', paragraph(action)),
-                ('Authority and service availability', paragraph('Implementation and service availability are unassessed. Confirm the competent authority, access channels and any service fees before use.')),
-                ('Specifications and directory', record_links(model, ('NS-RFC-014', 'NS-RFC-004'))
-                 + links([('/atlas/lga-774', 'Find a council'), ('/governance#wg-05', 'Find the Working Group'), (ATLAS_SOURCE + '/lga-14-service-modules-spec.json', 'Read the module source')]))]
+    sections = [
+        ('1-municipal-workflow', 'Authority and service availability',
+         paragraph('Confirm who runs the service, how to access it and what it costs. The module is a proposal and deployment has yet to be assessed.')),
+        ('2-offline-first-capture', 'Proposed workflow', paragraph(action)),
+        ('3-conformance--atlas-integration', 'Specifications and directory', record_links(model, ('NS-RFC-014', 'NS-RFC-004'))
+         + links([('/atlas/lga-774', 'Find a council'), ('/governance#wg-05', 'Find the Working Group'),
+                  (ATLAS_SOURCE + '/lga-14-service-modules-spec.json', 'Read the module source')])),
+    ]
     return title, f'{record["canonicalName"]}. A proposed municipal workflow for the institutions responsible for this service.', child_sections(archive, sections), {
         'kind': 'municipal', 'id': identifier, 'status': 'Research proposal', 'aliases': [record['canonicalName']],
     }

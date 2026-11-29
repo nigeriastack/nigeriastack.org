@@ -1,0 +1,10 @@
+{
+  "testedAgainst": "local Wrangler Pages runtime",
+  "allResourceBytesAndCanonicalRequestsPass": true,
+  "httpResources": 969,
+  "sitemapCanonicalPages": 955,
+  "queryRedirectPreserved": true,
+  "missingRouteReturned": 404,
+  "productionDeployed": false,
+  "sourceReceiptSha256": "0fffa9c5b42509492fe461c54a8b8eefa13f34ed4091c36ed3ed87c51d710d77"
+}

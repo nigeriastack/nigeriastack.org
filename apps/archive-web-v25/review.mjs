@@ -382,6 +382,10 @@ function connectReturnLinks() {
   for (const link of document.querySelectorAll('[data-return-collection]')) {
     if (canonicalPath(new URL(link.href).pathname) === path) link.href = directoryHref(from);
   }
+  if (from === '/#architecture') {
+    const link = document.querySelector('[data-return-architecture]');
+    if (link) link.hidden = false;
+  }
   if (path === '/search') {
     const link = document.querySelector('[data-return-search]');
     if (link) {
@@ -570,12 +574,13 @@ function connectDraft(form) {
     downloadFile(update(), 'nigeriastack-contribution-draft.txt', 'text/plain;charset=utf-8');
     say('Local draft ready to download.');
   });
-  for (const fields of form.querySelectorAll('fieldset[data-draft-fields]')) fields.disabled = false;
+  form.hidden = false;
 }
 
 if (typeof document !== 'undefined') {
   document.querySelectorAll('form[data-collection]').forEach(connectCollection);
   document.querySelectorAll('form[data-proposal-draft]').forEach(connectDraft);
+  for (const actions of document.querySelectorAll('[data-draft-actions]')) actions.hidden = false;
   const workflow = document.querySelector('form[data-workflow-select]');
   workflow?.addEventListener('submit', event => {
     const route = workflow.elements.namedItem('id').selectedOptions[0]?.dataset.moduleRoute;

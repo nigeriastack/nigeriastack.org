@@ -1,0 +1,244 @@
+{
+  "buildReceiptSha256": "0fffa9c5b42509492fe461c54a8b8eefa13f34ed4091c36ed3ed87c51d710d77",
+  "counts": {
+    "routes": 955,
+    "parentCases": 28,
+    "baseCases": 3820,
+    "stressCases": 72,
+    "failedRoutes": 0,
+    "failures": 0
+  },
+  "failures": [],
+  "keyboardAndPreferences": [
+    {
+      "width": 320,
+      "case": "Skip to content, forced colours and reduced motion",
+      "mode": {
+        "forced": true,
+        "motion": true,
+        "scrollBehavior": "auto"
+      }
+    },
+    {
+      "width": 320,
+      "case": "NS-RFC-001 keyboard entry, exit and labelled technical table",
+      "horizontalOverflowContainedWithinTable": 133,
+      "focusOutline": [
+        "solid",
+        3,
+        "rgba(5, 0, 73, 0.8)"
+      ]
+    },
+    {
+      "width": 320,
+      "case": "NS-RFC-014 keyboard entry, exit and labelled technical table",
+      "horizontalOverflowContainedWithinTable": 0,
+      "focusOutline": [
+        "solid",
+        3,
+        "rgba(5, 0, 73, 0.8)"
+      ]
+    },
+    {
+      "width": 320,
+      "case": "Conformance keyboard focus and successful result status",
+      "focusOutline": [
+        "solid",
+        3,
+        "rgba(5, 0, 73, 0.8)"
+      ],
+      "statusText": "Check passed. The document matches the supplied digest."
+    },
+    {
+      "width": 1440,
+      "case": "Skip to content, forced colours and reduced motion",
+      "mode": {
+        "forced": true,
+        "motion": true,
+        "scrollBehavior": "auto"
+      }
+    },
+    {
+      "width": 1440,
+      "case": "NS-RFC-001 keyboard entry, exit and labelled technical table",
+      "horizontalOverflowContainedWithinTable": 0,
+      "focusOutline": [
+        "solid",
+        3,
+        "rgba(5, 0, 73, 0.8)"
+      ]
+    },
+    {
+      "width": 1440,
+      "case": "NS-RFC-014 keyboard entry, exit and labelled technical table",
+      "horizontalOverflowContainedWithinTable": 0,
+      "focusOutline": [
+        "solid",
+        3,
+        "rgba(5, 0, 73, 0.8)"
+      ]
+    },
+    {
+      "width": 1440,
+      "case": "Conformance keyboard focus and successful result status",
+      "focusOutline": [
+        "solid",
+        3,
+        "rgba(5, 0, 73, 0.8)"
+      ],
+      "statusText": "Check passed. The document matches the supplied digest."
+    }
+  ],
+  "axe": [
+    {
+      "route": "/",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/sectors",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/protocols",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/rfcs",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/conformance",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/atlas",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/governance",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/rfcs/NS-RFC-001",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/rfcs/NS-RFC-014",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/rfcs/NS-RFC-080",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/atlas/states/LA",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/atlas/lga-774",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/atlas/lga-774/AB/AB-LGA-01",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/protocols/lga-governance-stack",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/search",
+      "width": 320,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/sectors",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/protocols",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/rfcs",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/conformance",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/atlas",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/governance",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/rfcs/NS-RFC-001",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/rfcs/NS-RFC-014",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/rfcs/NS-RFC-080",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/atlas/states/LA",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/atlas/lga-774",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/atlas/lga-774/AB/AB-LGA-01",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/protocols/lga-governance-stack",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/search",
+      "width": 1440,
+      "violations": []
+    }
+  ]
+}

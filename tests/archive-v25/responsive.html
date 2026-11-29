@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>NigeriaStack responsive verification</title>
+<style>
+body { font: 1rem/1.5 system-ui; margin: 2rem; }
+iframe { position: absolute; left: -10000px; height: 900px; border: 0; }
+pre { white-space: pre-wrap; }
+</style>
+<h1>NigeriaStack responsive verification</h1>
+<p id="status" role="status">Loading the route inventory.</p>
+<a id="receipt" hidden download="responsive-receipt.json">Download the responsive receipt</a>
+<pre id="report"></pre>
+<script type="module">
+const widths = [1440, 768, 390, 320];
+const inventory = await fetch('./routes.json').then(response => response.json());
+const status = document.querySelector('#status');
+const parentRoutes = new Set(inventory.parents);
+const spacing = '* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; } p { margin-block-end: 2em !important; }';
+const controls = 'a[href], button, input, select, textarea, summary';
+const standaloneControls = 'nav a[href], .link-list a[href], .architecture a[href], .source-action a[href], .record-results a[href], .table-results a[href], [data-group-intake], [data-open-intake], button, input, select, textarea, summary';
+const failures = [];
+const checked = [];
+const active = new Set(new URLSearchParams(location.search).has('sample') ? inventory.samples : inventory.routes);
+
+function routeFailure(route, width, condition, issue) {
+  if (!condition) failures.push({ route, width, issue });
+}
+
+function visible(node) {
+  const rect = node.getBoundingClientRect();
+  return rect.height > 0 && rect.width > 0 && node.checkVisibility({ visibilityProperty: true });
+}
+
+function inspect(frame, route, width, state) {
+  const doc = frame.contentDocument;
+  const win = frame.contentWindow;
+  const root = doc.documentElement;
+  const main = doc.querySelector('main');
+  const label = main?.querySelector('h1');
+  const target = main && Array.from(main.querySelectorAll(controls)).find(visible);
+  const layout = { width: win.innerWidth, flow: root.scrollWidth, inner: root.clientWidth, body: doc.body.scrollWidth };
+  const offender = layout.flow > layout.inner && Array.from(doc.querySelectorAll('body *'))
+    .filter(node => visible(node) && !node.closest('.table-scroll, .table-results'))
+    .find(node => node.getBoundingClientRect().right > layout.inner + 1);
+  const prefix = `${state} at ${width}px`;
+  routeFailure(route, width, layout.width === width, `${prefix} measured at ${layout.width}px`);
+  routeFailure(route, width, layout.flow <= layout.inner && layout.body <= layout.inner,
+               `${prefix} overflows (${layout.flow}/${layout.body} actual, ${layout.inner} usable) at ${offender?.localName ?? 'unknown element'} ${offender?.className ?? ''}`);
+  routeFailure(route, width, Boolean(label?.textContent.trim()) && visible(label), `${prefix} lacks a visible H1`);
+  routeFailure(route, width, Boolean(target), `${prefix} lacks a visible task control`);
+  if (state === 'initial' && width <= 390) {
+    const small = Array.from(doc.querySelectorAll(standaloneControls))
+      .filter(node => visible(node) && !node.disabled && !node.classList.contains('skip'))
+      .filter(node => {
+        const { width: w, height: h } = node.getBoundingClientRect();
+        return w < 44 || h < 44;
+      });
+    for (const node of small) {
+      const rect = node.getBoundingClientRect();
+      routeFailure(route, width, false,
+                   `${prefix} target ${node.textContent.trim().slice(0, 50) || node.name} is ${Math.round(rect.width)}×${Math.round(rect.height)}`);
+    }
+  }
+  checked.push({ route, width, state, heading: label?.textContent.trim(), firstControl: target?.textContent.trim().slice(0, 80) || target?.name });
+}
+
+function shrinkToFit(frame, width) {
+  frame.width = width;
+  // Read the new frame layout before measuring, including pages in a background tab.
+  frame.getBoundingClientRect();
+  frame.contentDocument?.documentElement.getBoundingClientRect();
+}
+
+async function inspectRoute(frame, route) {
+  try {
+    const loaded = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(Error('document load timed out')), 15000);
+      frame.onload = () => { clearTimeout(timer); resolve(); };
+      frame.src = `${route.replace(/\/$/, '')}/`;
+    });
+    await loaded;
+    const doc = frame.contentDocument;
+    for (const width of widths) {
+      shrinkToFit(frame, width);
+      inspect(frame, route, width, 'initial');
+    }
+    if (inventory.samples.includes(route)) {
+      for (const details of doc.querySelectorAll('main details')) details.open = true;
+      const style = doc.createElement('style');
+      style.textContent = spacing;
+      doc.head.append(style);
+      inspect(frame, route, 320, 'open disclosures and text spacing');
+      style.remove();
+      doc.documentElement.style.fontSize = '135%';
+      inspect(frame, route, 320, 'open disclosures and 35% larger root font');
+      doc.documentElement.style.fontSize = '';
+    }
+  } catch (error) {
+    routeFailure(route, null, false, String(error));
+  }
+}
+
+const queue = Array.from(active);
+let completed = 0;
+const workers = Array.from({ length: Math.min(6, queue.length) }, async (_, index) => {
+  const frame = document.createElement('iframe');
+  frame.title = `Verification frame ${index + 1}`;
+  frame.setAttribute('aria-hidden', 'true');
+  frame.tabIndex = -1;
+  document.body.append(frame);
+  while (queue.length) {
+    const route = queue.shift();
+    await inspectRoute(frame, route);
+    completed += 1;
+    status.textContent = `Verified ${completed} of ${active.size} page layouts.`;
+  }
+  frame.remove();
+});
+await Promise.all(workers);
+const counts = { routes: completed, parentCases: checked.filter(row => parentRoutes.has(row.route) && row.state === 'initial').length,
+  baseCases: checked.filter(row => row.state === 'initial').length, stressCases: checked.filter(row => row.state !== 'initial').length,
+  failedRoutes: new Set(failures.map(row => row.route)).size, failures: failures.length };
+const result = { buildReceiptSha256: inventory.buildReceiptSha256, userAgent: navigator.userAgent, counts, checked, failures };
+const receipt = document.querySelector('#receipt');
+receipt.href = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
+receipt.hidden = false;
+status.textContent = `${failures.length ? 'Completed with findings' : 'Passed'} on ${completed} pages. ${counts.baseCases} measured base cases and ${counts.stressCases} viewport stress cases.`;
+document.querySelector('#report').textContent = JSON.stringify({ buildReceiptSha256: result.buildReceiptSha256, userAgent: result.userAgent, counts,
+  failures: failures.slice(0, 30), failedByIssue: Object.entries(failures.reduce((counts, row) => {
+    const kind = row.issue.replace(/^.*? at \d+px /, '').split(' is ')[0];
+    counts[kind] = (counts[kind] ?? 0) + 1;
+    return counts;
+  }, {})).sort((a, b) => b[1] - a[1]).slice(0, 20) }, null, 2);
+</script>
+</html>

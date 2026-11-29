@@ -55,3 +55,9 @@ The brand and webcopy revision adds the grouped footer and the optically framed 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python apps/archive-web-v25/audit_editorial.py /path/to/review-output /path/to/review-build-receipt.json
 ```
+
+## v2.6 delivery
+
+Use the [manuscript and parent-page checks](../../.agents/skills/nigeriastack-release-readback/SKILL.md) on the complete serving-file receipt. The manuscript includes the 955 pages, governed metadata and shared navigation. The parent-page review produces four viewport renders for each of the seven parent routes.
+
+`stage_pages.py` defaults to an owner-review package with no indexing. Pass `--indexed-candidate` to prepare the separate package for public Cloudflare Pages publication. It retains canonical URLs and reviewed page content, adds a sitemap and robots file, and serves the published routes at the canonical extensionless paths. The command creates an archive and a SHA-256 receipt. It performs no deployment. Use the existing Cloudflare project and deployment method when publishing, and record the production domain and rollback deployment ID.

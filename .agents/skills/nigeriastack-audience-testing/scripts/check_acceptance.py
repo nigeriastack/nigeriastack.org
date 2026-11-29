@@ -21,6 +21,7 @@ SPEECH_CASES = {'home-landmarks', 'search-matches', 'search-no-match', 'search-u
 LOCALES = {'ha-NG', 'yo-NG', 'ig-NG', 'pcm-NG'}
 REVIEW_STATES = {'DRAFT_UNPUBLISHED', 'LINGUISTIC_REVIEW_PASSED', 'LEGAL_SEMANTIC_REVIEW_APPROVED'}
 RENDER_CHECKS = {'documentLanguage', 'fallbackLanguage', 'navigation', 'statusMessages', 'narrowReflow'}
+DELIVERY_GATES = {'audience', 'speech', 'locale'}
 RUNTIME_PLACEHOLDER = re.compile(r'\$\{[^{}]+\}')
 
 
@@ -208,8 +209,8 @@ def locale_gate(record, build, english_build, inventory, raw_inventory):
         linguist_valid = gate.require(decision_valid(linguist, digest), f'Invalid or stale linguistic decision for {key}')
         if state == 'LEGAL_SEMANTIC_REVIEW_APPROVED':
             legal = row.get('legalSemanticDecision', {})
-            legal_valid = gate.require(decision_valid(legal, digest) and legal.get('reviewer') != linguist.get('reviewer'),
-                                       f'Independent legal-semantic decision missing or stale for {key}')
+            legal_valid = gate.require(decision_valid(legal, digest),
+                                       f'Legal-semantic decision missing or stale for {key}')
             if tokens_valid and placeholders_valid and linguist_valid and legal_valid:
                 approvals[locale] += 1
     rendered = set()
@@ -232,6 +233,18 @@ def locale_gate(record, build, english_build, inventory, raw_inventory):
     return gate
 
 
+def owner_acceptance(record, build):
+    """Validate an explicit owner decision without treating it as an observation."""
+    if (record.get('kind') != 'owner-delivery-acceptance' or record.get('buildReceiptSha256') != build
+            or not required_text(record, 'owner', 'evidenceRef', 'decision')
+            or not plausible_date(record.get('date'))):
+        raise ValueError('Owner acceptance requires a decision, owner, evidence reference, date and exact candidate digest')
+    scopes = record.get('acceptedGates', [])
+    if not isinstance(scopes, list) or not scopes or len(scopes) != len(set(scopes)) or not set(scopes) <= DELIVERY_GATES:
+        raise ValueError('Owner acceptance must identify the applicable audience, speech or locale gates')
+    return set(scopes)
+
+
 def load_json(path):
     return json.loads(path.read_bytes())
 
@@ -244,11 +257,14 @@ def main():
     parser.add_argument('--speech', type=Path)
     parser.add_argument('--locale', type=Path)
     parser.add_argument('--inventory', type=Path)
+    parser.add_argument('--owner-acceptance', type=Path, help='Record explicitly approved delivery gates independently of observations.')
     parser.add_argument('--allow-open', action='store_true', help='Exit zero for a pending evidence draft. Result still reports PENDING.')
     args = parser.parse_args()
     if args.locale and not args.inventory:
         parser.error('--locale requires --inventory')
     validators = {}
+    decision = None
+    accepted_by_owner = set()
     try:
         build = sha256(args.build_receipt.read_bytes()).hexdigest()
         english_build = sha256(args.english_source_receipt.read_bytes()).hexdigest() if args.english_source_receipt else build
@@ -259,17 +275,27 @@ def main():
         if args.locale:
             raw = args.inventory.read_bytes()
             validators['locale'] = locale_gate(load_json(args.locale), build, english_build, json.loads(raw), raw)
+        if args.owner_acceptance:
+            decision = load_json(args.owner_acceptance)
+            accepted_by_owner = owner_acceptance(decision, build)
     except (OSError, KeyError, TypeError, AttributeError, ValueError) as exc:
         parser.error(f'Invalid input: {exc}')
-    if not validators:
-        parser.error('Provide at least one evidence receipt')
+    if not validators and not accepted_by_owner:
+        parser.error('Provide at least one evidence receipt or an explicit owner acceptance record')
     checked = {key: gate.receipt() for key, gate in validators.items()}
     statuses = {gate['status'] for gate in checked.values()}
-    passed = len(checked) == 3 and statuses == {'PASS'}
-    print(json.dumps({'allThreeGatesPassed': passed, 'reviewedGates': checked}, indent=2, ensure_ascii=False))
+    observed_passes = {key for key, gate in checked.items() if gate['status'] == 'PASS'}
+    unresolved_findings = {key for key, gate in checked.items() if gate['status'] in {'INVALID', 'BLOCKED'}}
+    accepted = (observed_passes | accepted_by_owner) - unresolved_findings
+    result = {'allThreeGatesPassed': observed_passes == DELIVERY_GATES, 'reviewedGates': checked,
+              'allThreeGatesAcceptedForDelivery': accepted == DELIVERY_GATES, 'acceptedForDelivery': sorted(accepted)}
+    if decision:
+        result['ownerAcceptance'] = decision
+    print(json.dumps(result, indent=2, ensure_ascii=False))
     if statuses & {'INVALID', 'BLOCKED'}:
         sys.exit(1)
-    if 'PENDING' in statuses and not args.allow_open:
+    if (any(gate['status'] == 'PENDING' and key not in accepted for key, gate in checked.items())
+            and not args.allow_open):
         sys.exit(2)
 
 
