@@ -1,0 +1,316 @@
+{
+  "status": "PASS",
+  "parentPages": 7,
+  "buildReceiptSha256": "0fffa9c5b42509492fe461c54a8b8eefa13f34ed4091c36ed3ed87c51d710d77",
+  "chromium": "158.0.8127.36",
+  "artboards": [
+    {
+      "route": "/",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "heading": "Make Nigeria’s digital systems work together",
+      "htmlSha256": "f241d61591b8842ccf889ea571fdc20c3eea18e9f10e03bca8d64fd9caa41bda",
+      "screenshot": "home-320.png",
+      "screenshotSha256": "1cdc0d5f3bd7485f8e8d2959a2438419333b35c78c39ece1bc3b326af232598b"
+    },
+    {
+      "route": "/sectors",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "heading": "Find standards for your industry",
+      "htmlSha256": "56badb7f4a29dbd6a70e60250ecaf5327fefb0fe8aacecf445ddd77258163956",
+      "screenshot": "industries-320.png",
+      "screenshotSha256": "92a5942cdbb14823f99ef0900339db22f6a07cfd8da6d8cc8fec126e418ac764"
+    },
+    {
+      "route": "/protocols",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "heading": "Choose a protocol for your integration",
+      "htmlSha256": "5aca86d485d19b45f9d21e4c804e28335200a6b0be0b6ae8aabf95a4f205625d",
+      "screenshot": "protocols-320.png",
+      "screenshotSha256": "1b4e947bce7861c660582136b621d018a2bd2940bdb6c83226eb77ef04881eae"
+    },
+    {
+      "route": "/rfcs",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "heading": "Find a NigeriaStack specification",
+      "htmlSha256": "9ef5827e2b4809ecd1dc16356e087e4074374bbbb28c7d1c9fe18c9b6f2083fa",
+      "screenshot": "specifications-320.png",
+      "screenshotSha256": "10ca32a2cfeb6bb3420e62bab473d0d025e9259802f8f3ae8eabf34a288a41d9"
+    },
+    {
+      "route": "/conformance",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "heading": "Test an integration rule",
+      "htmlSha256": "c4669907575cbc3b5f7fd36f810cd4495d7cdd770e673b2c4944d4edb5491d05",
+      "screenshot": "conformance-320.png",
+      "screenshotSha256": "4614a9bafab9ce74aadfcc4f4e4b67692f1ca6fce7f8f2712da7c436198d32de"
+    },
+    {
+      "route": "/atlas",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "heading": "Find a state or council",
+      "htmlSha256": "f0d6a68e655e5d66232fab99d7fea973d41c714e185b365a8b43e60bfe73164c",
+      "screenshot": "atlas-320.png",
+      "screenshotSha256": "47e67ccaf7fe7a79ac739c17cd910084ff964ac1d6403bf4dcdd12f33ce3df23"
+    },
+    {
+      "route": "/governance",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "heading": "How NigeriaStack is governed",
+      "htmlSha256": "d1e990d6c456d470d4500acd9a63fd72bf7d992b976e5a81a42a5dcfac7e4d4b",
+      "screenshot": "governance-320.png",
+      "screenshotSha256": "bb32d697e6f1ca2cfeea1f71957db1700262fd5b6fe138c48154948ca90cfcba"
+    },
+    {
+      "route": "/",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "heading": "Make Nigeria’s digital systems work together",
+      "htmlSha256": "f241d61591b8842ccf889ea571fdc20c3eea18e9f10e03bca8d64fd9caa41bda",
+      "screenshot": "home-390.png",
+      "screenshotSha256": "3570b65f2186634f35a3f00479c094bff802023fabe66785fb071414ff670106"
+    },
+    {
+      "route": "/sectors",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "heading": "Find standards for your industry",
+      "htmlSha256": "56badb7f4a29dbd6a70e60250ecaf5327fefb0fe8aacecf445ddd77258163956",
+      "screenshot": "industries-390.png",
+      "screenshotSha256": "a5f1745197de9799544dcc0e7d86c7bfed6951bb0053836eb502788385e2f370"
+    },
+    {
+      "route": "/protocols",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "heading": "Choose a protocol for your integration",
+      "htmlSha256": "5aca86d485d19b45f9d21e4c804e28335200a6b0be0b6ae8aabf95a4f205625d",
+      "screenshot": "protocols-390.png",
+      "screenshotSha256": "a2e750bab14e1b90e410272c55b5785e386d438975ca9669338bfc4725b460f1"
+    },
+    {
+      "route": "/rfcs",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "heading": "Find a NigeriaStack specification",
+      "htmlSha256": "9ef5827e2b4809ecd1dc16356e087e4074374bbbb28c7d1c9fe18c9b6f2083fa",
+      "screenshot": "specifications-390.png",
+      "screenshotSha256": "b3a0c27f3ea427cbefdded676570f1b62d2866c741463301ca90aa55a74de3ad"
+    },
+    {
+      "route": "/conformance",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "heading": "Test an integration rule",
+      "htmlSha256": "c4669907575cbc3b5f7fd36f810cd4495d7cdd770e673b2c4944d4edb5491d05",
+      "screenshot": "conformance-390.png",
+      "screenshotSha256": "2ae85a94f0d772b7d6a2423e3e2832b00759d0520d711fe8540ccfb825d8e440"
+    },
+    {
+      "route": "/atlas",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "heading": "Find a state or council",
+      "htmlSha256": "f0d6a68e655e5d66232fab99d7fea973d41c714e185b365a8b43e60bfe73164c",
+      "screenshot": "atlas-390.png",
+      "screenshotSha256": "2c2341a44eb7591572448aaa7ccced1051413367509c477ffc03b239fab4967d"
+    },
+    {
+      "route": "/governance",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "heading": "How NigeriaStack is governed",
+      "htmlSha256": "d1e990d6c456d470d4500acd9a63fd72bf7d992b976e5a81a42a5dcfac7e4d4b",
+      "screenshot": "governance-390.png",
+      "screenshotSha256": "170c8266e13adf23f1b78858ecebf58404c5d422aeabfa47aca1b727a65ca786"
+    },
+    {
+      "route": "/",
+      "viewport": {
+        "width": 768,
+        "height": 1080
+      },
+      "heading": "Make Nigeria’s digital systems work together",
+      "htmlSha256": "f241d61591b8842ccf889ea571fdc20c3eea18e9f10e03bca8d64fd9caa41bda",
+      "screenshot": "home-768.png",
+      "screenshotSha256": "2a41096dfe873e9c2b220cc8fcf4141b1f9edc26e682b37bd25daaf678380162"
+    },
+    {
+      "route": "/sectors",
+      "viewport": {
+        "width": 768,
+        "height": 1080
+      },
+      "heading": "Find standards for your industry",
+      "htmlSha256": "56badb7f4a29dbd6a70e60250ecaf5327fefb0fe8aacecf445ddd77258163956",
+      "screenshot": "industries-768.png",
+      "screenshotSha256": "b09a08673e93549bf55ce71b59889ff9f678d37c6b4d81cb2203693024789930"
+    },
+    {
+      "route": "/protocols",
+      "viewport": {
+        "width": 768,
+        "height": 1080
+      },
+      "heading": "Choose a protocol for your integration",
+      "htmlSha256": "5aca86d485d19b45f9d21e4c804e28335200a6b0be0b6ae8aabf95a4f205625d",
+      "screenshot": "protocols-768.png",
+      "screenshotSha256": "3422a614e955df5cb6f17962863ed480de418599274aefa00ca6fb463d09b631"
+    },
+    {
+      "route": "/rfcs",
+      "viewport": {
+        "width": 768,
+        "height": 1080
+      },
+      "heading": "Find a NigeriaStack specification",
+      "htmlSha256": "9ef5827e2b4809ecd1dc16356e087e4074374bbbb28c7d1c9fe18c9b6f2083fa",
+      "screenshot": "specifications-768.png",
+      "screenshotSha256": "59e064e65f564fdd43a520846fddf4e140381b2600f60e4a3490c32864933d05"
+    },
+    {
+      "route": "/conformance",
+      "viewport": {
+        "width": 768,
+        "height": 1080
+      },
+      "heading": "Test an integration rule",
+      "htmlSha256": "c4669907575cbc3b5f7fd36f810cd4495d7cdd770e673b2c4944d4edb5491d05",
+      "screenshot": "conformance-768.png",
+      "screenshotSha256": "71f27c3cd0ddcf285fab4068b147302819b845d0b1f5f83c1c6e80a246e8f599"
+    },
+    {
+      "route": "/atlas",
+      "viewport": {
+        "width": 768,
+        "height": 1080
+      },
+      "heading": "Find a state or council",
+      "htmlSha256": "f0d6a68e655e5d66232fab99d7fea973d41c714e185b365a8b43e60bfe73164c",
+      "screenshot": "atlas-768.png",
+      "screenshotSha256": "4abc2c29beef6acbed00c200240616e5a6c871bf50644cb703af82636a6e3783"
+    },
+    {
+      "route": "/governance",
+      "viewport": {
+        "width": 768,
+        "height": 1080
+      },
+      "heading": "How NigeriaStack is governed",
+      "htmlSha256": "d1e990d6c456d470d4500acd9a63fd72bf7d992b976e5a81a42a5dcfac7e4d4b",
+      "screenshot": "governance-768.png",
+      "screenshotSha256": "26c7250a06763c7fec587eb72823e0b02d5b482d16eea4ce7aad1b1681e3e16b"
+    },
+    {
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "heading": "Make Nigeria’s digital systems work together",
+      "htmlSha256": "f241d61591b8842ccf889ea571fdc20c3eea18e9f10e03bca8d64fd9caa41bda",
+      "screenshot": "home-1440.png",
+      "screenshotSha256": "83e58fc726c769352ecb402b96002271e75ddc2c238d42e8887093a19404270a"
+    },
+    {
+      "route": "/sectors",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "heading": "Find standards for your industry",
+      "htmlSha256": "56badb7f4a29dbd6a70e60250ecaf5327fefb0fe8aacecf445ddd77258163956",
+      "screenshot": "industries-1440.png",
+      "screenshotSha256": "0d9acc0d81fae7e0698855bb4208886d84d7d57c55f5e63648a81936883a3961"
+    },
+    {
+      "route": "/protocols",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "heading": "Choose a protocol for your integration",
+      "htmlSha256": "5aca86d485d19b45f9d21e4c804e28335200a6b0be0b6ae8aabf95a4f205625d",
+      "screenshot": "protocols-1440.png",
+      "screenshotSha256": "7604e57f957b1478acbd265cce005e0afe276175202a202ff7dfcbfb06d12bf6"
+    },
+    {
+      "route": "/rfcs",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "heading": "Find a NigeriaStack specification",
+      "htmlSha256": "9ef5827e2b4809ecd1dc16356e087e4074374bbbb28c7d1c9fe18c9b6f2083fa",
+      "screenshot": "specifications-1440.png",
+      "screenshotSha256": "c26cbf43bc0fe71b742d3591a01ac7390deb2572c335ae2efb9eed812a81e05d"
+    },
+    {
+      "route": "/conformance",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "heading": "Test an integration rule",
+      "htmlSha256": "c4669907575cbc3b5f7fd36f810cd4495d7cdd770e673b2c4944d4edb5491d05",
+      "screenshot": "conformance-1440.png",
+      "screenshotSha256": "93692527224e32e0fabe1557f5e4d66a2d31c3a476ebdd64b6ac98b46444d97b"
+    },
+    {
+      "route": "/atlas",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "heading": "Find a state or council",
+      "htmlSha256": "f0d6a68e655e5d66232fab99d7fea973d41c714e185b365a8b43e60bfe73164c",
+      "screenshot": "atlas-1440.png",
+      "screenshotSha256": "95f551235e4749579453f5b44600de434d18b6257787e9cdf6bc12d31f80ed69"
+    },
+    {
+      "route": "/governance",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "heading": "How NigeriaStack is governed",
+      "htmlSha256": "d1e990d6c456d470d4500acd9a63fd72bf7d992b976e5a81a42a5dcfac7e4d4b",
+      "screenshot": "governance-1440.png",
+      "screenshotSha256": "10f6989a4ded893f7549a488bc8e4d7a1765f62ca94d0f60d8773a2196726506"
+    }
+  ]
+}

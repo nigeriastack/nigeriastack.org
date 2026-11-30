@@ -60,6 +60,7 @@ const ARCHIVED_SOURCE_HEADINGS = new Set([
   '"h1": "NS-RFC-005: LawTree AkomaNtoso-NG Bi-Temporal Statutory & Citation AST",',
   '"h1": "NS-RFC-008: GivePower Bounded Agent Delegation & Human Approval Protocol (ACDP-NG)",',
 ]);
+const ARCHIVED_SOURCE_ANCHORS = /ns-rfc-005-lawtree-akomantoso-ng-bi-temporal-statutory--citation-ast|ns-rfc-008-givepower-bounded-agent-delegation--human-approval-protocol-acdp-ng|NS-RFC-005:\s*LawTree\s+AkomaNtoso-NG|NS-RFC-008:\s*GivePower.*?\(ACDP-NG\)/i;
 
 
 export function auditFileContent(filePath: string, content: string): NomenclatureViolation[] {
@@ -86,7 +87,12 @@ export function auditFileContent(filePath: string, content: string): Nomenclatur
     }
 
 
-    if (!isDeprecationGlossary && !(filePath === ARCHIVED_ROUTE_INDEX && ARCHIVED_SOURCE_HEADINGS.has(line.trim()))) {
+    const isArchivedSourceTrace =
+      (filePath === ARCHIVED_ROUTE_INDEX && ARCHIVED_SOURCE_HEADINGS.has(line.trim())) ||
+      ((filePath.startsWith('docs/review/subnational-municipal-v2.5/') || filePath.startsWith('docs/acceptance/')) &&
+        ARCHIVED_SOURCE_ANCHORS.test(line));
+
+    if (!isDeprecationGlossary && !isArchivedSourceTrace) {
       for (const rule of PROHIBITED_FOREIGN_CLONES) {
         const match = line.match(rule.pattern);
         if (match) {

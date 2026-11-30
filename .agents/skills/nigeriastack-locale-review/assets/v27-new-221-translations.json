@@ -1,0 +1,1262 @@
+{
+  "14 Municipal Service Modules Across 774 Councils": {
+    "ha-NG": "Tsarin Ayyukan Ƙananan Hukumomi 14 a Faɗin Majalisu 774",
+    "yo-NG": "Abala Iṣẹ́ Ìjọba Ìbílẹ̀ 14 Káàkiri Ìgbìmọ̀ Agbègbè 774",
+    "ig-NG": "Mọdụlụ Ọrụ Kansụl 14 Gafee Kansụl 774",
+    "pcm-NG": "14 Council Service Modules Across 774 Councils"
+  },
+  "32-Industry Interoperability Directory (/sectors)": {
+    "ha-NG": "Kundin Haɗa Tsare-tsaren Fannoni 32 (/sectors)",
+    "yo-NG": "Àtòjọ Ìbáṣepọ̀ Àwọn Ètò Fún Ẹ̀ka Iṣẹ́ 32 (/sectors)",
+    "ig-NG": "Ndekọ Njikọta Sistemụ Maka Ngalaba 32 (/sectors)",
+    "pcm-NG": "Directory for How Systems Connect Across 32 Industries (/sectors)"
+  },
+  "36 States & FCT": {
+    "ha-NG": "Jihohi 36 da FCT",
+    "yo-NG": "Ìpínlẹ̀ 36 àti FCT",
+    "ig-NG": "Steeti 36 na FCT",
+    "pcm-NG": "36 States & FCT"
+  },
+  "774 Local Councils & Area Councils": {
+    "ha-NG": "Ƙananan Hukumomi da Majalisun Yanki 774",
+    "yo-NG": "Ìjọba Ìbílẹ̀ àti Ìgbìmọ̀ Agbègbè 774",
+    "ig-NG": "Ọchịchị Ime Obodo na Kansụl Mpaghara 774",
+    "pcm-NG": "774 Local Councils & Area Councils"
+  },
+  "A reproducible conformance test demonstrates that the stated checks passed in a recorded environment. Formal accreditation, statutory approval and deployed service performance are separate determinations. NigeriaStack can report verified test results without conflating these distinctions.": {
+    "ha-NG": "Gwajin dacewa da za a iya maimaitawa yana nuna cewa binciken da aka ambata ya ci nasara a yanayin da aka rubuta. Amincewa ta musamman, sahalewar doka da ingancin aikin da aka tura a fili matakai ne daban-daban. NigeriaStack na iya ba da rahoton sakamakon gwajin da aka tabbatar ba tare da haɗa waɗannan bambance-bambancen wuri ɗaya ba.",
+    "yo-NG": "Àyẹ̀wò ìbámu tí a lè tún ṣe fi hàn pé àwọn àyẹ̀wò tí a mẹ́nuba kọjá ní àyíká tí a kọ sílẹ̀. Ìfọwọ́sí onípele-gíga, àṣẹ lábẹ́ òfin àti bí iṣẹ́ tí a gbé kalẹ̀ ṣe ń ṣiṣẹ́ jẹ́ ìpinnu ọ̀tọ̀ọ̀tọ̀. NigeriaStack lè ṣàgbéjáde èsì àyẹ̀wò tí a ti jẹ́rìí sí láìdà àwọn ìyàtọ̀ wọ̀nyí pọ̀.",
+    "ig-NG": "Nnwale ndakọrịta a pụrụ ịmeghachi na-egosi na nnyocha ndị a kpọrọ aha gafere n’ọnọdụ e dekọrọ edekọ. Nkwado iwu kwadoro, ikike iwu na arụmọrụ nke ọrụ e tinyere n’ọrụ bụ mkpebi dị iche iche. NigeriaStack nwere ike ịkọpụta nsonaazụ nnwale a nyochara n’agwakọtaghị ọdịiche ndị a.",
+    "pcm-NG": "Conformance test wey person fit run again dey show say the checks pass inside the environment wey dem record. Formal accreditation, legal approval and how live service dey work na separate matters. NigeriaStack fit report test results wey dem don verify without mixing those things together."
+  },
+  "API.net.ng (planned portal)": {
+    "ha-NG": "API.net.ng (shafin da ake shirin budewa)",
+    "yo-NG": "API.net.ng (ojú-òpó tí a ń gbèrò)",
+    "ig-NG": "API.net.ng (ọdụ ụzọ a na-akwado)",
+    "pcm-NG": "API.net.ng (planned portal)"
+  },
+  "Action & Implementation Routes": {
+    "ha-NG": "Hanyoyin Aiki da Aiwatarwa",
+    "yo-NG": "Àwọn Ọ̀nà Ìgbésẹ̀ àti Ìmúṣẹ",
+    "ig-NG": "Ụzọ Omume na Mmejuputa",
+    "pcm-NG": "Action and Implementation Routes"
+  },
+  "All normative specifications are dedicated to the public domain under Creative Commons CC0-1.0 Universal so any institution or developer can adopt them without licensing fees.": {
+    "ha-NG": "An sadaukar da dukkan ƙayyadaddun ƙa’idoji ga jama’a a ƙarƙashin Creative Commons CC0-1.0 Universal domin kowace hukuma ko mai haɓaka manhaja ya iya amfani da su ba tare da biyan kuɗin lasisi ba.",
+    "yo-NG": "Gbogbo àwọn ìwé àlàyé ìlànà ni a fi sílẹ̀ fún lílo gbogbo ènìyàn lábẹ́ Creative Commons CC0-1.0 Universal kí ilé-iṣẹ́ tàbí olùdàgbàsókè èyíkéyìí lè lò wọ́n láìsan owó ìwé àṣẹ.",
+    "ig-NG": "E wepụtara nkọwa ụkpụrụ niile maka ojiji ọha n’okpuru Creative Commons CC0-1.0 Universal ka ụlọ ọrụ ma ọ bụ onye mmepe ọ bụla wee nwee ike iji ha n’akwụghị ụgwọ ikikere.",
+    "pcm-NG": "All the normative specifications dey public domain under Creative Commons CC0-1.0 Universal so any institution or developer fit use dem without paying licence fee."
+  },
+  "All questions": {
+    "ha-NG": "Duk tambayoyi",
+    "yo-NG": "Gbogbo ìbéèrè",
+    "ig-NG": "Ajụjụ niile",
+    "pcm-NG": "All questions"
+  },
+  "All specifications are published under CC0-1.0 open licensing models to ensure unrestricted implementation across public agencies, private enterprises, and independent developers.": {
+    "ha-NG": "Ana wallafa dukkan ƙayyadaddun ƙa’idoji a ƙarƙashin tsarin buɗaɗɗen lasisi na CC0-1.0 don tabbatar da aiwatarwa ba tare da shinge ba a hukumomin gwamnati, kamfanoni masu zaman kansu, da masu haɓaka manhaja masu zaman kansu.",
+    "yo-NG": "Gbogbo àwọn ìwé àlàyé ìlànà ni a tẹ̀ jáde lábẹ́ ìlànà ìwé àṣẹ ṣíṣí CC0-1.0 láti rí i dájú pé àwọn ilé-iṣẹ́ ìjọba, ilé-iṣẹ́ aládàáni àti olùdàgbàsókè olómìnira lè mú wọn ṣiṣẹ́ láìsí ìdíwọ́.",
+    "ig-NG": "A na-ebipụta nkọwa ụkpụrụ niile n’okpuru usoro ikikere mepere emepe nke CC0-1.0 iji hụ na ụlọ ọrụ gọọmentị, ụlọ ọrụ onwe na ndị mmepe kwụụrụ onwe ha nwere ike itinye ha n’ọrụ n’enweghị ihe mgbochi.",
+    "pcm-NG": "All specifications dey published under CC0-1.0 open licence so public agencies, private businesses and independent developers fit use dem freely."
+  },
+  "All workflows": {
+    "ha-NG": "Duk tsarin ayyuka",
+    "yo-NG": "Gbogbo ìlànà iṣẹ́",
+    "ig-NG": "Usoro ọrụ niile",
+    "pcm-NG": "All workflows"
+  },
+  "Are NigeriaStack RFCs and its institutional charter governed by the same approval status?": {
+    "ha-NG": "Shin matsayin amincewa ɗaya ne ke tafiyar da RFC na NigeriaStack da yarjejeniyar gudanarwar hukumarta?",
+    "yo-NG": "Ṣé ipò ìfọwọ́sí kan náà ló ń ṣàkóso àwọn RFC NigeriaStack àti ìwé ìpìlẹ̀ ìṣàkóso rẹ̀?",
+    "ig-NG": "Ọ bụ otu ọkwa nkwado ahụ na-achịkwa RFC nke NigeriaStack na akwụkwọ ntọala ụlọ ọrụ ya?",
+    "pcm-NG": "NigeriaStack RFCs and im institutional charter get the same approval status?"
+  },
+  "Ask the council which services are open. The Atlas has yet to assess local service availability.": {
+    "ha-NG": "Tambayi ƙaramar hukumar waɗanne ayyuka ke buɗe. Atlas bai tantance samuwar ayyukan yankin ba tukuna.",
+    "yo-NG": "Béèrè lọ́wọ́ ìgbìmọ̀ agbègbè nípa àwọn iṣẹ́ tó ṣí sílẹ̀. Atlas kò tíì ṣàyẹ̀wò àwọn iṣẹ́ tó wà ní agbègbè náà.",
+    "ig-NG": "Jụọ kansụl ọrụ ndị na-arụ ọrụ. Atlas enyochabeghị ọrụ ndị dị n’ógbè a.",
+    "pcm-NG": "Ask the council which services dey open. The Atlas never check which local services dey available."
+  },
+  "Atlas Coverage & Data Provenance": {
+    "ha-NG": "Abubuwan da Atlas ya Ƙunsa da Asalin Bayanai",
+    "yo-NG": "Àwọn Ibi tí Atlas Kà Sí àti Orísun Dátà",
+    "ig-NG": "Mkpuchi Atlas na Isi Mmalite Data",
+    "pcm-NG": "Wetin the Atlas Cover and Where the Data Come From"
+  },
+  "Back to how systems connect": {
+    "ha-NG": "Koma zuwa yadda tsare-tsare ke haɗuwa",
+    "yo-NG": "Padà sí bí àwọn ètò ṣe ń sopọ̀",
+    "ig-NG": "Laghachi n’otú sistemụ si ejikọ",
+    "pcm-NG": "Go back to how systems connect"
+  },
+  "Browse existing issues": {
+    "ha-NG": "Duba batutuwan da aka riga aka buɗe",
+    "yo-NG": "Wo àwọn ọ̀rọ̀ tó ti wà tẹ́lẹ̀",
+    "ig-NG": "Chọgharịa okwu ndị dị adị",
+    "pcm-NG": "See issues wey dey already"
+  },
+  "BuildClear": {
+    "ha-NG": "BuildClear",
+    "yo-NG": "BuildClear",
+    "ig-NG": "BuildClear",
+    "pcm-NG": "BuildClear"
+  },
+  "Capabilities & Normative Binding": {
+    "ha-NG": "Ayyuka da Alaƙar Ƙa’ida",
+    "yo-NG": "Àwọn Agbára Iṣẹ́ àti Ìsopọ̀ Ìlànà",
+    "ig-NG": "Ikike Ọrụ na Njikọ Iwu Ụkpụrụ",
+    "pcm-NG": "Capabilities and Standard Bindings"
+  },
+  "Choose a municipal workflow": {
+    "ha-NG": "Zaɓi tsarin aikin ƙaramar hukuma",
+    "yo-NG": "Yan ìlànà iṣẹ́ ìjọba ìbílẹ̀ kan",
+    "ig-NG": "Họrọ usoro ọrụ kansụl",
+    "pcm-NG": "Choose council workflow"
+  },
+  "Choose a protocol for your integration": {
+    "ha-NG": "Zaɓi ƙa’idar sadarwa don haɗa tsarinka",
+    "yo-NG": "Yan ìlànà ìbánisọ̀rọ̀ fún ìsopọ̀ ètò rẹ",
+    "ig-NG": "Họrọ protokọl maka njikọta sistemụ gị",
+    "pcm-NG": "Choose protocol for your integration"
+  },
+  "Choose a topic": {
+    "ha-NG": "Zaɓi jigo",
+    "yo-NG": "Yan àkòrí kan",
+    "ig-NG": "Họrọ isiokwu",
+    "pcm-NG": "Choose topic"
+  },
+  "Choose an integration protocol": {
+    "ha-NG": "Zaɓi ƙa’idar sadarwa ta haɗa tsare-tsare",
+    "yo-NG": "Yan ìlànà ìbánisọ̀rọ̀ fún ìsopọ̀",
+    "ig-NG": "Họrọ protokọl njikọta",
+    "pcm-NG": "Choose integration protocol"
+  },
+  "Civic, Offline & Agent Safety Working Groups (WG-05 & WG-06)": {
+    "ha-NG": "Ƙungiyoyin Aiki na Ayyukan Jama’a, Aiki Ba Tare da Intanet ba da Amincin Wakilai (WG-05 & WG-06)",
+    "yo-NG": "Àwọn Ẹgbẹ́ Iṣẹ́ fún Iṣẹ́ Aráàlú, Ìṣiṣẹ́ Láìsí Íńtánẹ́ẹ̀tì àti Ààbò Aṣojú (WG-05 & WG-06)",
+    "ig-NG": "Otu Ọrụ Maka Ọrụ Ọha, Ọrụ Na-enweghị Ịntanetị na Nchekwa Ndị Nnọchiteanya (WG-05 & WG-06)",
+    "pcm-NG": "Civic, Offline & Agent Safety Working Groups (WG-05 & WG-06)"
+  },
+  "ClearAm defines interoperable consent envelopes with purpose, scope, expiry and revocation events. Implementers remain responsible for lawful processing and the correct operation of their systems under applicable data-protection requirements.": {
+    "ha-NG": "ClearAm yana bayyana ƙunshin amincewa mai iya aiki a tsare-tsare daban-daban tare da manufa, iyaka, wa’adin ƙarewa da bayanan janyewa. Masu aiwatarwa ne ke da alhakin sarrafa bayanai bisa doka da kuma tafiyar da tsare-tsarensu yadda ya kamata a ƙarƙashin dokokin kare bayanai da suka shafe su.",
+    "yo-NG": "ClearAm ṣàlàyé àpò ìfọwọ́sí tó lè ṣiṣẹ́ láàárín àwọn ètò pẹ̀lú èrò, ààlà, ọjọ́ ìparí àti ìṣẹ̀lẹ̀ ìfagilé. Àwọn olùmúṣẹ ṣì ní ojúṣe fún ṣíṣe ìṣàkóso dátà lábẹ́ òfin àti ṣíṣiṣẹ́ ètò wọn bó ṣe tọ́ lábẹ́ àwọn òfin ìdáàbòbò dátà tó yẹ.",
+    "ig-NG": "ClearAm na-akọwa ngwugwu nkwenye na-arụkọ ọrụ ọnụ nke nwere ebumnuche, oke, oge ngwụcha na ihe omume ịkagbu nkwenye. Ndị na-etinye ya n’ọrụ ka nwere ọrụ ịhụ na a na-edozi data n’ụzọ iwu kwadoro nakwa na sistemụ ha na-arụ ọrụ nke ọma n’okpuru iwu nchedo data dị irè.",
+    "pcm-NG": "ClearAm set how systems record consent envelope with the purpose, wetin e cover, when e go expire and when person withdraw consent. People wey build or run the system still get responsibility to process data legally and run their systems well under data-protection rules."
+  },
+  "ClearAm defines scoped consent envelopes and revocation evidence, while GivePower addresses delegated agent permissions, human approval and auditability. These technical controls support accountable interoperability; operational implementations must still satisfy their applicable data-protection and institutional requirements.": {
+    "ha-NG": "ClearAm yana bayyana ƙunshin amincewa mai iyaka da shaidar janye yarda, yayin da GivePower ke kula da izinin da aka ba wakili, amincewar mutum da damar binciken diddigi. Waɗannan matakan fasaha suna tallafa wa haɗa tsare-tsare cikin gaskiya; amma tsare-tsaren da ake gudanarwa dole ne su cika sharuɗɗan kare bayanai da na hukumomi da suka shafe su.",
+    "yo-NG": "ClearAm ṣàlàyé àpò ìfọwọ́sí oní-ààlà àti ẹ̀rí ìfagilé, nígbà tí GivePower ń bójú tó àṣẹ tí a fún aṣojú, ìfọwọ́sí ènìyàn àti ṣíṣeé-ṣàyẹ̀wò. Àwọn ìṣàkóso ẹ̀rọ wọ̀nyí ń ṣètìlẹ́yìn fún ìbáṣepọ̀ tó ṣeé gbẹ́kẹ̀ lé; àwọn ètò tí a bá mú ṣiṣẹ́ ṣì gbọ́dọ̀ tẹ̀lé àwọn òfin ìdáàbòbò dátà àti ìlànà ilé-iṣẹ́ tó bá wọn mu.",
+    "ig-NG": "ClearAm na-akọwa ngwugwu nkwenye nwere oke na ihe akaebe nke ịkagbu nkwenye, ebe GivePower na-eleba anya n’ikike e nyere onye nnọchiteanya, nkwado mmadụ na ikike inyocha ihe e mere. Usoro teknụzụ ndị a na-akwado njikọta sistemụ a pụrụ ịza ajụjụ maka ya; ndị na-etinye ha n’ọrụ ka ga-emezurịrị iwu nchedo data na iwu ụlọ ọrụ dị irè.",
+    "pcm-NG": "ClearAm define consent envelopes with clear limits and evidence when person withdraw consent, while GivePower handle permission for agents, human approval and audit trail. These technical controls dey help systems work together responsibly, but any live implementation still must follow data-protection laws and institution rules."
+  },
+  "ClearAm — Permitted Data Sharing & Consent Envelopes": {
+    "ha-NG": "ClearAm — Raba Bayanai da Izini da Ƙunshin Amincewa",
+    "yo-NG": "ClearAm — Pípín Dátà Pẹ̀lú Àṣẹ àti Àpò Ìfọwọ́sí",
+    "ig-NG": "ClearAm — Nkekọrịta Data E Nyere Ikike na Ngwugwu Nkwenye",
+    "pcm-NG": "ClearAm — Sharing Data with Permission & Consent Envelopes"
+  },
+  "Common Questions (15 Canonical FAQs)": {
+    "ha-NG": "Tambayoyin da Aka Fi Yi (Muhimman Tambayoyi 15)",
+    "yo-NG": "Àwọn Ìbéèrè Wọ́pọ̀ (Ìbéèrè Pàtàkì 15)",
+    "ig-NG": "Ajụjụ Ndị A Na-ajụkarị (Ajụjụ Isi 15)",
+    "pcm-NG": "Common Questions (15 Main FAQs)"
+  },
+  "Complete 66-Specification Extended Index": {
+    "ha-NG": "Cikakken Fihirisar Ƙarin Ƙa’idojin Fasaha 66",
+    "yo-NG": "Àkójọ Àlàyé Ìlànà Àfikún 66 Lẹ́kùnrẹ́rẹ́",
+    "ig-NG": "Ndeksi Zuru Ezu Nke Nkọwa Ụkpụrụ 66 Agbatịkwuru",
+    "pcm-NG": "Complete Index of 66 Extended Specifications"
+  },
+  "Confluence specifies safe retries, idempotency and preservation of uncertain outcomes. The reference implementation tests those state transitions locally. The commons operates no payment switch; service availability and actual settlement behavior require operator evidence.": {
+    "ha-NG": "Confluence yana bayyana sake gwadawa cikin aminci, hana maimaita aiki sau biyu da adana sakamakon da ba a tabbatar ba. Manhajar gwaji tana gwada waɗannan sauye-sauyen yanayi a na’ura. Wannan dandali ba ya gudanar da rumbun sauya biyan kuɗi; samuwar sabis da hakikanin kammala biyan kuɗi suna buƙatar shaida daga mai gudanar da sabis.",
+    "yo-NG": "Confluence ṣàlàyé àtúngbìyànjú láìséwu, ìdènà ìṣe-lẹ́ẹ̀mejì àti pípa àbájáde tí kò tíì dájú mọ́. Ètò àpẹẹrẹ ìtọ́kasí ń dán àwọn ìyípadà ipò wọ̀nyẹn wò lórí ẹ̀rọ. Àjọ yìí kì í ṣiṣẹ́ ẹ̀rọ ìṣípòpadà ìsanwó; wíwà iṣẹ́ àti bí ìparí ìsanwó ṣe ń lọ gan-an nílò ẹ̀rí láti ọ̀dọ̀ olùṣiṣẹ́.",
+    "ig-NG": "Confluence na-akọwa ụzọ dị nchebe isi megharịa ozi, igbochi ịkwụ ụgwọ ma ọ bụ ndekọ ugboro abụọ na ichekwa nsonaazụ a na-ejighị n’aka. Ngwanrọ ntụaka na-anwale mgbanwe ọnọdụ ndị ahụ na ngwaọrụ. Ebe a anaghị arụ ọrụ dị ka ụlọ ọrụ mgbanwe ịkwụ ụgwọ; ịdị adị nke ọrụ na otú e si emezu ịkwụ ụgwọ chọrọ ihe akaebe sitere n’aka onye na-arụ ọrụ ahụ.",
+    "pcm-NG": "Confluence explain how system fit retry safely, avoid double debit or double record, and keep outcomes wey never clear. The reference code dey test those state changes locally. NigeriaStack no dey run payment switch; whether service dey available and how money actually settle need evidence from the operator."
+  },
+  "Confluence — Idempotent Exchanges & Direct Treasury Routing": {
+    "ha-NG": "Confluence — Musayar Bayanai Ba Tare da Maimaitawa ba da Tura Kuɗi Kai Tsaye zuwa Baitul Mali",
+    "yo-NG": "Confluence — Pàṣípààrọ̀ Láìṣe Lẹ́ẹ̀mejì àti Gbígba Owó Lọ Tààrà sí Ilé-Ìṣúra",
+    "ig-NG": "Confluence — Mgbanwe Ozi Na-adịghị Emegharị Ugboro Abụọ na Izipu Ego Kpọmkwem n’Ụlọ Akụ Gọọmentị",
+    "pcm-NG": "Confluence — No-Duplicate Exchanges & Direct Treasury Routing"
+  },
+  "Copy your draft, open the public GitHub form in a new tab, then paste and review it before submitting. Keep the issue link to follow replies.": {
+    "ha-NG": "Kwafi daftarinka, buɗe fom ɗin GitHub na jama’a a sabon shafi, sannan ka liƙa kuma ka duba shi kafin ka tura. Ajiye mahaɗin batun don bibiyar amsoshi.",
+    "yo-NG": "Ṣe ẹ̀dà àkọ́kọ́ rẹ, ṣí fọ́ọ̀mù GitHub gbangba ní abala tuntun, lẹ́yìn náà lẹ̀ ẹ́ kí o sì yẹ̀ ẹ́ wò kí o tó fi ránṣẹ́. Pa ìjápọ̀ ọ̀rọ̀ náà mọ́ láti tẹ̀lé àwọn èsì.",
+    "ig-NG": "Depụtaghachi edemede mbụ gị, mepee fọm GitHub ọha na taabụ ọhụrụ, mado ya ma lelee ya tupu i zipụ ya. Debe njikọ okwu ahụ ka i wee soro nzaghachi.",
+    "pcm-NG": "Copy your draft, open the public GitHub form for new tab, then paste and check am well before you submit. Keep the issue link so you fit follow replies."
+  },
+  "Core Architecture & Evidence Working Groups (WG-01 & WG-02)": {
+    "ha-NG": "Ƙungiyoyin Aiki na Ginshiƙin Tsari da Shaidu (WG-01 & WG-02)",
+    "yo-NG": "Àwọn Ẹgbẹ́ Iṣẹ́ fún Ètò Ìpìlẹ̀ àti Ẹ̀rí (WG-01 & WG-02)",
+    "ig-NG": "Otu Ọrụ Maka Nhazi Isi na Ihe Akaebe (WG-01 & WG-02)",
+    "pcm-NG": "Core Architecture & Evidence Working Groups (WG-01 & WG-02)"
+  },
+  "Core Capability Layer": {
+    "ha-NG": "Matakin Muhimman Ayyuka",
+    "yo-NG": "Ìpele Àwọn Agbára Iṣẹ́ Pàtàkì",
+    "ig-NG": "Ọkwa Ikike Ọrụ Isi",
+    "pcm-NG": "Core Capability Layer"
+  },
+  "CouncilComplain": {
+    "ha-NG": "CouncilComplain",
+    "yo-NG": "CouncilComplain",
+    "ig-NG": "CouncilComplain",
+    "pcm-NG": "CouncilComplain"
+  },
+  "CouncilLedger": {
+    "ha-NG": "CouncilLedger",
+    "yo-NG": "CouncilLedger",
+    "ig-NG": "CouncilLedger",
+    "pcm-NG": "CouncilLedger"
+  },
+  "Coverage Across 36 States, FCT, and 774 LGAs": {
+    "ha-NG": "Yadda Aka Rufe Jihohi 36, FCT, da Ƙananan Hukumomi 774",
+    "yo-NG": "Ìbòórí Káàkiri Ìpínlẹ̀ 36, FCT, àti Ìjọba Ìbílẹ̀ 774",
+    "ig-NG": "Mkpuchi Gafee Steeti 36, FCT na LGA 774",
+    "pcm-NG": "Coverage Across 36 States, FCT, and 774 LGAs"
+  },
+  "Cryptographic Evidence (SureEvidence)": {
+    "ha-NG": "Shaidar Sirrin Tantancewa (SureEvidence)",
+    "yo-NG": "Ẹ̀rí Ìfọwọ́sí Oní-nọ́ńbà (SureEvidence)",
+    "ig-NG": "Ihe Akaebe Kriptografik (SureEvidence)",
+    "pcm-NG": "Cryptographic Evidence (SureEvidence)"
+  },
+  "CustomaryDocket": {
+    "ha-NG": "CustomaryDocket",
+    "yo-NG": "CustomaryDocket",
+    "ig-NG": "CustomaryDocket",
+    "pcm-NG": "CustomaryDocket"
+  },
+  "Decoupled Interoperability Without Centralized Databases": {
+    "ha-NG": "Haɗa Tsare-tsare Masu Zaman Kansu Ba Tare da Babban Rumbun Bayanai na Bai Ɗaya ba",
+    "yo-NG": "Ìbáṣepọ̀ Àwọn Ètò Olómìnira Láìsí Ibi Ìkójọpọ̀ Dátà Àárín Gbùngbùn",
+    "ig-NG": "Njikọta Sistemụ Kwụụrụ Onwe Ha Na-enweghị Ebe Nchekwa Data Etiti",
+    "pcm-NG": "Connecting Systems Together Without Central Database"
+  },
+  "Developers can inspect specifications, runnable checks and recorded results. The local reference receipt records five passing scenarios and 24 executable Gherkin steps. Production integrations, formal accreditation and deployed service performance require separate evidence.": {
+    "ha-NG": "Masu haɓaka manhaja za su iya duba ƙayyadaddun ƙa’idoji, gwaje-gwajen da za a iya gudanarwa da sakamakon da aka adana. Rasitin gwajin misali na cikin gida yana adana yanayin gwaji biyar da suka ci nasara da matakan Gherkin 24 masu aiki. Haɗa tsare-tsare na hakika, takardar shaidar amincewa da ingancin sabis ɗin da aka tura suna buƙatar shaida ta daban.",
+    "yo-NG": "Àwọn olùdàgbàsókè lè yẹ àwọn ìwé àlàyé ìlànà, àyẹ̀wò tó ṣeé ṣiṣẹ́ àti èsì tí a kọ sílẹ̀ wò. Ìwé-ẹ̀rí ìtọ́kasí abẹ́lé ṣàkọsílẹ̀ àpẹẹrẹ ìdánwò márùn-ún tó kọjá àti ìgbésẹ̀ Gherkin 24 tó ṣeé ṣiṣẹ́. Ìsopọ̀ ètò gidi, ìfọwọ́sí onípele-gíga àti bí iṣẹ́ tí a gbé kalẹ̀ ṣe ń ṣiṣẹ́ nílò ẹ̀rí ọ̀tọ̀.",
+    "ig-NG": "Ndị mmepe nwere ike inyocha nkọwa ụkpụrụ, nnyocha a pụrụ ịgbanye na nsonaazụ e dekọrọ. Akwụkwọ nnata ntụaka dị n’ime ngwaọrụ dekọrọ ọnọdụ nnwale ise gafere agafe na nzọụkwụ Gherkin 24 a pụrụ ịgbanye. Njikọta sistemụ n’ọrụ dị ndụ, nkwado iwu kwadoro na arụmọrụ nke ọrụ e wepụtara chọrọ ihe akaebe dị iche.",
+    "pcm-NG": "Developers fit inspect specifications, checks wey dem fit run and results wey dem record. The local reference receipt record five scenarios wey pass and 24 Gherkin steps wey fit run. Live production integrations, formal accreditation and how deployed service dey perform need separate evidence."
+  },
+  "Directory Navigation Paths": {
+    "ha-NG": "Hanyoyin Bincike a Cikin Kundi",
+    "yo-NG": "Àwọn Ọ̀nà Ìtọ́ka Nínú Àtòjọ",
+    "ig-NG": "Ụzọ Njem N’ime Ndekọ Aha",
+    "pcm-NG": "Directory Navigation Paths"
+  },
+  "Directory Search & Sector Filter Controls": {
+    "ha-NG": "Kayan Binciken Kundi da Tace Sassan Tattalin Arziki",
+    "yo-NG": "Àwọn Ohun Èlò Àwárí Àtòjọ àti Àlẹ̀mọ́ Ẹ̀ka Iṣẹ́",
+    "ig-NG": "Ngwa Ọchụchọ Ndekọ na Nzacha Ngalaba",
+    "pcm-NG": "Directory Search and Sector Filter Controls"
+  },
+  "Directory code: FC-AC-02.": {
+    "ha-NG": "Lambar kundi: FC-AC-02.",
+    "yo-NG": "Kóòdù inú àtòjọ: FC-AC-02.",
+    "ig-NG": "Koodu ndekọ aha: FC-AC-02.",
+    "pcm-NG": "Directory code: FC-AC-02."
+  },
+  "Distinguishing Installed Integrations from Canonical Registry Entries": {
+    "ha-NG": "Bambance Haɗin Tsare-tsaren da ke Aiki daga Jerin Sunayen da ke Cikin Rajista",
+    "yo-NG": "Ṣíṣàfihàn Ìyàtọ̀ Láàárín Ìsopọ̀ Tó Ti Ń Ṣiṣẹ́ àti Orúkọ Nínú Àtòjọ Ìforúkọsílẹ̀",
+    "ig-NG": "Ịmata Ọdịiche Dị n’Etiti Njikọta E Tinyere n’Ọrụ na Ndekọ Aha Iwu Kwadoro",
+    "pcm-NG": "Knowing the Difference Between Installed Integrations and Directory Entries"
+  },
+  "Does NigeriaStack take over or centralize government master databases?": {
+    "ha-NG": "Shin NigeriaStack tana karɓe ko tattara manyan rumbunan bayanan gwamnati wuri ɗaya?",
+    "yo-NG": "Ṣé NigeriaStack ń gba àkóso tàbí kó àwọn ibi ìkójọpọ̀ dátà pàtàkì ìjọba sí ojú kan?",
+    "ig-NG": "NigeriaStack ọ na-anara ma ọ bụ chịkọta isi ebe nchekwa data gọọmentị n’otu ebe?",
+    "pcm-NG": "NigeriaStack dey take over or centralize government master databases?"
+  },
+  "Does mentioning a Nigerian technology provider imply endorsement?": {
+    "ha-NG": "Shin ambaton wani mai samar da fasaha a Najeriya yana nufin amincewa ko goyon bayansa?",
+    "yo-NG": "Ṣé mẹ́nu ba olùpèsè ìmọ̀-ẹ̀rọ Nàìjíríà kan túmọ̀ sí pé a fọwọ́ sí i?",
+    "ig-NG": "Ịkpọ aha ụlọ ọrụ teknụzụ dị na Naịjirịa ọ pụtara na a na-akwado ya?",
+    "pcm-NG": "If NigeriaStack mention Nigerian technology provider, e mean say e endorse am?"
+  },
+  "Does the NigeriaStack atlas cover all 774 LGAs?": {
+    "ha-NG": "Shin kundin taswirar NigeriaStack ya ƙunshi dukkan ƙananan hukumomi 774?",
+    "yo-NG": "Ṣé atlas NigeriaStack kà sí gbogbo ìjọba ìbílẹ̀ 774?",
+    "ig-NG": "Atlas NigeriaStack ọ gụnyere LGA 774 niile?",
+    "pcm-NG": "The NigeriaStack atlas cover all 774 LGAs?"
+  },
+  "Draft prepared. Copy it and open the public GitHub form when you are ready to submit.": {
+    "ha-NG": "An shirya daftari. Kwafe shi kuma ka buɗe fom ɗin GitHub na jama’a idan ka shirya turawa.",
+    "yo-NG": "Àkọ́kọ́ ti ṣetán. Ṣe ẹ̀dà rẹ̀, kí o sì ṣí fọ́ọ̀mù GitHub gbangba nígbà tí o bá ṣetán láti fi ránṣẹ́.",
+    "ig-NG": "Edemede mbụ dị njikere. Depụtaghachi ya ma mepee fọm GitHub ọha mgbe ị dị njikere izipu ya.",
+    "pcm-NG": "Draft don ready. Copy am and open the public GitHub form when you ready to submit."
+  },
+  "Draft, Candidate Standard, Ratified Standard, Extended Track": {
+    "ha-NG": "Daftari, Ƙa’idar da ke Jiran Amincewa, Ƙa’idar da Aka Amince da Ita, Ƙarin Tsarin Ajiya",
+    "yo-NG": "Àkọ́kọ́, Ìlànà Tí A Ń Gbé Yẹ̀ Wò, Ìlànà Tí A Ti Fọwọ́ Sí, Ìpele Àfikún",
+    "ig-NG": "Edemede Mbụ, Ụkpụrụ A Na-atụle, Ụkpụrụ A Kwadoro, Usoro Agbatịkwuru",
+    "pcm-NG": "Draft, Candidate Standard, Ratified Standard, Extended Track"
+  },
+  "Ecosystem Safeguards & Open Licensing": {
+    "ha-NG": "Matakan Kariya na Dandali da Buɗaɗɗen Lasisi",
+    "yo-NG": "Àwọn Ìdáàbòbò Ètò àti Ìwé Àṣẹ Ṣíṣí",
+    "ig-NG": "Usoro Nchedo na Ikikere Mepere Emepe",
+    "pcm-NG": "Ecosystem Safeguards & Open Licensing"
+  },
+  "Ecosystem Safeguards & Statutory Boundaries": {
+    "ha-NG": "Matakan Kariya na Dandali da Iyakokin Doka",
+    "yo-NG": "Àwọn Ìdáàbòbò Ètò àti Ààlà Òfin",
+    "ig-NG": "Usoro Nchedo na Oke Iwu Kwadoro",
+    "pcm-NG": "Ecosystem Safeguards & Statutory Boundaries"
+  },
+  "Extended Specification Track (NS-RFC-015 through NS-RFC-080)": {
+    "ha-NG": "Jerin Ƙarin Ƙa’idojin Fasaha (NS-RFC-015 zuwa NS-RFC-080)",
+    "yo-NG": "Ìpele Àlàyé Ìlànà Àfikún (NS-RFC-015 dé NS-RFC-080)",
+    "ig-NG": "Usoro Nkọwa Ụkpụrụ Agbatịkwuru (NS-RFC-015 ruo NS-RFC-080)",
+    "pcm-NG": "Extended Specification Track (NS-RFC-015 through NS-RFC-080)"
+  },
+  "Filter by Identifier, Category, or Stage": {
+    "ha-NG": "Tace bisa Lamba, Rukunin Aiki, ko Mataki",
+    "yo-NG": "Ṣe Àlẹ̀mọ́ nípa Àmì Ìdánimọ̀, Ẹ̀ka, tàbí Ìpele",
+    "ig-NG": "Yọchaa site na Njirimara, Ụdị, ma ọ bụ Ọkwa",
+    "pcm-NG": "Filter by Identifier, Category, or Stage"
+  },
+  "Filter by Industry Sector Category": {
+    "ha-NG": "Tace bisa Rukunin Sashen Tattalin Arziki",
+    "yo-NG": "Ṣe Àlẹ̀mọ́ nípa Ẹ̀ka Iṣẹ́",
+    "ig-NG": "Yọchaa site n’Ụdị Ngalaba Akụ na Ụba",
+    "pcm-NG": "Filter by Industry Sector Category"
+  },
+  "Finance, revenue & fiscal systems. The specifications below are research proposals for this industry.": {
+    "ha-NG": "Hada-hadar kuɗi, kuɗaɗen shiga da tsarin kuɗin gwamnati. Ƙayyadaddun ƙa’idojin da ke ƙasa shawarwarin bincike ne don wannan fanni.",
+    "yo-NG": "Ìṣúná, owó tó ń wọlé àti ètò ìnáwó ìjọba. Àwọn àlàyé ìlànà ìsàlẹ̀ yìí jẹ́ àbá ìwádìí fún ẹ̀ka iṣẹ́ yìí.",
+    "ig-NG": "Ego, ego mbata na sistemụ ego ọha. Nkọwa ụkpụrụ ndị dị n’okpuru bụ atụmatụ nyocha maka ngalaba a.",
+    "pcm-NG": "Finance, revenue & fiscal systems. The specifications wey dey below na research proposals for this industry."
+  },
+  "Financial, Consent & Commerce Working Groups (WG-03 & WG-04)": {
+    "ha-NG": "Ƙungiyoyin Aiki na Kuɗi, Amincewa da Kasuwanci (WG-03 & WG-04)",
+    "yo-NG": "Àwọn Ẹgbẹ́ Iṣẹ́ fún Ètò Owó, Ìfọwọ́sí àti Òwò (WG-03 & WG-04)",
+    "ig-NG": "Otu Ọrụ Maka Ego, Nkwenye na Azụmahịa (WG-03 & WG-04)",
+    "pcm-NG": "Financial, Consent & Commerce Working Groups (WG-03 & WG-04)"
+  },
+  "Find councils and check what the Atlas has assessed in Federal Capital Territory (FCT).": {
+    "ha-NG": "Nemo majalisu kuma ka duba abin da Atlas ya tantance a Babban Birnin Tarayya (FCT).",
+    "yo-NG": "Wá àwọn ìgbìmọ̀ agbègbè, kí o sì ṣàyẹ̀wò ohun tí Atlas ti yẹ̀ wò ní Agbègbè Olú-Ìlú Àpapọ̀ (FCT).",
+    "ig-NG": "Chọta kansụl ma lelee ihe Atlas nyochara na Federal Capital Territory (FCT).",
+    "pcm-NG": "Find councils and check wetin the Atlas don assess for Federal Capital Territory (FCT)."
+  },
+  "Find the relevant standards": {
+    "ha-NG": "Nemo ƙa’idojin da suka dace",
+    "yo-NG": "Wá àwọn ìlànà tó báramu",
+    "ig-NG": "Chọta ụkpụrụ ndị dabara adaba",
+    "pcm-NG": "Find the standards wey match"
+  },
+  "Find your Working Group and choose a contribution type": {
+    "ha-NG": "Nemo Ƙungiyar Aikinka kuma ka zaɓi nau’in gudummawa",
+    "yo-NG": "Wá Ẹgbẹ́ Iṣẹ́ rẹ, kí o sì yan irú àfikún tí o fẹ́ ṣe",
+    "ig-NG": "Chọta Otu Ọrụ gị ma họrọ ụdị ntinye aka",
+    "pcm-NG": "Find your Working Group and choose contribution type"
+  },
+  "Find your Working Group and choose a contribution type.": {
+    "ha-NG": "Nemo Ƙungiyar Aikinka kuma ka zaɓi nau’in gudummawa.",
+    "yo-NG": "Wá Ẹgbẹ́ Iṣẹ́ rẹ, kí o sì yan irú àfikún tí o fẹ́ ṣe.",
+    "ig-NG": "Chọta Otu Ọrụ gị ma họrọ ụdị ntinye aka.",
+    "pcm-NG": "Find your Working Group and choose contribution type."
+  },
+  "For Integration Engineers & Technical Leads": {
+    "ha-NG": "Domin Injiniyoyin Haɗa Tsare-tsare da Shugabannin Fasaha",
+    "yo-NG": "Fún Àwọn Onímọ̀-Ẹ̀rọ Ìsopọ̀ àti Àwọn Aṣáájú Ìmọ̀-Ẹ̀rọ",
+    "ig-NG": "Maka Ndị Injinia Njikọta na Ndị Isi Teknụzụ",
+    "pcm-NG": "For Integration Engineers & Technical Leads"
+  },
+  "For Sector Architects & Ecosystem Leads": {
+    "ha-NG": "Domin Masu Tsara Gine-ginen Fannoni da Shugabannin Dandali",
+    "yo-NG": "Fún Àwọn Olùgbékalẹ̀ Ètò Ẹ̀ka Iṣẹ́ àti Àwọn Aṣáájú Àgbékalẹ̀",
+    "ig-NG": "Maka Ndị Nhazi Ngalaba na Ndị Isi Usoro",
+    "pcm-NG": "For Sector Architects & Ecosystem Leads"
+  },
+  "GitHub issues are public. Use sample data and public references. Keep personal, customer, payment and confidential details out of your contribution.": {
+    "ha-NG": "Batutuwan GitHub a buɗe suke ga kowa. Yi amfani da bayanan misali da nassoshin jama’a. Ka guji saka bayanan kanka, na abokan ciniki, na biyan kuɗi da na sirri a cikin gudummawarka.",
+    "yo-NG": "Àwọn ọ̀rọ̀ lórí GitHub wà ní gbangba. Lo dátà àpẹẹrẹ àti ìtọ́kasí gbangba. Má ṣe fi àlàyé ara ẹni, ti oníbàárà, ti ìsanwó àti àṣírí sínú àfikún rẹ.",
+    "ig-NG": "Okwu GitHub dị n’ihu ọha. Jiri data nlele na ntụaka ọha. Etinyela nkọwa onwe onye, nke ndị ahịa, nke ịkwụ ụgwọ ma ọ bụ ihe nzuzo n’ime ntinye aka gị.",
+    "pcm-NG": "GitHub issues dey public for everybody to see. Use sample data and public references. Keep personal, customer, payment and secret information comot from your contribution."
+  },
+  "GivePower addresses bounded, auditable delegation and human-approval controls. Technical delegation cannot override the lawful authority of the institution that owns an official record or grant permissions that institution has not conferred.": {
+    "ha-NG": "GivePower yana magance wakilci mai iyaka, mai iya binciken diddigi da kuma matakan amincewar mutum. Wakilcin fasaha ba zai iya soke ikon doka na hukumar da ta mallaki bayanin hukuma ba ko kuma ba da izinin da hukumar ba ta bayar ba.",
+    "yo-NG": "GivePower ń bójú tó fífún aṣojú ní àṣẹ oní-ààlà tí a lè ṣàyẹ̀wò àti ìṣàkóso ìfọwọ́sí ènìyàn. Àṣẹ aṣojú lórí ẹ̀rọ kò lè borí àṣẹ òfin ti ilé-iṣẹ́ tó ni àkọsílẹ̀ ìjọba tàbí fúnni ní àṣẹ tí ilé-iṣẹ́ náà kò fọwọ́ sí.",
+    "ig-NG": "GivePower na-eleba anya n’inye onye nnọchiteanya ikike nwere oke a pụrụ inyocha na usoro nkwado mmadụ. Inye ikike na teknụzụ enweghị ike ịkagbu ikike iwu nke ụlọ ọrụ nwe ndekọ gọọmentị ma ọ bụ nye ikike nke ụlọ ọrụ ahụ na-enyeghị.",
+    "pcm-NG": "GivePower cover agent delegation wey get clear boundary, audit trail and human approval controls. Technical delegation no fit override the legal power of the institution wey own official record or give permission wey that institution never approve."
+  },
+  "GivePower — Bounded Agent Delegation & Human Approval": {
+    "ha-NG": "GivePower — Ba da Wakiltar Aiki Mai Iyaka da Amincewar Mutum",
+    "yo-NG": "GivePower — Fífún Aṣojú ní Àṣẹ Oní-Ààlà àti Ìfọwọ́sí Ènìyàn",
+    "ig-NG": "GivePower — Inye Onye Nnọchiteanya Ikike Nwere Oke na Nkwado Mmadụ",
+    "pcm-NG": "GivePower — Bounded Agent Delegation & Human Approval"
+  },
+  "How are NigeriaStack RFC versions, approvals and implementations distinguished?": {
+    "ha-NG": "Ta yaya ake bambance nau’o’in RFC na NigeriaStack, matsayin amincewarsu da kuma aiwatar da su?",
+    "yo-NG": "Báwo ni a ṣe ń ṣàfihàn ìyàtọ̀ láàárín àwọn ẹ̀dà RFC NigeriaStack, ìfọwọ́sí àti ìmúṣẹ wọn?",
+    "ig-NG": "Kedu ka e si amata ọdịiche dị n’etiti mbipụta RFC nke NigeriaStack, nkwado ha na mmejuputa ha?",
+    "pcm-NG": "How dem dey separate NigeriaStack RFC versions, approvals and live implementations?"
+  },
+  "How are residual interoperability opportunities evaluated?": {
+    "ha-NG": "Ta yaya ake tantance sauran damarmakin haɗa tsare-tsare da suka rage?",
+    "yo-NG": "Báwo ni a ṣe ń ṣàyẹ̀wò àwọn àǹfààní ìbáṣepọ̀ ètò tó ṣì kù?",
+    "ig-NG": "Kedu ka e si atụle ohere njikọta sistemụ ndị fọdụrụ?",
+    "pcm-NG": "How dem dey evaluate interoperability gaps wey still remain?"
+  },
+  "How are statutory requirements distinguished from NigeriaStack technical specifications?": {
+    "ha-NG": "Ta yaya ake bambance buƙatun doka daga ƙayyadaddun ƙa’idojin fasaha na NigeriaStack?",
+    "yo-NG": "Báwo ni a ṣe ń ṣàfihàn ìyàtọ̀ láàárín àwọn ohun tí òfin béèrè àti àwọn àlàyé ìlànà ẹ̀rọ NigeriaStack?",
+    "ig-NG": "Kedu ka e si amata ọdịiche dị n’etiti ihe iwu chọrọ na nkọwa ụkpụrụ teknụzụ NigeriaStack?",
+    "pcm-NG": "How statutory law requirements take different from NigeriaStack technical specifications?"
+  },
+  "How can institutions contribute to and verify NigeriaStack specifications?": {
+    "ha-NG": "Ta yaya hukumomi za su iya ba da gudummawa tare da tantance ƙayyadaddun ƙa’idojin NigeriaStack?",
+    "yo-NG": "Báwo ni àwọn ilé-iṣẹ́ ṣe lè kópa nínú àti jẹ́rìí sí àwọn àlàyé ìlànà NigeriaStack?",
+    "ig-NG": "Kedu ka ụlọ ọrụ ga-esi tinye aka ma nyochaa nkọwa ụkpụrụ NigeriaStack?",
+    "pcm-NG": "How institutions fit contribute to and verify NigeriaStack specifications?"
+  },
+  "How can ministries, states, local councils, banks, and developers test and certify their systems for free in the browser?": {
+    "ha-NG": "Ta yaya ma’aikatu, jihohi, ƙananan hukumomi, bankuna, da masu haɓaka manhaja za su iya gwada tsare-tsarensu kyauta a cikin burauza?",
+    "yo-NG": "Báwo ni àwọn mínísítírì, ìpínlẹ̀, ìgbìmọ̀ ìjọba ìbílẹ̀, ilé-ìfowópamọ́ àti olùdàgbàsókè ṣe lè dán àwọn ètò wọn wò lọ́fẹ̀ẹ́ nínú aṣàwákiri?",
+    "ig-NG": "Kedu ka ministri, steeti, kansụl, ụlọ akụ na ndị mmepe ga-esi nwalee sistemụ ha n’efu n’ime braụza?",
+    "pcm-NG": "How ministries, states, local councils, banks, and developers fit test their systems for free inside browser?"
+  },
+  "How do NigeriaStack consent and agent-delegation protocols govern access?": {
+    "ha-NG": "Ta yaya ƙa’idojin amincewa da na ba da wakiltar aiki na NigeriaStack ke tsara samun damar bayanai?",
+    "yo-NG": "Báwo ni àwọn ìlànà ìfọwọ́sí àti fífún aṣojú ní àṣẹ ti NigeriaStack ṣe ń ṣàkóso ààyè sí dátà?",
+    "ig-NG": "Kedu ka protokọl nkwenye na inye onye nnọchiteanya ikike nke NigeriaStack si achịkwa ohere ịnweta data?",
+    "pcm-NG": "How NigeriaStack consent and agent-delegation protocols dey control access?"
+  },
+  "How do NigeriaStack specifications accommodate citizens without smartphones?": {
+    "ha-NG": "Ta yaya ƙayyadaddun ƙa’idojin NigeriaStack ke ba da dama ga ’yan ƙasa marasa wayar zamani?",
+    "yo-NG": "Báwo ni àwọn àlàyé ìlànà NigeriaStack ṣe ń pèsè ààyè fún àwọn aráàlú tí kò ní fóònù ọlọ́gbọ́n?",
+    "ig-NG": "Kedu ka nkọwa ụkpụrụ NigeriaStack si enyere ụmụ amaala na-enweghị ekwentị amamihe aka?",
+    "pcm-NG": "How NigeriaStack specifications dey help citizens wey no get smartphone?"
+  },
+  "How do the five layers of the Nigeria Stack connect public registries and private sector apps without centralizing databases?": {
+    "ha-NG": "Ta yaya matakai biyar na Nigeria Stack ke haɗa rajistocin gwamnati da manhajojin kamfanoni masu zaman kansu ba tare da tattara rumbunan bayanai wuri ɗaya ba?",
+    "yo-NG": "Báwo ni ìpele márùn-ún ti Nigeria Stack ṣe ń so àwọn ìwé ìforúkọsílẹ̀ ìjọba àti àwọn ètò ilé-iṣẹ́ aládàáni pọ̀ láìkó àwọn ibi ìkójọpọ̀ dátà sí ojú kan?",
+    "ig-NG": "Kedu ka ọkwa ise nke Nigeria Stack si ejikọta ebe ndekọ aha ọha na ngwa ụlọ ọrụ onwe n’achịkọtaghị ebe nchekwa data n’otu ebe?",
+    "pcm-NG": "How the five layers of Nigeria Stack dey connect public registries and private sector apps without centralizing databases?"
+  },
+  "How does Confluence prevent double debits and duplicate filings when Nigerian mobile networks drop?": {
+    "ha-NG": "Ta yaya Confluence ke hana cire kuɗi sau biyu da shigar da bayanai biyu lokacin da hanyoyin sadarwar wayar salula a Najeriya suka katse?",
+    "yo-NG": "Báwo ni Confluence ṣe ń dènà gígé owó lẹ́ẹ̀mejì àti fífi àkọsílẹ̀ ránṣẹ́ lẹ́ẹ̀mejì nígbà tí ìsopọ̀ ẹ̀rọ ìbánisọ̀rọ̀ ní Nàìjíríà bá já?",
+    "ig-NG": "Kedu ka Confluence si egbochi iwepụ ego ugboro abụọ na ndekọ ugboro abụọ mgbe netwọk ekwentị na Naịjirịa kwụsịrị?",
+    "pcm-NG": "How Confluence dey stop double debit and duplicate filing when Nigerian mobile network drop?"
+  },
+  "How does Nigeria Stack guarantee citizens' right to exit, open-source code, public audits, and self-hosting?": {
+    "ha-NG": "Ta yaya Nigeria Stack ke tabbatar da ’yancin ’yan ƙasa na fita, buɗaɗɗen lambar manhaja, binciken diddigi na jama’a, da kuma karɓar ragamar gudanarwa da kai?",
+    "yo-NG": "Báwo ni Nigeria Stack ṣe ń ṣe ìdánilójú ẹ̀tọ́ aráàlú láti yọwọ́, kóòdù ṣíṣí, àyẹ̀wò gbangba àti gbígbé ètò sórí ẹ̀rọ ara-ẹni?",
+    "ig-NG": "Kedu ka Nigeria Stack si echekwa ikike ụmụ amaala nwere ịpụ, koodu mepere emepe, nyocha ọha na ịkwado sistemụ n’onwe?",
+    "pcm-NG": "How Nigeria Stack dey support citizens' right to exit, open-source code, public audits, and self-hosting?"
+  },
+  "How does Nigeria Stack work alongside existing Nigerian payment, identity, logistics, and health platforms?": {
+    "ha-NG": "Ta yaya Nigeria Stack ke aiki tare da tsare-tsaren biyan kuɗi, tantance shaida, sufuri, da kiwon lafiya da ake da su a Najeriya?",
+    "yo-NG": "Báwo ni Nigeria Stack ṣe ń ṣiṣẹ́ pẹ̀lú àwọn ètò ìsanwó, ìdánimọ̀, ìkóẹrù-jáde àti ìlera tó ti wà ní Nàìjíríà?",
+    "ig-NG": "Kedu ka Nigeria Stack si arụkọ ọrụ na sistemụ ịkwụ ụgwọ, njirimara, ngwa agha njem na ahụike ndị dị adị na Naịjirịa?",
+    "pcm-NG": "How Nigeria Stack dey work together with Nigerian payment, identity, logistics, and health platforms wey dey already?"
+  },
+  "How does NigeriaStack address interoperability across 32 industries?": {
+    "ha-NG": "Ta yaya NigeriaStack ke magance haɗa tsare-tsare a fannoni 32 na tattalin arziki?",
+    "yo-NG": "Báwo ni NigeriaStack ṣe ń bójú tó ìbáṣepọ̀ àwọn ètò káàkiri ẹ̀ka iṣẹ́ 32?",
+    "ig-NG": "Kedu ka NigeriaStack si eleba anya na njikọta sistemụ gafee ngalaba 32?",
+    "pcm-NG": "How NigeriaStack dey handle how systems connect across 32 industries?"
+  },
+  "How does NigeriaStack compare with India Stack, GovStack, X-Road and Diia?": {
+    "ha-NG": "Yaya NigeriaStack take idan aka kwatanta ta da India Stack, GovStack, X-Road da Diia?",
+    "yo-NG": "Báwo ni NigeriaStack ṣe rí ní ìfiwéra pẹ̀lú India Stack, GovStack, X-Road àti Diia?",
+    "ig-NG": "Kedu ka NigeriaStack dị ma e jiri ya tụnyere India Stack, GovStack, X-Road na Diia?",
+    "pcm-NG": "How NigeriaStack take compare with India Stack, GovStack, X-Road and Diia?"
+  },
+  "How does NigeriaStack preserve evidence continuity across statutory registries?": {
+    "ha-NG": "Ta yaya NigeriaStack ke kiyaye dorewar shaidu a tsakanin rajistocin da doka ta kafa?",
+    "yo-NG": "Báwo ni NigeriaStack ṣe ń pa ìtẹ̀síwájú ẹ̀rí mọ́ láàárín àwọn ìwé ìforúkọsílẹ̀ lábẹ́ òfin?",
+    "ig-NG": "Kedu ka NigeriaStack si echekwa usoro ihe akaebe na-aga n’ihu n’etiti ebe ndekọ aha iwu kwadoro?",
+    "pcm-NG": "How NigeriaStack dey keep evidence intact across statutory registries?"
+  },
+  "How does the 774 Local Government Stack deliver constitutional municipal services and route revenue directly to local council treasuries?": {
+    "ha-NG": "Ta yaya Tsarin Ƙananan Hukumomi 774 ke isar da ayyukan ƙananan hukumomi na kundin tsarin mulki tare da tura kuɗaɗen shiga kai tsaye zuwa baitul malin ƙananan hukumomi?",
+    "yo-NG": "Báwo ni Ètò Ìjọba Ìbílẹ̀ 774 ṣe ń ṣe àwọn iṣẹ́ ìjọba ìbílẹ̀ lábẹ́ òfin àti darí owó tó ń wọlé tààrà sí ilé-ìṣúra ìgbìmọ̀ agbègbè?",
+    "ig-NG": "Kedu ka Usoro Ọchịchị Ime Obodo 774 si ewetara ọha ọrụ kansụl dị n’iwu ma na-eziga ego mbata kpọmkwem n’ụlọ akụ kansụl?",
+    "pcm-NG": "How the 774 Local Government Stack dey deliver council services and route revenue straight go local council treasuries?"
+  },
+  "How does the Sub-National Readiness Atlas track digital public services across all 36 States, the FCT, and 774 Local Government Areas without fabricated rankings?": {
+    "ha-NG": "Ta yaya Taswirar Shirye-shiryen Jihohi da Ƙananan Hukumomi ke bibiyar ayyukan dijital na gwamnati a dukkan Jihohi 36, FCT, da Ƙananan Hukumomi 774 ba tare da ƙirƙirar matsayin karya ba?",
+    "yo-NG": "Báwo ni Atlas Ìmúrasílẹ̀ Ìpínlẹ̀ àti Ìjọba Ìbílẹ̀ ṣe ń tọpinpin àwọn iṣẹ́ onídíjítà ìjọba káàkiri Ìpínlẹ̀ 36, FCT àti Ìjọba Ìbílẹ̀ 774 láìsí ìtòjọ ipò àdápa?",
+    "ig-NG": "Kedu ka Atlas Njikere Steeti na Kansụl si esoro ọrụ dijitalụ ọha gafee Steeti 36 niile, FCT na LGA 774 n’emepụtaghị ọkwa adịgboroja?",
+    "pcm-NG": "How the Sub-National Readiness Atlas dey track digital public services across all 36 States, the FCT, and 774 Local Government Areas without fake rankings?"
+  },
+  "IndigeneProof": {
+    "ha-NG": "IndigeneProof",
+    "yo-NG": "IndigeneProof",
+    "ig-NG": "IndigeneProof",
+    "pcm-NG": "IndigeneProof"
+  },
+  "Industry Profiles & Participant Role Mappings (32 Sectors)": {
+    "ha-NG": "Bayanan Fannoni da Taswirar Matsayin Masu Shiga Tsakani (Sassan Tattalin Arziki 32)",
+    "yo-NG": "Àlàyé Ẹ̀ka Iṣẹ́ àti Ìfihàn Ojúṣe Àwọn Olùkópa (Ẹ̀ka 32)",
+    "ig-NG": "Profaịlụ Ngalaba na Nkọwa Ọrụ Ndị Sonyere (Ngalaba 32)",
+    "pcm-NG": "Industry Profiles & Participant Role Mappings (32 Sectors)"
+  },
+  "Industry evidence": {
+    "ha-NG": "Shaidar fanni",
+    "yo-NG": "Ẹ̀rí ẹ̀ka iṣẹ́",
+    "ig-NG": "Ihe akaebe ngalaba",
+    "pcm-NG": "Industry evidence"
+  },
+  "Industry ledger reviewed 2026-11-17.": {
+    "ha-NG": "An duba kundin fannoni a 2026-11-17.",
+    "yo-NG": "A tún àkọsílẹ̀ ẹ̀ka iṣẹ́ yẹ̀ wò ní 2026-11-17.",
+    "ig-NG": "E lere ndekọ ngalaba anya na 2026-11-17.",
+    "pcm-NG": "Dem review the industry ledger on 2026-11-17."
+  },
+  "Institutional Charter Overview": {
+    "ha-NG": "Taƙaitaccen Bayanin Yarjejeniyar Gudanarwar Hukuma",
+    "yo-NG": "Àkópọ̀ Ìwé Ìpìlẹ̀ Ìṣàkóso Àjọ",
+    "ig-NG": "Nchịkọta Akwụkwọ Ntọala Ụlọ Ọrụ",
+    "pcm-NG": "Institutional Charter Overview"
+  },
+  "Institutional Governance Charter (/governance)": {
+    "ha-NG": "Yarjejeniyar Gudanarwar Hukuma (/governance)",
+    "yo-NG": "Ìwé Ìpìlẹ̀ Ìṣàkóso Àjọ (/governance)",
+    "ig-NG": "Akwụkwọ Ntọala Ọchịchị Ụlọ Ọrụ (/governance)",
+    "pcm-NG": "Institutional Governance Charter (/governance)"
+  },
+  "Institutional Status & Statutory Agency Boundaries": {
+    "ha-NG": "Matsayin Hukuma da Iyakokin Hukumomin Doka",
+    "yo-NG": "Ipò Àjọ àti Ààlà Àwọn Ilé-Iṣẹ́ Lábẹ́ Òfin",
+    "ig-NG": "Ọnọdụ Ụlọ Ọrụ na Oke Ụlọ Ọrụ Iwu Kwadoro",
+    "pcm-NG": "Institutional Status & Statutory Agency Boundaries"
+  },
+  "Institutions can examine the published governance charter, RFCs, issue histories, source datasets and conformance artifacts to assess interoperability requirements and propose improvements. Participation and acceptance are governed by the applicable documented process, with review evidence and decisions traceable to the relevant specification.": {
+    "ha-NG": "Hukumomi za su iya duba yarjejeniyar gudanarwa da aka wallafa, takardun RFC, tarihin batutuwa, tushen bayanai da kayan gwajin dacewa don tantance buƙatun haɗa tsare-tsare da ba da shawarar gyare-gyare. Shiga cikin aikin da karɓar shawarwari suna gudana ne bisa tsarin da aka rubuta, tare da shaidar bita da hukunce-hukuncen da za a iya bin diddiginsu zuwa ƙa’idar da abin ya shafa.",
+    "yo-NG": "Àwọn ilé-iṣẹ́ lè yẹ ìwé ìpìlẹ̀ ìṣàkóso tí a tẹ̀ jáde, àwọn RFC, ìtàn àwọn ọ̀rọ̀, àkójọ dátà orísun àti ohun èlò àyẹ̀wò ìbámu wò láti ṣàyẹ̀wò àwọn ohun tí ìbáṣepọ̀ ètò nílò àti láti dábàá àtúnṣe. Kíkópa àti ìtẹ́wọ́gbà wà lábẹ́ ìlànà tí a kọ sílẹ̀, pẹ̀lú ẹ̀rí àyẹ̀wò àti ìpinnu tí a lè tọpinpin rẹ̀ sí àlàyé ìlànà tó yẹ.",
+    "ig-NG": "Ụlọ ọrụ nwere ike inyocha akwụkwọ ntọala ọchịchị e bipụtara, RFC, akụkọ ihe mere eme nke okwu, data isi mmalite na ihe akaebe ndakọrịta iji tụlee ihe achọrọ maka njikọta sistemụ ma tụọ aro maka mmezi. Nsonye na nnabata na-agbaso usoro e dekọrọ edekọ, ebe a pụrụ ịchọpụta ihe akaebe nyocha na mkpebi ọ bụla na nkọwa ụkpụrụ metụtara ya.",
+    "pcm-NG": "Institutions fit check the published governance charter, RFCs, issue history, source datasets and conformance test records to see wetin systems need to work together and suggest improvements. How people participate and how proposals get accepted dey follow the documented process, and all review evidence and decisions dey linked to the specification."
+  },
+  "Interactive Conformance Testbed (/conformance)": {
+    "ha-NG": "Dandalin Gwajin Dacewa da Ƙa’idoji (/conformance)",
+    "yo-NG": "Ibùdó Àyẹ̀wò Ìbámu (/conformance)",
+    "ig-NG": "Ebe Nnwale Ndakọrịta (/conformance)",
+    "pcm-NG": "Interactive Conformance Testbed (/conformance)"
+  },
+  "Jurisdiction Profiles and Regional Mappings": {
+    "ha-NG": "Bayanan Yankuna da Taswirar Shiyyoyi",
+    "yo-NG": "Àlàyé Àwọn Agbègbè Àṣẹ àti Ìfihàn Ẹkùn",
+    "ig-NG": "Profaịlụ Mpaghara Ọchịchị na Nkọwa Ógbè",
+    "pcm-NG": "Jurisdiction Profiles and Regional Mappings"
+  },
+  "Jurisdictional Atlas Scope": {
+    "ha-NG": "Iyakar Taswirar Yankunan Mulki",
+    "yo-NG": "Ààlà Atlas Àwọn Agbègbè Àṣẹ",
+    "ig-NG": "Oke Atlas Mpaghara Ọchịchị",
+    "pcm-NG": "Jurisdictional Atlas Scope"
+  },
+  "Keyword & Workflow Search Parameters": {
+    "ha-NG": "Ka’idojin Bincike bisa Kalmomi da Tsarin Aiki",
+    "yo-NG": "Àwọn Ohun Èlò Àwárí Ọ̀rọ̀-Kókó àti Ìlànà Iṣẹ́",
+    "ig-NG": "Ụkpụrụ Ọchụchọ Okwu Isi na Usoro Ọrụ",
+    "pcm-NG": "Keyword & Workflow Search Parameters"
+  },
+  "KioskBase — Offline Storage & Hybrid Logical Clock Sync": {
+    "ha-NG": "KioskBase — Ajiyar Bayanai Ba Tare da Intanet ba da Daidaita Lokaci na HLC",
+    "yo-NG": "KioskBase — Ìfipamọ́ Láìsí Íńtánẹ́ẹ̀tì àti Ìṣọ̀kan Aago HLC",
+    "ig-NG": "KioskBase — Nchekwa Na-enweghị Ịntanetị na Nhazi Oge HLC",
+    "pcm-NG": "KioskBase — Offline Storage & Hybrid Logical Clock Sync"
+  },
+  "LawTree — Structured Legal Text & Bi-Temporal ASTs": {
+    "ha-NG": "LawTree — Tsarin Rubutun Doka da AST Mai Lokaci Biyu",
+    "yo-NG": "LawTree — Àkọsílẹ̀ Òfin Tí A Tò àti AST Oní-Àkókò Méjì",
+    "ig-NG": "LawTree — Edemede Iwu A Haziri Ahazi na AST Oge Abụọ",
+    "pcm-NG": "LawTree — Structured Legal Text & Bi-Temporal ASTs"
+  },
+  "Legal Admissibility & Regulatory Scope Definitions": {
+    "ha-NG": "Karɓuwar Shaida a Gaban Doka da Bayanin Iyakokin Dokoki",
+    "yo-NG": "Ìtẹ́wọ́gbà Lábẹ́ Òfin àti Àlàyé Ààlà Ìlànà Ìṣàkóso",
+    "ig-NG": "Nnabata n’Iwu na Nkọwa Oke Iwu Nchịkwa",
+    "pcm-NG": "Legal Admissibility & Regulatory Scope Definitions"
+  },
+  "Local Government Area & Area Council Directory (/atlas/lga-774)": {
+    "ha-NG": "Kundin Ƙananan Hukumomi da Majalisun Yanki (/atlas/lga-774)",
+    "yo-NG": "Àtòjọ Ìjọba Ìbílẹ̀ àti Ìgbìmọ̀ Agbègbè (/atlas/lga-774)",
+    "ig-NG": "Ndekọ Ọchịchị Ime Obodo na Kansụl Mpaghara (/atlas/lga-774)",
+    "pcm-NG": "Local Government Area & Area Council Directory (/atlas/lga-774)"
+  },
+  "Local Government Integration Suite": {
+    "ha-NG": "Jerin Kayan Haɗa Tsare-tsaren Ƙananan Hukumomi",
+    "yo-NG": "Àkójọ Ètò Ìsopọ̀ Ìjọba Ìbílẹ̀",
+    "ig-NG": "Ngwugwu Njikọta Sistemụ Ọchịchị Ime Obodo",
+    "pcm-NG": "Local Government Integration Suite"
+  },
+  "MarketCollect": {
+    "ha-NG": "MarketCollect",
+    "yo-NG": "MarketCollect",
+    "ig-NG": "MarketCollect",
+    "pcm-NG": "MarketCollect"
+  },
+  "MarketLink — Federated Catalogues & Order Discovery": {
+    "ha-NG": "MarketLink — Haɗaɗɗun Kundin Kayayyaki da Nemo Oda",
+    "yo-NG": "MarketLink — Àkójọ Ọjà Àjọlò àti Ìwárí Ohun Tí A Fẹ́ Rà",
+    "ig-NG": "MarketLink — Ndekọ Ngwaahịa Jikọrọ Aka na Nchọpụta Iwu Ahịa",
+    "pcm-NG": "MarketLink — Federated Catalogues & Order Discovery"
+  },
+  "Municipal Governance Stack (/protocols/lga-governance-stack)": {
+    "ha-NG": "Tsarin Gudanarwar Ƙananan Hukumomi (/protocols/lga-governance-stack)",
+    "yo-NG": "Ètò Ìṣàkóso Ìjọba Ìbílẹ̀ (/protocols/lga-governance-stack)",
+    "ig-NG": "Usoro Ọchịchị Kansụl (/protocols/lga-governance-stack)",
+    "pcm-NG": "Municipal Governance Stack (/protocols/lga-governance-stack)"
+  },
+  "Municipal Profiles and Council Records": {
+    "ha-NG": "Bayanan Ƙananan Hukumomi da Rajistocin Majalisu",
+    "yo-NG": "Àlàyé Ìjọba Ìbílẹ̀ àti Àkọsílẹ̀ Ìgbìmọ̀ Agbègbè",
+    "ig-NG": "Profaịlụ Obodo na Ndekọ Kansụl",
+    "pcm-NG": "Municipal Profiles and Council Records"
+  },
+  "Municipal integration": {
+    "ha-NG": "Haɗa tsare-tsaren ƙananan hukumomi",
+    "yo-NG": "Ìsopọ̀ ètò ìjọba ìbílẹ̀",
+    "ig-NG": "Njikọta sistemụ kansụl",
+    "pcm-NG": "Council system integration"
+  },
+  "Name and sources": {
+    "ha-NG": "Suna da tushen bayanai",
+    "yo-NG": "Orúkọ àti àwọn orísun",
+    "ig-NG": "Aha na isi mmalite",
+    "pcm-NG": "Name and sources"
+  },
+  "Name reviewed 2026-11-17.": {
+    "ha-NG": "An duba sunan a 2026-11-17.",
+    "yo-NG": "A tún orúkọ náà yẹ̀ wò ní 2026-11-17.",
+    "ig-NG": "E lere aha ahụ anya na 2026-11-17.",
+    "pcm-NG": "Dem review the name on 2026-11-17."
+  },
+  "NigeriaStack builds open protocols, reference software, and testing tools for Nigeria’s digital public infrastructure. Use them to connect services, share records with permission, and verify where a record came from. Each institution keeps statutory custody and legal control of its records.": {
+    "ha-NG": "NigeriaStack tana gina buɗaɗɗun ƙa’idojin sadarwa, manhajar misali, da kayan aikin gwaji don abubuwan more rayuwa na dijital na jama’a a Najeriya. Yi amfani da su don haɗa ayyuka, raba bayanai da izini, da kuma tantance inda bayani ya fito. Kowace hukuma tana riƙe da ikon ajiya na doka da cikakken iko kan bayananta.",
+    "yo-NG": "NigeriaStack ń pèsè àwọn ìlànà ìbánisọ̀rọ̀ ṣíṣí, sọ́fítíwẹ̀ ìtọ́kasí àti irinṣẹ́ àyẹ̀wò fún amáyédẹrùn onídíjítà gbogboogbò ní Nàìjíríà. Lò wọ́n láti so àwọn iṣẹ́ pọ̀, pín àkọsílẹ̀ pẹ̀lú ìyọ̀nda, kí o sì jẹ́rìí sí ibi tí àkọsílẹ̀ kan ti wá. Ilé-iṣẹ́ kọ̀ọ̀kan ṣì ń pa àṣẹ ìtọ́jú àti ìṣàkóso òfin mọ́ lórí àwọn àkọsílẹ̀ rẹ̀.",
+    "ig-NG": "NigeriaStack na-ewu protokọl mepere emepe, ngwanrọ ntụaka na ngwaọrụ nnwale maka akụrụngwa dijitalụ ọha nke Naịjirịa. Jiri ha jikọta ọrụ, jiri ikike kesaa ndekọ ma chọpụta ebe ndekọ si bịa. Ụlọ ọrụ ọ bụla ka na-ejide ikike nchekwa na njikwa iwu n’elu ndekọ ya.",
+    "pcm-NG": "NigeriaStack dey build open protocols, reference software, and testing tools for Nigeria digital public infrastructure. Use dem to connect services, share records with permission, and verify where record come from. Each institution still keep legal custody and control of im records."
+  },
+  "NigeriaStack develops open interoperability specifications, reference implementations and conformance resources that complement existing statutory registries and operational providers. Institutions retain their own mandates and records. Technical integrations are assessed individually for interoperability, deployment coverage and evidence continuity.": {
+    "ha-NG": "NigeriaStack tana haɓaka buɗaɗɗun ƙa’idojin haɗa tsare-tsare, manhajojin misali da kayan gwajin dacewa waɗanda ke cike giɓin rajistocin doka da masu samar da ayyuka da ake da su. Hukumomi suna riƙe da ayyukansu na doka da bayanansu. Ana tantance haɗin tsare-tsaren fasaha ɗaya bayan ɗaya don duba haɗuwarsu, yawan wuraren da aka tura su da kuma dorewar shaidu.",
+    "yo-NG": "NigeriaStack ń ṣe àgbékalẹ̀ àwọn àlàyé ìlànà ìbáṣepọ̀ ṣíṣí, ètò àpẹẹrẹ ìtọ́kasí àti ohun èlò àyẹ̀wò ìbámu tó ń ṣèrànwọ́ fún àwọn ìwé ìforúkọsílẹ̀ lábẹ́ òfin àti àwọn olùpèsè iṣẹ́ tó wà tẹ́lẹ̀. Àwọn ilé-iṣẹ́ ṣì ní àṣẹ àti àkọsílẹ̀ tiwọn. A ń ṣàyẹ̀wò ìsopọ̀ ẹ̀rọ kọ̀ọ̀kan lọ́tọ̀ọ̀tọ̀ fún ìbáṣepọ̀, bí iṣẹ́ ṣe tàn ká àti ìtẹ̀síwájú ẹ̀rí.",
+    "ig-NG": "NigeriaStack na-emepụta nkọwa ụkpụrụ njikọta mepere emepe, ngwanrọ ntụaka na ngwaọrụ ndakọrịta na-akwado ebe ndekọ aha iwu kwadoro na ndị na-enye ọrụ dị adị. Ụlọ ọrụ ka na-ejide ọrụ iwu na ndekọ nke ha. A na-enyocha njikọta teknụzụ ọ bụla n’otu n’otu maka njikọta sistemụ, ebe ọ ruru na ịga n’ihu nke ihe akaebe.",
+    "pcm-NG": "NigeriaStack dey develop open interoperability specifications, reference software and conformance tools wey support statutory registries and service providers wey dey already. Institutions still keep their own mandates and records. Dem dey assess each technical integration one by one for how systems work together, deployment coverage and evidence continuity."
+  },
+  "NigeriaStack does not operate master databases, process financial payments, or store citizen transactions. Institutions retain complete custody and statutory ownership of their registries and data records.": {
+    "ha-NG": "NigeriaStack ba ta gudanar da manyan rumbunan bayanai, ba ta sarrafa biyan kuɗi, kuma ba ta adana mu’amalar ’yan ƙasa. Hukumomi suna riƙe da cikakken ikon kula da mallakar doka kan rajistocinsu da bayanansu.",
+    "yo-NG": "NigeriaStack kì í ṣiṣẹ́ ibi ìkójọpọ̀ dátà pàtàkì, kì í ṣètò sísan owó, bẹ́ẹ̀ ni kì í kó ìṣòwò aráàlú pamọ́. Àwọn ilé-iṣẹ́ ṣì ní ìtọ́jú kikun àti ẹ̀tọ́ òfin lórí àwọn ìwé ìforúkọsílẹ̀ àti àkọsílẹ̀ dátà wọn.",
+    "ig-NG": "NigeriaStack anaghị arụ isi ebe nchekwa data, anaghị ahazi ịkwụ ụgwọ ego, ma ọ bụ na-echekwa azụmahịa ụmụ amaala. Ụlọ ọrụ ka nwere ikike nchekwa zuru ezu na ikike iwu n’elu ebe ndekọ aha na ndekọ data ha.",
+    "pcm-NG": "NigeriaStack no dey run master databases, process money payments, or store citizen transactions. Institutions still keep full custody and legal ownership of their registries and data records."
+  },
+  "NigeriaStack does not operate master databases, process financial payments, or store citizen transactions. Statutory institutions retain 100% custody over their registries and public revenues.": {
+    "ha-NG": "NigeriaStack ba ta gudanar da manyan rumbunan bayanai, ba ta sarrafa biyan kuɗi, kuma ba ta adana mu’amalar ’yan ƙasa. Hukumomin da doka ta kafa suna riƙe da 100% na ikon kula da rajistocinsu da kuɗaɗen shigar gwamnati.",
+    "yo-NG": "NigeriaStack kì í ṣiṣẹ́ ibi ìkójọpọ̀ dátà pàtàkì, kì í ṣètò sísan owó, bẹ́ẹ̀ ni kì í kó ìṣòwò aráàlú pamọ́. Àwọn ilé-iṣẹ́ lábẹ́ òfin ṣì ń pa 100% àṣẹ ìtọ́jú mọ́ lórí àwọn ìwé ìforúkọsílẹ̀ àti owó ìjọba tó ń wọlé.",
+    "ig-NG": "NigeriaStack anaghị arụ isi ebe nchekwa data, anaghị ahazi ịkwụ ụgwọ ego, ma ọ bụ na-echekwa azụmahịa ụmụ amaala. Ụlọ ọrụ iwu kwadoro ka na-ejide 100% ikike nchekwa n’elu ebe ndekọ aha ha na ego ọha.",
+    "pcm-NG": "NigeriaStack no dey run master databases, process money payments, or store citizen transactions. Statutory institutions still keep 100% custody over their registries and public revenues."
+  },
+  "NigeriaStack evaluates opportunities against statutory source authority, independent institutional demand, documented cross-provider friction, existing alternatives and achievable conformance. This process helps prioritize interoperability standards where the evidence indicates a shared unresolved need.": {
+    "ha-NG": "NigeriaStack tana tantance damarmaki bisa tushen ikon doka, buƙatar hukumomi masu zaman kansu, tsaikon sadarwa tsakanin masu samar da ayyuka da aka rubuta, hanyoyin da ake da su da kuma yiwuwar gwajin dacewa. Wannan tsarin yana taimakawa wajen ba da fifiko ga ƙa’idojin haɗa tsare-tsare a inda shaida ta nuna akwai buƙatar gama gari da ba a warware ba.",
+    "yo-NG": "NigeriaStack ń ṣàyẹ̀wò àwọn àǹfààní ní ìbámu pẹ̀lú àṣẹ orísun lábẹ́ òfin, ìbéèrè láti ọ̀dọ̀ àwọn ilé-iṣẹ́ olómìnira, ìṣòro ìbáṣepọ̀ láàárín àwọn olùpèsè tí a kọ sílẹ̀, àwọn ọ̀nà mìíràn tó wà àti ìbámu tó ṣeé ṣe. Ìlànà yìí ń ran lọ́wọ́ láti fi àwọn ìlànà ìbáṣepọ̀ sí ipò àkọ́kọ́ níbi tí ẹ̀rí bá ti fi hàn pé àìní àjọlò kan wà tí a kò tíì yanju.",
+    "ig-NG": "NigeriaStack na-atụle ohere dị iche iche dabere n’ikike isi mmalite iwu kwadoro, mkpa sitere n’ụlọ ọrụ kwụụrụ onwe ha, ihe isi ike e dekọrọ n’etiti ndị na-enye ọrụ, ụzọ ndị ọzọ dị adị na ndakọrịta a pụrụ imezu. Usoro a na-enyere aka ịhọrọ ụkpụrụ njikọta sistemụ a ga-ebu ụzọ rụọ ebe ihe akaebe gosiri na e nwere mkpa jikọrọ ọnụ a na-edozibeghị.",
+    "pcm-NG": "NigeriaStack dey check opportunities against statutory authority, wetin independent institutions need, documented friction between providers, existing alternatives and conformance checks wey fit work. This process dey help put interoperability standards first where evidence show say shared problem still dey."
+  },
+  "NigeriaStack has yet to assess current services and coverage in this industry.": {
+    "ha-NG": "NigeriaStack ba ta tantance ayyukan da ake da su a yanzu da yanayin yaɗuwarsu a wannan fanni ba tukuna.",
+    "yo-NG": "NigeriaStack kò tíì ṣàyẹ̀wò àwọn iṣẹ́ tó wà lọ́wọ́lọ́wọ́ àti bí wọ́n ṣe tàn ká nínú ẹ̀ka iṣẹ́ yìí.",
+    "ig-NG": "NigeriaStack enyochabeghị ọrụ ndị dị ugbu a na ebe ha ruru na ngalaba a.",
+    "pcm-NG": "NigeriaStack never assess the current services and coverage for this industry."
+  },
+  "NigeriaStack is an independent Nigerian open specifications and conformance commons. India Stack spans DPI frameworks and products; GovStack emphasizes reusable building-block specifications; X-Road provides secure data-exchange software; and Diia operates government digital services. These are peer reference models with different institutional functions.": {
+    "ha-NG": "NigeriaStack dandali ne mai zaman kansa na buɗaɗɗun ƙa’idojin fasaha da gwajin dacewa a Najeriya. India Stack ya haɗa da tsare-tsare da samfuran DPI; GovStack yana mai da hankali kan ƙa’idojin ginshiƙai da za a iya sake amfani da su; X-Road yana samar da amintacciyar manhajar musayar bayanai; kuma Diia tana gudanar da ayyukan dijital na gwamnati. Waɗannan tsare-tsaren misali ne masu matsayi ɗaya amma suna da ayyukan hukuma daban-daban.",
+    "yo-NG": "NigeriaStack jẹ́ àjọ olómìnira ní Nàìjíríà fún àwọn àlàyé ìlànà ṣíṣí àti àyẹ̀wò ìbámu. India Stack ní àwọn ètò àti ọjà DPI nínú; GovStack tẹnu mọ́ àwọn àlàyé ìlànà ìpìlẹ̀ tí a lè tún lò; X-Road ń pèsè sọ́fítíwẹ̀ pàṣípààrọ̀ dátà tó ní ààbò; Diia sì ń ṣiṣẹ́ àwọn iṣẹ́ onídíjítà ìjọba. Àwọn wọ̀nyí jẹ́ àwòkọ́ṣe ẹlẹgbẹ́ tí ọ̀kọ̀ọ̀kan wọn ní ojúṣe àjọ ọ̀tọ̀ọ̀tọ̀.",
+    "ig-NG": "NigeriaStack bụ ebe kwụụrụ onwe ya na Naịjirịa maka nkọwa ụkpụrụ mepere emepe na ndakọrịta. India Stack gụnyere usoro na ngwaahịa DPI; GovStack na-emesi ike na nkọwa ụkpụrụ ntọala a pụrụ iji ọzọ; X-Road na-enye ngwanrọ mgbanwe data dị nchebe; ebe Diia na-arụ ọrụ dijitalụ gọọmentị. Ndị a bụ usoro ntụaka ibe ha nwere ọrụ ụlọ ọrụ dị iche iche.",
+    "pcm-NG": "NigeriaStack na independent Nigerian commons for open specifications and conformance checks. India Stack cover DPI frameworks and products; GovStack focus on reusable building-block specifications; X-Road provide secure software for sharing data; and Diia dey run government digital services. All of dem na peer reference models with different institutional roles."
+  },
+  "NigeriaStack is an independent, Nigerian-designed open technical specification and conformance commons. Its charter sets rules for participation, public ownership, non-capture firewalls, and multi-provider portability.": {
+    "ha-NG": "NigeriaStack dandali ne mai zaman kansa na buɗaɗɗun ƙa’idojin fasaha da gwajin dacewa da aka tsara a Najeriya. Yarjejeniyar gudanarwarsa ta shimfiɗa dokokin shiga aiki, mallakar jama’a, shingen hana mamayewa, da ikon sauya mai samar da aiki.",
+    "yo-NG": "NigeriaStack jẹ́ àjọ olómìnira fún àlàyé ìlànà ẹ̀rọ ṣíṣí àti àyẹ̀wò ìbámu tí a ṣe ní Nàìjíríà. Ìwé ìpìlẹ̀ ìṣàkóso rẹ̀ fi òfin lelẹ̀ fún kíkópa, ìní gbogboogbò, ìdènà ìkọ́wọ́gbà àti ààyè láti yí olùpèsè padà.",
+    "ig-NG": "NigeriaStack bụ ebe kwụụrụ onwe ya e mere na Naịjirịa maka nkọwa ụkpụrụ teknụzụ mepere emepe na ndakọrịta. Akwụkwọ ntọala ya na-ewepụta iwu maka nsonye, nnweta ọha, mgbochi ịnara ikike na ikike ịgbanwe onye na-enye ọrụ.",
+    "pcm-NG": "NigeriaStack na independent open technical specification and conformance commons wey dem design for Nigeria. Im charter set rules for how people participate, public ownership, protections against capture, and freedom to move across providers."
+  },
+  "NigeriaStack is an independent, Nigerian-designed, whole-of-economy open specification and conformance commons. Its ratified institutional charter defines governance and separation from statutory agencies, payment operators and proprietary marketplaces. This identity is distinct from the individual maturity and testing status of its technical components.": {
+    "ha-NG": "NigeriaStack dandali ne mai zaman kansa na buɗaɗɗun ƙa’idojin fasaha da gwajin dacewa don dukkan fannonin tattalin arziki da aka tsara a Najeriya. Yarjejeniyar gudanarwarsa da aka amince da ita ta bayyana tsarin shugabanci da rabuwarsa da hukumomin doka, masu gudanar da biyan kuɗi da kasuwannin kamfanoni masu zaman kansu. Wannan matsayin na hukuma daban yake da matakin bunƙasa ko matsayin gwaji na kowane ɓangaren fasaha.",
+    "yo-NG": "NigeriaStack jẹ́ àjọ olómìnira fún gbogbo ẹ̀ka ọrọ̀-ajé lórí àlàyé ìlànà ṣíṣí àti àyẹ̀wò ìbámu tí a ṣe ní Nàìjíríà. Ìwé ìpìlẹ̀ ìṣàkóso rẹ̀ tí a ti fọwọ́ sí ṣàlàyé ètò ìṣàkóso àti ìyàsọ́tọ̀ rẹ̀ kúrò lára àwọn ilé-iṣẹ́ lábẹ́ òfin, àwọn olùṣiṣẹ́ ìsanwó àti àwọn ọjà aládàáni. Idánimọ̀ yìí yàtọ̀ sí ìpele ìdàgbàsókè àti ipò àyẹ̀wò ti ẹ̀yà ẹ̀rọ kọ̀ọ̀kan.",
+    "ig-NG": "NigeriaStack bụ ebe kwụụrụ onwe ya e mere na Naịjirịa maka nkọwa ụkpụrụ mepere emepe na ndakọrịta maka akụ na ụba niile. Akwụkwọ ntọala ụlọ ọrụ ya a kwadoro na-akọwa ọchịchị ya na ịdị iche ya n’ebe ụlọ ọrụ iwu kwadoro, ndị na-ahazi ịkwụ ụgwọ na ọdụ ahịa nke onwe dị. Ọnọdụ a dị iche n’ọkwa ntozu na ọnọdụ nnwale nke ngalaba teknụzụ ọ bụla.",
+    "pcm-NG": "NigeriaStack na independent, Nigerian-designed open specification and conformance commons for the whole economy. Im ratified institutional charter explain how governance dey work and how e separate from government agencies, payment operators and private marketplaces. This institutional identity different from the maturity stage and test status of each technical specification."
+  },
+  "NigeriaStack maintains open technical specifications and reference conformance tools. Public institutions and private operators implement those specifications in their own systems.": {
+    "ha-NG": "NigeriaStack tana kula da buɗaɗɗun ƙa’idojin fasaha da kayan aikin gwajin dacewa na misali. Hukumomin gwamnati da kamfanoni masu zaman kansu ne ke aiwatar da waɗannan ƙa’idojin a cikin tsare-tsarensu.",
+    "yo-NG": "NigeriaStack ń tọ́jú àwọn àlàyé ìlànà ẹ̀rọ ṣíṣí àti àwọn irinṣẹ́ àyẹ̀wò ìbámu ìtọ́kasí. Àwọn ilé-iṣẹ́ ìjọba àti àwọn olùṣiṣẹ́ aládàáni ló ń mú àwọn àlàyé ìlànà wọ̀nyẹn ṣiṣẹ́ nínú ètò tiwọn.",
+    "ig-NG": "NigeriaStack na-echekwa nkọwa ụkpụrụ teknụzụ mepere emepe na ngwaọrụ nnwale ndakọrịta ntụaka. Ụlọ ọrụ ọha na ndị ọrụ onwe na-etinye nkọwa ụkpụrụ ndị ahụ n’ọrụ n’ime sistemụ nke ha.",
+    "pcm-NG": "NigeriaStack dey maintain open technical specifications and reference conformance tools. Public institutions and private operators dey implement those specifications inside their own systems."
+  },
+  "NigeriaStack maintains research and reference records covering 36 states, the Federal Capital Territory and 774 local-government or area-council entries. The atlas separates documented jurisdiction coverage from evidence of individual service deployments, integrations and local operating conditions.": {
+    "ha-NG": "NigeriaStack tana kula da bayanan bincike da na nassi da suka haɗa da jihohi 36, Babban Birnin Tarayya da ƙananan hukumomi ko majalisun yanki 774. Taswirar Atlas tana raba bayanan yankunan da aka rubuta daga shaidar tura ayyuka daban-daban, haɗa tsare-tsare da yanayin aiki a yankunan.",
+    "yo-NG": "NigeriaStack ń tọ́jú àwọn àkọsílẹ̀ ìwádìí àti ìtọ́kasí tó bo ìpínlẹ̀ 36, Agbègbè Olú-Ìlú Àpapọ̀ àti ìjọba ìbílẹ̀ tàbí ìgbìmọ̀ agbègbè 774. Atlas náà ya àkọsílẹ̀ àwọn agbègbè sọ́tọ̀ kúrò lára ẹ̀rí nípa àwọn iṣẹ́ tí a gbé kalẹ̀, ìsopọ̀ ètò àti ipò iṣẹ́ ní agbègbè kọ̀ọ̀kan.",
+    "ig-NG": "NigeriaStack na-edobe ndekọ nyocha na ntụaka gụnyere steeti 36, Federal Capital Territory na ọchịchị ime obodo ma ọ bụ kansụl mpaghara 774. Atlas ahụ na-ekewa ndekọ aha mpaghara e dekọrọ n’ebe ihe akaebe nke ọrụ e wepụtara, njikọta sistemụ na ọnọdụ ọrụ n’ógbè dị.",
+    "pcm-NG": "NigeriaStack dey keep research and reference records wey cover 36 states, the Federal Capital Territory and 774 local-government or area-council entries. The atlas separate directory coverage from evidence about actual service deployments, integrations and local operating conditions."
+  },
+  "NigeriaStack maps recurring access, coverage, semantic, workflow, provenance, offline, procurement and implementation challenges across 32 industries. The capability ledger distinguishes existing solutions from residual opportunities and links each assessment to supporting research and its verification status.": {
+    "ha-NG": "NigeriaStack tana zayyana matsalolin da ke yawan faruwa na samun dama, yaɗuwa, fahimtar ma’anar bayanai, tsarin aiki, asalin bayanai, aiki ba tare da intanet ba, sayayya da aiwatarwa a fannoni 32. Kundin ayyukan yana bambance hanyoyin magance matsaloli da ake da su daga sauran giɓin da ya rage, kuma yana haɗa kowace tantancewa da binciken da ke tallafa mata da matsayin tabbatarwarta.",
+    "yo-NG": "NigeriaStack ń ṣàfihàn àwọn ìpèníjà tó sábà ń wáyé lórí ààyè, ìtànkálẹ̀, ìtumọ̀ dátà, ìlànà iṣẹ́, orísun àkọsílẹ̀, ìṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì, ìràjà àti ìmúṣẹ káàkiri ẹ̀ka iṣẹ́ 32. Àkọsílẹ̀ agbára iṣẹ́ náà ń ya àwọn ojútùú tó ti wà sọ́tọ̀ kúrò lára àwọn àǹfààní tó ṣì kù, ó sì ń so ìṣàyẹ̀wò kọ̀ọ̀kan mọ́ ìwádìí àtìlẹ́yìn àti ipò ìjẹ́rìísí rẹ̀.",
+    "ig-NG": "NigeriaStack na-akọwa nsogbu ndị na-apụtakarị gbasara ohere ịnweta ọrụ, ebe ọ ruru, nghọta data, usoro ọrụ, isi mmalite ndekọ, ọrụ na-enweghị ịntanetị, ịzụ ihe na mmejuputa gafee ngalaba 32. Ndekọ ikike ọrụ na-ekewa ihe ngwọta ndị dị adị n’ebe ohere ndị fọdụrụ dị ma na-ejikọta ntụle ọ bụla na nyocha na-akwado ya na ọnọdụ nnyocha ya.",
+    "pcm-NG": "NigeriaStack dey map common challenges around access, coverage, data meaning, workflow, record origin, offline work, procurement and implementation across 32 industries. The capability ledger separate solutions wey dey already from gaps wey still remain, and link each assessment to research evidence and verification status."
+  },
+  "NigeriaStack protocols address core infrastructure challenges across identity, consent, offline resilience, and data verification.": {
+    "ha-NG": "Ƙa’idojin sadarwa na NigeriaStack suna magance muhimman kalubalen abubuwan more rayuwa a fannin tantance shaida, amincewa, juriya a lokacin da babu intanet, da kuma tabbatar da sahihancin bayanai.",
+    "yo-NG": "Àwọn ìlànà ìbánisọ̀rọ̀ NigeriaStack ń yanju àwọn ìpèníjà amáyédẹrùn pàtàkì lórí ìdánimọ̀, ìfọwọ́sí, ìṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì àti ìjẹ́rìísí dátà.",
+    "ig-NG": "Protokọl NigeriaStack na-edozi isi nsogbu akụrụngwa gbasara njirimara, nkwenye, ịrụ ọrụ na-enweghị ịntanetị na nnyocha data.",
+    "pcm-NG": "NigeriaStack protocols dey handle core infrastructure challenges across identity, consent, offline work, and data verification."
+  },
+  "NigeriaStack separates its ratified institutional charter from the lifecycle of individual RFCs. The RFC registry should show version, status, governance decision, linked evidence, tests and implementation references so readers can distinguish specifications, tested implementations and adopted deployments.": {
+    "ha-NG": "NigeriaStack tana raba yarjejeniyar gudanarwar hukumarta da aka amince da ita daga matakan rayuwar kowace RFC. Rajistar RFC tana nuna siga, matsayi, hukuncin gudanarwa, shaidar da aka haɗa, gwaje-gwaje da nassoshin aiwatarwa domin masu karatu su iya bambance ƙayyadaddun ƙa’idoji, manhajojin da aka gwada da ayyukan da aka karɓa a fili.",
+    "yo-NG": "NigeriaStack ya ìwé ìpìlẹ̀ ìṣàkóso rẹ̀ tí a ti fọwọ́ sí sọ́tọ̀ kúrò lára ìgbésẹ̀ ìdàgbàsókè RFC kọ̀ọ̀kan. Àkọsílẹ̀ ìforúkọsílẹ̀ RFC gbọ́dọ̀ fi ẹ̀dà, ipò, ìpinnu ìṣàkóso, ẹ̀rí tó sopọ̀, àyẹ̀wò àti ìtọ́kasí ìmúṣẹ hàn kí àwọn òǹkàwé lè mọ ìyàtọ̀ láàárín àwọn àlàyé ìlànà, ètò tí a ti dán wò àti iṣẹ́ tí a ti gbé kalẹ̀.",
+    "ig-NG": "NigeriaStack na-ekewa akwụkwọ ntọala ụlọ ọrụ ya a kwadoro n’ebe usoro ndụ nke RFC ọ bụla dị. Ndekọ RFC kwesịrị igosi mbipụta, ọnọdụ, mkpebi ọchịchị, ihe akaebe jikọrọ ya, nnwale na ntụaka mmejuputa ka ndị na-agụ ya wee mata ọdịiche dị n’etiti nkọwa ụkpụrụ, ngwanrọ a nwalere na usoro e tinyere n’ọrụ.",
+    "pcm-NG": "NigeriaStack separate im ratified institutional charter from the approval stage of each RFC. The RFC registry dey show version, status, governance decision, linked evidence, tests and implementation references so readers fit tell the difference between specifications, tested code and live deployments."
+  },
+  "NigeriaStack serves as an independent, open technical specification and conformance commons. The platform establishes shared protocols that allow independent systems to communicate directly without forcing institutions to centralize their databases or surrender statutory authority.": {
+    "ha-NG": "NigeriaStack tana aiki a matsayin dandali mai zaman kansa na buɗaɗɗun ƙa’idojin fasaha da gwajin dacewa. Dandalin yana kafa ƙa’idojin sadarwa na gama gari waɗanda ke ba tsare-tsare masu zaman kansu damar yin magana da juna kai tsaye ba tare da tilasta wa hukumomi tattara rumbunan bayanansu wuri ɗaya ko mika ikonsu na doka ba.",
+    "yo-NG": "NigeriaStack ń ṣiṣẹ́ gẹ́gẹ́ bí àjọ olómìnira fún àlàyé ìlànà ẹ̀rọ ṣíṣí àti àyẹ̀wò ìbámu. Ètò náà ń fi àwọn ìlànà ìbánisọ̀rọ̀ àjọlò lelẹ̀ tó ń jẹ́ kí àwọn ètò olómìnira bá ara wọn sọ̀rọ̀ tààrà láìfipá mú àwọn ilé-iṣẹ́ láti kó ibi ìkójọpọ̀ dátà wọn sí ojú kan tàbí fi àṣẹ òfin wọn sílẹ̀.",
+    "ig-NG": "NigeriaStack na-arụ ọrụ dị ka ebe kwụụrụ onwe ya maka nkọwa ụkpụrụ teknụzụ mepere emepe na ndakọrịta. Ikpo okwu a na-ewepụta protokọl jikọrọ ọnụ nke na-enye sistemụ kwụụrụ onwe ha ohere ịkpakọrịta kpọmkwem n’amanyeghị ụlọ ọrụ ka ha chịkọta ebe nchekwa data ha n’otu ebe ma ọ bụ nyefee ikike iwu ha.",
+    "pcm-NG": "NigeriaStack na independent open technical specification and conformance commons. The platform set shared protocols wey allow separate systems talk to each other directly without forcing institutions to put their databases for one central place or give up their legal authority."
+  },
+  "NigeriaStack’s content-precedence charter places constitutional and statutory authority above technical specifications, datasets and interface copy. Pages should cite primary legal sources, preserve jurisdiction and verification dates, and label technical interpretations separately from authoritative legal text.": {
+    "ha-NG": "Ka’idar fifikon abubuwan ciki ta NigeriaStack tana ɗora kundin tsarin mulki da ikon doka a saman ƙayyadaddun ƙa’idojin fasaha, tarin bayanai da rubutun shafi. Shafuka suna kawo nassin doka na asali, suna kiyaye yankin iko da ranakun tabbatarwa, kuma suna ware fassarar fasaha daban da rubutun doka mai iko.",
+    "yo-NG": "Ìlànà ìṣáájú àkoonú ti NigeriaStack fi àṣẹ òfin orílẹ̀-èdè àti òfin ìjọba sí ipò gíga ju àwọn àlàyé ìlànà ẹ̀rọ, àkójọ dátà àti àkọsílẹ̀ ojú-ìwé lọ. Àwọn ojú-ìwé gbọ́dọ̀ tọ́ka sí àwọn orísun òfin pàtàkì, pa agbègbè àṣẹ àti ọjọ́ ìjẹ́rìísí mọ́, kí wọ́n sì ya ìtumọ̀ ẹ̀rọ sọ́tọ̀ kúrò lára ọ̀rọ̀ òfin gidi.",
+    "ig-NG": "Iwu usoro ịdị mkpa nke NigeriaStack na-etinye ikike iwu ala na iwu ọha n’elu nkọwa ụkpụrụ teknụzụ, ndekọ data na edemede ihu akwụkwọ. Ihu akwụkwọ kwesịrị ịkpọ isi mmalite iwu, chekwaa mpaghara ọchịchị na ụbọchị nnyocha, ma kọwaa nkọwa teknụzụ iche n’ebe edemede iwu nwere ikike dị.",
+    "pcm-NG": "NigeriaStack content-precedence charter put constitutional and statutory law above technical specifications, datasets and website text. Pages go cite primary legal sources, keep jurisdiction and verification dates, and mark technical explanations separate from official legal text."
+  },
+  "NigeriaStack’s governance architecture provides working-group and standards-review structures. Contributors should follow the applicable published RFC, issue and participation procedures and link their proposals to reproducible evidence.": {
+    "ha-NG": "Tsarin gudanarwar NigeriaStack yana samar da tsarin ƙungiyoyin aiki da na bitar ƙa’idoji. Masu ba da gudummawa su bi matakan RFC, buɗe batutuwa da shiga aiki da aka wallafa, kuma su haɗa shawarwarinsu da shaidar da za a iya maimaitawa.",
+    "yo-NG": "Ètò ìṣàkóso NigeriaStack ń pèsè ìlànà fún ẹgbẹ́ iṣẹ́ àti àtúnyẹ̀wò ìlànà. Àwọn olùkópa gbọ́dọ̀ tẹ̀lé àwọn ìlànà RFC tí a tẹ̀ jáde, ìlànà ọ̀rọ̀ àti kíkópa, kí wọ́n sì so àbá wọn mọ́ ẹ̀rí tí a lè tún ṣàyẹ̀wò.",
+    "ig-NG": "Ọdịdị ọchịchị NigeriaStack na-enye usoro otu ọrụ na nyocha ụkpụrụ. Ndị na-etinye aka kwesịrị ịgbaso usoro RFC e bipụtara, okwu na nsonye ma jikọta atụmatụ ha na ihe akaebe a pụrụ ịmeghachi.",
+    "pcm-NG": "NigeriaStack governance structure provide working groups and standards review steps. People wey wan contribute go follow the published RFC, issue and participation process and link their proposals to evidence wey others fit verify."
+  },
+  "NigeriaStack’s institutional charter is designated 2026.6-RATIFIED. Individual RFCs have their own version and approval lifecycle. The status of the charter should not be conflated with the status of each separate technical specification.": {
+    "ha-NG": "An yi wa yarjejeniyar gudanarwar hukuma ta NigeriaStack lakabi da 2026.6-RATIFIED. Kowace RFC tana da nata sigar da matakan amincewa. Kada a haɗa matsayin yarjejeniyar gudanarwar da matsayin kowace ƙayyadaddiyar ƙa’idar fasaha ta daban.",
+    "yo-NG": "Ìwé ìpìlẹ̀ ìṣàkóso NigeriaStack ni a fún ní àmì 2026.6-RATIFIED. RFC kọ̀ọ̀kan ní ẹ̀dà àti ìgbésẹ̀ ìfọwọ́sí tirẹ̀. A kò gbọ́dọ̀ da ipò ìwé ìpìlẹ̀ ìṣàkóso pọ̀ mọ́ ipò àlàyé ìlànà ẹ̀rọ kọ̀ọ̀kan.",
+    "ig-NG": "A kpọrọ akwụkwọ ntọala ụlọ ọrụ NigeriaStack 2026.6-RATIFIED. RFC ọ bụla nwere mbipụta na usoro nkwado nke ya. Ekwesịghị ịgwakọta ọnọdụ akwụkwọ ntọala ahụ na ọnọdụ nkọwa ụkpụrụ teknụzụ ọ bụla dị iche.",
+    "pcm-NG": "NigeriaStack institutional charter get the label 2026.6-RATIFIED. Each RFC get im own version and approval stage. Make nobody mix the status of the charter with the status of each separate technical specification."
+  },
+  "NigeriaStack’s materials use open licensing, including CC0 for identified specifications and separate licenses for reference code. Verify the license attached to each file and any third-party dependency before reuse.": {
+    "ha-NG": "Kayayyakin NigeriaStack suna amfani da buɗaɗɗen lasisi, ciki har da CC0 don ƙayyadaddun ƙa’idojin da aka bayyana da kuma lasisi daban don lambar manhajar misali. Tabbatar da lasisin da ke tare da kowane fayil da duk wata manhaja ta waje kafin sake amfani da su.",
+    "yo-NG": "Àwọn ohun èlò NigeriaStack ń lo ìwé àṣẹ ṣíṣí, títí kan CC0 fún àwọn àlàyé ìlànà tí a tọ́ka sí àti ìwé àṣẹ ọ̀tọ̀ọ̀tọ̀ fún kóòdù ìtọ́kasí. Yẹ ìwé àṣẹ tó wà mọ́ fáìlì kọ̀ọ̀kan àti ohun èlò ẹlòmíràn wò kí o tó tún un lò.",
+    "ig-NG": "Ihe ndị dị na NigeriaStack na-eji ikikere mepere emepe, gụnyere CC0 maka nkọwa ụkpụrụ a kpọrọ aha na ikikere dị iche maka koodu ntụaka. Lelee ikikere dị na faịlụ ọ bụla na ngwanrọ ndị ọzọ ọ dabere na ya tupu i jiri ya ọzọ.",
+    "pcm-NG": "NigeriaStack materials dey use open licence, including CC0 for the listed specifications and separate licences for reference code. Check the licence wey follow each file and any third-party package before you reuse am."
+  },
+  "NigeriaStack’s protocol portfolio specifies interoperable approaches to asynchronous exchange, consent, verifiable evidence, commerce, agent delegation and offline-first registries. Each protocol links its governing RFC, schemas, implementation guidance and relevant conformance tests. Version and approval status are stated per specification, without changing NigeriaStack’s institutional identity.": {
+    "ha-NG": "Jerin ƙa’idojin sadarwa na NigeriaStack yana bayyana hanyoyin haɗa tsare-tsare don musayar bayanai marasa jiran lokaci ɗaya, amincewa, shaidar da za a iya tantancewa, kasuwanci, wakiltar aiki da rajistoci masu aiki ko babu intanet. Kowace ƙa’idar sadarwa tana haɗa RFC ɗin da ke tafiyar da ita, tsarin bayanai, jagorar aiwatarwa da gwaje-gwajen dacewa. Ana bayyana siga da matsayin amincewa ga kowace ƙa’ida, ba tare da sauya matsayin hukuma na NigeriaStack ba.",
+    "yo-NG": "Àkójọ ìlànà ìbánisọ̀rọ̀ NigeriaStack ṣàlàyé àwọn ọ̀nà ìbáṣepọ̀ fún pàṣípààrọ̀ dátà, ìfọwọ́sí, ẹ̀rí tí a lè jẹ́rìí sí, òwò, fífún aṣojú ní àṣẹ àti ìwé ìforúkọsílẹ̀ tó lè ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì. Ìlànà kọ̀ọ̀kan so RFC tó ń ṣàkóso rẹ̀, àwòrán dátà, ìtọ́sọ́nà ìmúṣẹ àti àyẹ̀wò ìbámu pọ̀. A ń fi ẹ̀dà àti ipò ìfọwọ́sí hàn fún àlàyé ìlànà kọ̀ọ̀kan, láìyí ìdánimọ̀ àjọ NigeriaStack padà.",
+    "ig-NG": "Nchịkọta protokọl NigeriaStack na-akọwa ụzọ njikọta sistemụ maka mgbanwe ozi, nkwenye, ihe akaebe a pụrụ inyocha, azụmahịa, inye onye nnọchiteanya ikike na ndekọ na-ebu ụzọ arụ ọrụ na-enweghị ịntanetị. Protokọl ọ bụla na-ejikọta RFC na-achịkwa ya, usoro data, ntuziaka mmejuputa na nnwale ndakọrịta metụtara ya. A na-ekwu mbipụta na ọkwa nkwado maka nkọwa ụkpụrụ ọ bụla, n’agbanweghị ọnọdụ ụlọ ọrụ NigeriaStack.",
+    "pcm-NG": "NigeriaStack protocol collection set how systems fit handle message exchange, consent, verifiable evidence, commerce, agent delegation and offline-first registries. Each protocol link to im RFC, schemas, implementation guide and conformance tests. Dem state the version and approval status for each specification separately from NigeriaStack institutional identity."
+  },
+  "Nigerian statutory authorities, banks, fintechs, logistics providers and other operators already deliver critical digital services. NigeriaStack complements these ecosystems by documenting cross-provider interfaces, evidence requirements and reusable specifications rather than duplicating existing operational services.": {
+    "ha-NG": "Hukumomin doka na Najeriya, bankuna, kamfanonin fasahar kuɗi, masu sufuri da sauran masu gudanarwa suna riga suna bayar da muhimman ayyukan dijital. NigeriaStack tana cike giɓin waɗannan tsare-tsaren ta hanyar rubuta hanyoyin sadarwa tsakanin masu samar da ayyuka, buƙatun shaida da ƙa’idojin da za a iya sake amfani da su maimakon maimaita ayyukan da ake gudanarwa a yanzu.",
+    "yo-NG": "Àwọn aláṣẹ lábẹ́ òfin ní Nàìjíríà, ilé-ìfowópamọ́, ilé-iṣẹ́ ìmọ̀-ẹ̀rọ ìṣúná, olùpèsè ìkóẹrù-jáde àti àwọn olùṣiṣẹ́ mìíràn ti ń pèsè àwọn iṣẹ́ onídíjítà pàtàkì. NigeriaStack ń ṣèrànwọ́ fún àwọn ètò wọ̀nyí nípa ṣíṣe àkọsílẹ̀ àwọn ọ̀nà ìsopọ̀ láàárín olùpèsè, àwọn ohun tí ẹ̀rí nílò àti àwọn àlàyé ìlànà tí a lè tún lò, dípò ṣíṣe àtúnṣe àwọn iṣẹ́ tó ti ń lọ lọ́wọ́.",
+    "ig-NG": "Ndị ọchịchị iwu kwadoro na Naịjirịa, ụlọ akụ, ụlọ ọrụ fintech, ndị ọrụ njem ngwongwo na ndị ọzọ na-enyelarị ọrụ dijitalụ dị mkpa. NigeriaStack na-akwado usoro ndị a site n’idekọ ụzọ njikọta n’etiti ndị na-enye ọrụ, ihe achọrọ maka ihe akaebe na nkọwa ụkpụrụ a pụrụ iji ọzọ kama imepụtaghachi ọrụ ndị na-agalarị n’ihu.",
+    "pcm-NG": "Nigerian government authorities, banks, fintechs, logistics companies and other operators don already dey deliver important digital services. NigeriaStack dey support dem by documenting how different providers fit connect, wetin evidence need and reusable specifications, instead of copying services wey dey run already."
+  },
+  "No integration gap has been assigned to this industry. If you share a source, describe where the workflow breaks and who it affects.": {
+    "ha-NG": "Ba a ware wani giɓin haɗa tsare-tsare ga wannan fanni ba. Idan za ka raba tushen bayani, bayyana inda tsarin aikin ke samun tsaiko da kuma waɗanda abin ya shafa.",
+    "yo-NG": "A kò tíì yan ibi tí ìsopọ̀ kù sí fún ẹ̀ka iṣẹ́ yìí. Bí o bá pín orísun kan, ṣàlàyé ibi tí ìlànà iṣẹ́ náà ti ń dáwọ́ dúró àti àwọn tí ọ̀rọ̀ náà kàn.",
+    "ig-NG": "Ekenyebeghị oghere njikọta ọ bụla na ngalaba a. Ọ bụrụ na ị kesaa isi mmalite, kọwaa ebe usoro ọrụ ahụ na-akwụsị na ndị ọ na-emetụta.",
+    "pcm-NG": "Dem never assign any integration gap to this industry. If you share source, explain where the work process dey break and who e dey affect."
+  },
+  "No. NigeriaStack and India Stack are separate initiatives with distinct organizations and contexts. They can be evaluated as architectural peers without implying shared ownership, sponsorship or institutional hierarchy.": {
+    "ha-NG": "A’a. NigeriaStack da India Stack shirye-shirye ne daban-daban masu ƙungiyoyi da yanayi daban-daban. Za a iya tantance su a matsayin tsare-tsare masu kama da juna a fannin gini ba tare da nuna haɗin gwiwar mallaka, ɗaukar nauyi ko matsayin shugabanci a tsakaninsu ba.",
+    "yo-NG": "Rárá. NigeriaStack àti India Stack jẹ́ ìdásílẹ̀ ọ̀tọ̀ọ̀tọ̀ pẹ̀lú àjọ àti àyíká tó yàtọ̀. A lè yẹ wọ́n wò gẹ́gẹ́ bí ẹlẹgbẹ́ nínú ètò ìgbékalẹ̀ láìtúmọ̀ sí pé wọ́n jọ ní ìní, ìgbọ̀wọ́ tàbí ipò àṣẹ kan náà.",
+    "ig-NG": "Mba. NigeriaStack na India Stack bụ atụmatụ dị iche iche nwere ụlọ ọrụ na ọnọdụ dị iche. E nwere ike ịtụle ha dị ka usoro nhazi ibe ha n’egosighị na ha nwere otu onye nwe ha, otu onye nkwado ma ọ bụ usoro ọchịchị jikọrọ ha.",
+    "pcm-NG": "No. NigeriaStack and India Stack na separate initiatives with different organizations and settings. People fit compare their technical design as peers without saying dem share ownership, sponsorship or leadership."
+  },
+  "No. NigeriaStack is an independent, Nigerian-designed open technical specification and conformance commons, as defined by its institutional charter. It is not a statutory agency, regulator, payment processor or government master-register operator.": {
+    "ha-NG": "A’a. NigeriaStack dandali ne mai zaman kansa na buɗaɗɗun ƙa’idojin fasaha da gwajin dacewa da aka tsara a Najeriya, kamar yadda yarjejeniyar gudanarwar hukumarsa ta bayyana. Ba hukumar doka ba ce, ba mai sa ido kan dokoki ba, ba mai sarrafa biyan kuɗi ba ko mai gudanar da babbar rajistar gwamnati.",
+    "yo-NG": "Rárá. NigeriaStack jẹ́ àjọ olómìnira fún àlàyé ìlànà ẹ̀rọ ṣíṣí àti àyẹ̀wò ìbámu tí a ṣe ní Nàìjíríà, gẹ́gẹ́ bí ìwé ìpìlẹ̀ ìṣàkóso rẹ̀ ṣe ṣàlàyé. Kì í ṣe ilé-iṣẹ́ lábẹ́ òfin, aláṣẹ ìṣàkóso, olùṣètò ìsanwó tàbí olùṣiṣẹ́ ìwé ìforúkọsílẹ̀ pàtàkì ìjọba.",
+    "ig-NG": "Mba. NigeriaStack bụ ebe kwụụrụ onwe ya e mere na Naịjirịa maka nkọwa ụkpụrụ teknụzụ mepere emepe na ndakọrịta, dị ka akwụkwọ ntọala ụlọ ọrụ ya si kọwaa. Ọ bụghị ụlọ ọrụ iwu kwadoro, onye nchịkwa iwu, onye na-ahazi ịkwụ ụgwọ ma ọ bụ onye na-arụ isi ndekọ gọọmentị.",
+    "pcm-NG": "No. NigeriaStack na independent, Nigerian-designed open technical specification and conformance commons, just as im institutional charter talk. E no be government agency, regulator, payment processor or operator of government master registers."
+  },
+  "No. NigeriaStack specifies interoperability and verification principles, including direct treasury routing, while payment switching and statutory collection remain with authorized operators and public institutions.": {
+    "ha-NG": "A’a. NigeriaStack tana bayyana ƙa’idojin haɗa tsare-tsare da tantancewa, ciki har da tura kuɗi kai tsaye zuwa baitul mali, yayin da sauya biyan kuɗi da karɓar kuɗaɗen doka ke hannun masu gudanarwa masu izini da hukumomin gwamnati.",
+    "yo-NG": "Rárá. NigeriaStack ń ṣàlàyé àwọn ìlànà ìbáṣepọ̀ àti ìjẹ́rìísí, títí kan gbígba owó lọ tààrà sí ilé-ìṣúra, nígbà tí ìṣípòpadà ìsanwó àti ìgbàwọlé owó lábẹ́ òfin ṣì wà lọ́wọ́ àwọn olùṣiṣẹ́ tí a fún láṣẹ àti àwọn ilé-iṣẹ́ ìjọba.",
+    "ig-NG": "Mba. NigeriaStack na-akọwa ụkpụrụ njikọta sistemụ na nnyocha, gụnyere iziga ego kpọmkwem n’ụlọ akụ gọọmentị, ebe nhazi ịkwụ ụgwọ na ịnakọta ego iwu kwadoro ka dị n’aka ndị ọrụ nwere ikike na ụlọ ọrụ ọha.",
+    "pcm-NG": "No. NigeriaStack dey set rules for how systems connect and verify records, including direct treasury routing, while payment switching and revenue collection remain with licensed operators and public institutions."
+  },
+  "No. NigeriaStack’s architecture preserves statutory authority of record. Its specifications support interoperable verification and exchange without requiring custodians to surrender their master databases.": {
+    "ha-NG": "A’a. Tsarin ginin NigeriaStack yana kiyaye ikon doka na mai riƙe da bayani. Ƙayyadaddun ƙa’idojinsa suna tallafa wa tantancewa da musayar bayanai a tsakanin tsare-tsare ba tare da buƙatar masu kula da bayanai su mika manyan rumbunan bayanansu ba.",
+    "yo-NG": "Rárá. Ètò ìgbékalẹ̀ NigeriaStack ń pa àṣẹ òfin lórí àkọsílẹ̀ mọ́. Àwọn àlàyé ìlànà rẹ̀ ń ṣètìlẹ́yìn fún ìjẹ́rìísí àti pàṣípààrọ̀ láàárín ètò láìbéèrè pé kí àwọn olùtọ́jú fi ibi ìkójọpọ̀ dátà pàtàkì wọn sílẹ̀.",
+    "ig-NG": "Mba. Ọdịdị usoro NigeriaStack na-echekwa ikike iwu nke ụlọ ọrụ nwe ndekọ. Nkọwa ụkpụrụ ya na-akwado nnyocha na mgbanwe ozi n’etiti sistemụ n’achọghị ka ndị na-echekwa data nyefee isi ebe nchekwa data ha.",
+    "pcm-NG": "No. NigeriaStack architecture dey keep statutory authority of record with the institution wey own am. Im specifications dey support verification and data exchange without asking custodians to hand over their master databases."
+  },
+  "No. Provider examples acknowledge existing ecosystem capabilities and facilitate interoperability research. Partnerships and endorsements are separate relationships and should only be asserted when documented.": {
+    "ha-NG": "A’a. Misalan masu samar da ayyuka suna nuna irin karfin da ake da shi a fannin ne tare da sauƙaƙa binciken haɗa tsare-tsare. Haɗin gwiwa da goyon baya alaƙa ce ta daban kuma sai an rubuta su a hukumance kafin a tabbatar da su.",
+    "yo-NG": "Rárá. Àwọn àpẹẹrẹ olùpèsè kàn ń ṣàfihàn àwọn agbára iṣẹ́ tó ti wà nínú ètò náà láti ran ìwádìí ìbáṣepọ̀ lọ́wọ́. Ìbáṣepọ̀ àjọṣe àti ìfọwọ́sí jẹ́ ìbátan ọ̀tọ̀ọ̀tọ̀, a sì gbọ́dọ̀ sọ pé wọ́n wà nígbà tí àkọsílẹ̀ bá wà fún wọn nìkan.",
+    "ig-NG": "Mba. Ihe atụ nke ndị na-enye ọrụ na-egosi ikike dị adị na ngalaba ahụ ma na-enyere nyocha njikọta sistemụ aka. Mmekọrịta na nkwado bụ ihe dị iche, ọ bụkwa naanị mgbe e dekọrọ ha n’akwụkwọ ka e kwesịrị ikwu na ha dị.",
+    "pcm-NG": "No. Provider examples just show capabilities wey dey the ecosystem already and help interoperability research. Partnership and endorsement na separate matter and person suppose only claim dem when documented evidence dey."
+  },
+  "Offline Store-and-Forward Sync (KioskBase)": {
+    "ha-NG": "Ajiya da Tura Bayanai idan Intanet ya Dawo (KioskBase)",
+    "yo-NG": "Ìfipamọ́ Láìsí Íńtánẹ́ẹ̀tì àti Fífi Ránṣẹ́ Nígbà Tí Ìsopọ̀ Bá Padà (KioskBase)",
+    "ig-NG": "Nchekwa Na-enweghị Ịntanetị na Izipu Ozi Mgbe Njikọ Laghachiri (KioskBase)",
+    "pcm-NG": "Offline Store-and-Forward Sync (KioskBase)"
+  },
+  "Open Specifications and Reference Tooling": {
+    "ha-NG": "Buɗaɗɗun Ƙa’idojin Fasaha da Kayan Aikin Misali",
+    "yo-NG": "Àwọn Àlàyé Ìlànà Ṣíṣí àti Irinṣẹ́ Ìtọ́kasí",
+    "ig-NG": "Nkọwa Ụkpụrụ Mepere Emepe na Ngwaọrụ Ntụaka",
+    "pcm-NG": "Open Specifications and Reference Tooling"
+  },
+  "Open a public GitHub issue for this group": {
+    "ha-NG": "Buɗe batun GitHub na jama’a don wannan ƙungiya",
+    "yo-NG": "Ṣí ọ̀rọ̀ GitHub gbangba kan fún ẹgbẹ́ yìí",
+    "ig-NG": "Mepee okwu GitHub ọha maka otu a",
+    "pcm-NG": "Open public GitHub issue for this group"
+  },
+  "Open public issue on GitHub": {
+    "ha-NG": "Buɗe batun jama’a a GitHub",
+    "yo-NG": "Ṣí ọ̀rọ̀ gbangba lórí GitHub",
+    "ig-NG": "Mepee okwu ọha na GitHub",
+    "pcm-NG": "Open public issue on GitHub"
+  },
+  "Open public issue on GitHub · Browse existing issues": {
+    "ha-NG": "Buɗe batun jama’a a GitHub · Duba batutuwan da aka riga aka buɗe",
+    "yo-NG": "Ṣí ọ̀rọ̀ gbangba lórí GitHub · Wo àwọn ọ̀rọ̀ tó ti wà tẹ́lẹ̀",
+    "ig-NG": "Mepee okwu ọha na GitHub · Chọgharịa okwu ndị dị adị",
+    "pcm-NG": "Open public issue on GitHub · See issues wey dey already"
+  },
+  "Operational Independence and Purpose": {
+    "ha-NG": "’Yancin Gudanarwa da Manufa",
+    "yo-NG": "Òmìnira Ìṣiṣẹ́ àti Èrò",
+    "ig-NG": "Nnwere Onwe Ọrụ na Ebumnuche",
+    "pcm-NG": "Operational Independence and Purpose"
+  },
+  "Permitted Consent Envelopes (ClearAm)": {
+    "ha-NG": "Ƙunshin Amincewa da Aka Ba da Izini (ClearAm)",
+    "yo-NG": "Àpò Ìfọwọ́sí Tí A Yọ̀nda (ClearAm)",
+    "ig-NG": "Ngwugwu Nkwenye E Nyere Ikike (ClearAm)",
+    "pcm-NG": "Permitted Consent Envelopes (ClearAm)"
+  },
+  "Platform Purpose & Architecture Model": {
+    "ha-NG": "Manufar Dandali da Tsarin Gininsa",
+    "yo-NG": "Èrò Ètò àti Àwòkọ́ṣe Ìgbékalẹ̀ Rẹ̀",
+    "ig-NG": "Ebumnuche Ikpo Okwu na Ụdị Nhazi Ya",
+    "pcm-NG": "Platform Purpose & Architecture Model"
+  },
+  "Post a correction on GitHub": {
+    "ha-NG": "Tura gyara a GitHub",
+    "yo-NG": "Fi àtúnṣe ránṣẹ́ lórí GitHub",
+    "ig-NG": "Zipụ mmezi na GitHub",
+    "pcm-NG": "Post correction on GitHub"
+  },
+  "Post a proposal on GitHub": {
+    "ha-NG": "Tura shawara a GitHub",
+    "yo-NG": "Fi àbá ránṣẹ́ lórí GitHub",
+    "ig-NG": "Zipụ atụmatụ na GitHub",
+    "pcm-NG": "Post proposal on GitHub"
+  },
+  "Post a public concern on GitHub": {
+    "ha-NG": "Tura damuwar jama’a a GitHub",
+    "yo-NG": "Fi àníyàn gbangba ránṣẹ́ lórí GitHub",
+    "ig-NG": "Zipụ nchegbu ọha na GitHub",
+    "pcm-NG": "Post public concern on GitHub"
+  },
+  "Prepare a local draft and review it in the group’s public GitHub issue form before you submit.": {
+    "ha-NG": "Shirya daftari a na’urarka kuma ka duba shi a cikin fom ɗin batutuwa na GitHub na jama’a na ƙungiyar kafin ka tura.",
+    "yo-NG": "Ṣètò àkọ́kọ́ sórí ẹ̀rọ rẹ, kí o sì yẹ̀ ẹ́ wò nínú fọ́ọ̀mù ọ̀rọ̀ GitHub gbangba ti ẹgbẹ́ náà kí o tó fi ránṣẹ́.",
+    "ig-NG": "Kwadebe edemede mbụ na ngwaọrụ gị ma lelee ya na fọm okwu GitHub ọha nke otu ahụ tupu i zipụ ya.",
+    "pcm-NG": "Prepare local draft for your device and check am inside the group public GitHub issue form before you submit."
+  },
+  "Preservation of Statutory Custody & Authority": {
+    "ha-NG": "Kiyaye Ikon Ajiya da Hukunci na Doka",
+    "yo-NG": "Pípa Àṣẹ Ìtọ́jú àti Agbára Òfin Mọ́",
+    "ig-NG": "Nchekwa Ikike Njide na Ọchịchị Iwu Kwadoro",
+    "pcm-NG": "Keeping Statutory Custody & Authority"
+  },
+  "Problem-Led Integration Selector": {
+    "ha-NG": "Zaɓin Haɗa Tsare-tsare Bisa Matsalar da Ake Son Warwarewa",
+    "yo-NG": "Ohun Èlò Yíyan Ìsopọ̀ Nípa Ìṣòro Tí A Fẹ́ Yanju",
+    "ig-NG": "Ngwa Nhọrọ Njikọta Dabere na Nsogbu A Chọrọ Idozi",
+    "pcm-NG": "Problem-Led Integration Selector"
+  },
+  "Proposal & Contribution Process": {
+    "ha-NG": "Tsarin Ba da Shawara da Gudummawa",
+    "yo-NG": "Ìlànà Àbá àti Kíkópa",
+    "ig-NG": "Usoro Atụmatụ na Ntinye Aka",
+    "pcm-NG": "Proposal & Contribution Process"
+  },
+  "Proposed specifications": {
+    "ha-NG": "Ƙayyadaddun ƙa’idojin da aka ba da shawara",
+    "yo-NG": "Àwọn àlàyé ìlànà tí a dábàá",
+    "ig-NG": "Nkọwa ụkpụrụ a tụrụ aro",
+    "pcm-NG": "Proposed specifications"
+  },
+  "Protocol Developer Guides": {
+    "ha-NG": "Jagororin Masu Haɓaka Manhaja kan Ƙa’idojin Sadarwa",
+    "yo-NG": "Àwọn Ìtọ́sọ́nà Olùdàgbàsókè Ìlànà Ìbánisọ̀rọ̀",
+    "ig-NG": "Akwụkwọ Nduzi Ndị Mmepe Protokọl",
+    "pcm-NG": "Protocol Developer Guides"
+  },
+  "Public concern": {
+    "ha-NG": "Damuwar jama’a",
+    "yo-NG": "Àníyàn gbangba",
+    "ig-NG": "Nchegbu ọha",
+    "pcm-NG": "Public concern"
+  },
+  "Public registers keep the official master records. Shared protocols enable services to exchange permitted information securely. Reference tests provide implementers with verifiable rules to validate their integrations.": {
+    "ha-NG": "Rajistocin gwamnati suna riƙe da manyan bayanan hukuma na asali. Ƙa’idojin sadarwa na gama gari suna ba ayyuka damar musayar bayanan da aka ba da izini cikin aminci. Gwaje-gwajen misali suna ba masu aiwatarwa ƙa’idojin da za a iya tantancewa don tabbatar da haɗin tsare-tsarensu.",
+    "yo-NG": "Àwọn ìwé ìforúkọsílẹ̀ ìjọba ń pa àwọn àkọsílẹ̀ pàtàkì ìjọba mọ́. Àwọn ìlànà ìbánisọ̀rọ̀ àjọlò ń jẹ́ kí àwọn iṣẹ́ pàṣípààrọ̀ ìwífún tí a yọ̀nda láìséwu. Àwọn àyẹ̀wò ìtọ́kasí ń fún àwọn olùmúṣẹ ní òfin tí a lè jẹ́rìí sí láti fìdí ìsopọ̀ wọn múlẹ̀.",
+    "ig-NG": "Ebe ndekọ aha ọha na-edobe isi ndekọ gọọmentị. Protokọl jikọrọ ọnụ na-enyere ọrụ aka ịgbanwere ozi e nyere ikike n’ụzọ dị nchebe. Nnwale ntụaka na-enye ndị mmejuputa iwu a pụrụ inyocha iji gosipụta na njikọta ha ziri ezi.",
+    "pcm-NG": "Public registers dey keep the official master records. Shared protocols dey allow services exchange permitted information safely. Reference tests dey give implementers verifiable rules to check their integrations."
+  },
+  "Read a specification": {
+    "ha-NG": "Karanta ƙayyadaddiyar ƙa’ida",
+    "yo-NG": "Ka ìwé àlàyé ìlànà kan",
+    "ig-NG": "Gụọ nkọwa ụkpụrụ",
+    "pcm-NG": "Read specification"
+  },
+  "Read the reference test results": {
+    "ha-NG": "Karanta sakamakon gwajin misali",
+    "yo-NG": "Ka àwọn èsì àyẹ̀wò ìtọ́kasí",
+    "ig-NG": "Gụọ nsonaazụ nnwale ntụaka",
+    "pcm-NG": "Read the reference test results"
+  },
+  "Registered Specification Index (Core 001–014 & Extended 015–080)": {
+    "ha-NG": "Fihirisar Ƙa’idojin Fasaha masu Rajista (Tushe 001–014 & Ƙari 015–080)",
+    "yo-NG": "Àkójọ Àlàyé Ìlànà Tí A Forúkọ Sílẹ̀ (Ìpìlẹ̀ 001–014 & Àfikún 015–080)",
+    "ig-NG": "Ndeksi Nkọwa Ụkpụrụ E Debanyere Aha (Isi 001–014 & Agbatịkwuru 015–080)",
+    "pcm-NG": "Registered Specification Index (Core 001–014 & Extended 015–080)"
+  },
+  "Registry Search and Lifecycle Filters": {
+    "ha-NG": "Binciken Rajista da Matatun Matakan Rayuwa",
+    "yo-NG": "Àwárí Àkọsílẹ̀ Ìforúkọsílẹ̀ àti Àlẹ̀mọ́ Ìpele Ìdàgbàsókè",
+    "ig-NG": "Ọchụchọ Ndekọ na Nzacha Ọkwa Ndụ",
+    "pcm-NG": "Registry Search and Lifecycle Filters"
+  },
+  "SafetyNOC": {
+    "ha-NG": "SafetyNOC",
+    "yo-NG": "SafetyNOC",
+    "ig-NG": "SafetyNOC",
+    "pcm-NG": "SafetyNOC"
+  },
+  "Sector Extension & Proposal Framework": {
+    "ha-NG": "Tsarin Faɗaɗa Fannoni da Gabatar da Shawara",
+    "yo-NG": "Ètò Ìfẹ̀sí Ẹ̀ka Iṣẹ́ àti Ìgbékalẹ̀ Àbá",
+    "ig-NG": "Usoro Mgbatị Ngalaba na Atụmatụ",
+    "pcm-NG": "Sector Extension & Proposal Framework"
+  },
+  "Selecting Standards by Exchange Requirement": {
+    "ha-NG": "Zaɓar Ƙa’idoji Bisa Buƙatar Musayar Bayanai",
+    "yo-NG": "Yíyan Àwọn Ìlànà Nípa Ohun Tí Pàṣípààrọ̀ Nílò",
+    "ig-NG": "Ịhọrọ Ụkpụrụ Site na Mkpa Mgbanwe Ozi",
+    "pcm-NG": "Selecting Standards by Exchange Requirement"
+  },
+  "Send a proposal, correction or public concern through NigeriaStack’s GitHub issues. A GitHub account is required to post.": {
+    "ha-NG": "Tura shawara, gyara ko damuwar jama’a ta hanyar batutuwan GitHub na NigeriaStack. Ana buƙatar asusun GitHub don turawa.",
+    "yo-NG": "Fi àbá, àtúnṣe tàbí àníyàn gbangba ránṣẹ́ nípasẹ̀ àwọn ọ̀rọ̀ GitHub ti NigeriaStack. Àkáǹtì GitHub pọn dandan láti fi ọ̀rọ̀ ránṣẹ́.",
+    "ig-NG": "Zipụ atụmatụ, mmezi ma ọ bụ nchegbu ọha site n’okwu GitHub nke NigeriaStack. Achọrọ akaụntụ GitHub iji zipụ ozi.",
+    "pcm-NG": "Send proposal, correction or public concern through NigeriaStack GitHub issues. You need GitHub account to post."
+  },
+  "Share a source or prepare a correction": {
+    "ha-NG": "Raba tushen bayani ko ka shirya gyara",
+    "yo-NG": "Pín orísun kan tàbí kí o mú àtúnṣe sílẹ̀",
+    "ig-NG": "Kesaa isi mmalite ma ọ bụ kwadebe mmezi",
+    "pcm-NG": "Share source or prepare correction"
+  },
+  "ShopPermit": {
+    "ha-NG": "ShopPermit",
+    "yo-NG": "ShopPermit",
+    "ig-NG": "ShopPermit",
+    "pcm-NG": "ShopPermit"
+  },
+  "Show workflow": {
+    "ha-NG": "Nuna tsarin aiki",
+    "yo-NG": "Fi ìlànà iṣẹ́ hàn",
+    "ig-NG": "Gosi usoro ọrụ",
+    "pcm-NG": "Show workflow"
+  },
+  "Showing all questions.": {
+    "ha-NG": "Ana nuna dukkan tambayoyi.",
+    "yo-NG": "Ń fi gbogbo àwọn ìbéèrè hàn.",
+    "ig-NG": "Na-egosi ajụjụ niile.",
+    "pcm-NG": "Dey show all questions."
+  },
+  "Showing questions for this topic.": {
+    "ha-NG": "Ana nuna tambayoyi don wannan jigo.",
+    "yo-NG": "Ń fi àwọn ìbéèrè fún àkòrí yìí hàn.",
+    "ig-NG": "Na-egosi ajụjụ maka isiokwu a.",
+    "pcm-NG": "Dey show questions for this topic."
+  },
+  "Source and corrections": {
+    "ha-NG": "Tushen bayani da gyare-gyare",
+    "yo-NG": "Orísun àti àwọn àtúnṣe",
+    "ig-NG": "Isi mmalite na mmezi",
+    "pcm-NG": "Source and corrections"
+  },
+  "Source revision": {
+    "ha-NG": "Sigar tushe",
+    "yo-NG": "Àtúnṣe orísun",
+    "ig-NG": "Mbipụta isi mmalite",
+    "pcm-NG": "Source version"
+  },
+  "Sources and assessment limits": {
+    "ha-NG": "Tushen bayanai da iyakokin tantancewa",
+    "yo-NG": "Àwọn orísun àti ààlà ìṣàyẹ̀wò",
+    "ig-NG": "Isi mmalite na oke ntụle",
+    "pcm-NG": "Sources and assessment limits"
+  },
+  "Sources and corrections": {
+    "ha-NG": "Tushen bayanai da gyare-gyare",
+    "yo-NG": "Àwọn orísun àti àtúnṣe",
+    "ig-NG": "Isi mmalite na mmezi",
+    "pcm-NG": "Sources and corrections"
+  },
+  "Specification Licensing (CC0 Standard)": {
+    "ha-NG": "Lasisin Ƙayyadaddun Ƙa’idoji (Ma’aunin CC0)",
+    "yo-NG": "Ìwé Àṣẹ Àlàyé Ìlànà (Ìlànà CC0)",
+    "ig-NG": "Ikikere Nkọwa Ụkpụrụ (Ụkpụrụ CC0)",
+    "pcm-NG": "Specification Licensing (CC0 Standard)"
+  },
+  "Specification Maturity Stages": {
+    "ha-NG": "Matakan Bunƙasar Ƙayyadaddun Ƙa’idoji",
+    "yo-NG": "Àwọn Ìpele Ìdàgbàsókè Àlàyé Ìlànà",
+    "ig-NG": "Ọkwa Ntozu Nkọwa Ụkpụrụ",
+    "pcm-NG": "Specification Maturity Stages"
+  },
+  "Specification Registry (/rfcs)": {
+    "ha-NG": "Rajistar Ƙayyadaddun Ƙa’idoji (/rfcs)",
+    "yo-NG": "Àkọsílẹ̀ Ìforúkọsílẹ̀ Àlàyé Ìlànà (/rfcs)",
+    "ig-NG": "Ndekọ Nkọwa Ụkpụrụ (/rfcs)",
+    "pcm-NG": "Specification Registry (/rfcs)"
+  },
+  "State & Federal Capital Territory Directory (/atlas/states)": {
+    "ha-NG": "Kundin Jihohi da Babban Birnin Tarayya (/atlas/states)",
+    "yo-NG": "Àtòjọ Àwọn Ìpínlẹ̀ àti Agbègbè Olú-Ìlú Àpapọ̀ (/atlas/states)",
+    "ig-NG": "Ndekọ Steeti na Federal Capital Territory (/atlas/states)",
+    "pcm-NG": "State & Federal Capital Territory Directory (/atlas/states)"
+  },
+  "Statutory Authority of Record": {
+    "ha-NG": "Hukumar Doka Mai Riƙe da Bayanai",
+    "yo-NG": "Aláṣẹ Lábẹ́ Òfin Tó Ni Àkọsílẹ̀",
+    "ig-NG": "Ụlọ Ọrụ Iwu Kwadoro Na-edobe Ndekọ",
+    "pcm-NG": "Statutory Authority of Record"
+  },
+  "StreetGrid": {
+    "ha-NG": "StreetGrid",
+    "yo-NG": "StreetGrid",
+    "ig-NG": "StreetGrid",
+    "pcm-NG": "StreetGrid"
+  },
+  "Submitting New Industry Workflow RFCs": {
+    "ha-NG": "Miƙa Sababbin Takardun RFC na Tsarin Aikin Fannoni",
+    "yo-NG": "Fífi Àwọn RFC Tuntun fún Ìlànà Iṣẹ́ Ẹ̀ka Ránṣẹ́",
+    "ig-NG": "Izipu RFC Ọhụrụ Maka Usoro Ọrụ Ngalaba",
+    "pcm-NG": "Submitting New Industry Workflow RFCs"
+  },
+  "Submitting Standards Extensions & Errata": {
+    "ha-NG": "Miƙa Ƙarin Bayanan Ƙa’idoji da Gyaran Kurakurai",
+    "yo-NG": "Fífi Àfikún Ìlànà àti Àtúnṣe Àṣìṣe Ránṣẹ́",
+    "ig-NG": "Izipu Mgbatị Ụkpụrụ na Mmezi Njehie",
+    "pcm-NG": "Submitting Standards Extensions & Errata"
+  },
+  "SureEvidence and related specifications describe provenance references, issuer authority, cryptographic integrity, timestamps and audit trails while preserving the statutory custodian as authority of record. Each deployment must establish its own lawful access, evidence handling and applicable legal requirements.": {
+    "ha-NG": "SureEvidence da ƙayyadaddun ƙa’idoji masu alaƙa suna bayyana nassoshin asalin bayani, ikon mai fitarwa, sahihancin boye-boye na lissafi, tambarin lokaci da sawun binciken diddigi yayin da suke kiyaye mai kula da bayani na doka a matsayin hukumar da ke da hakkin bayanin. Kowane shiri da aka tura dole ne ya tabbatar da nasa izinin shiga na doka, sarrafa shaidu da dokokin da suka shafe shi.",
+    "yo-NG": "SureEvidence àti àwọn àlàyé ìlànà tó jọra ṣàlàyé ìtọ́kasí orísun, àṣẹ ẹni tó gbé e jáde,ípéye ìfọwọ́sí oní-nọ́ńbà, àmì àkókò àti ìtọpinpin àyẹ̀wò, nígbà tí wọ́n ń pa olùtọ́jú lábẹ́ òfin mọ́ gẹ́gẹ́ bí aláṣẹ àkọsílẹ̀. Iṣẹ́ kọ̀ọ̀kan tí a bá gbé kalẹ̀ gbọ́dọ̀ fi ààyè lábẹ́ òfin, ìtọ́jú ẹ̀rí àti àwọn ohun tí òfin béèrè tirẹ̀ múlẹ̀.",
+    "ig-NG": "SureEvidence na nkọwa ụkpụrụ ndị metụtara ya na-akọwa ntụaka isi mmalite, ikike onye nyere ya, iguzosi ike n’eziokwu kriptografik, akara oge na usoro nnyocha ebe ha na-echekwa onye nchekwa iwu kwadoro dị ka onye nwe ndekọ. Nhazi ọ bụla e tinyere n’ọrụ ga-ehiwerịrị usoro nke ya maka ịnweta data n’ụzọ iwu kwadoro, njikwa ihe akaebe na iwu ndị dị irè.",
+    "pcm-NG": "SureEvidence and related specifications describe where record come from, the authority wey issue am, cryptographic integrity, timestamps and audit trails while keeping the statutory custodian as the official authority of record. Each deployment must set up im own legal access, evidence handling and legal compliance."
+  },
+  "SureEvidence specifies cryptographic integrity, provenance and auditability for electronic records. These mechanisms help verification; the legal admissibility of any particular record still depends on applicable evidence law and the facts of its issuance and use.": {
+    "ha-NG": "SureEvidence yana bayyana sahihancin lissafin boye-boye, asali da damar binciken diddigi don bayanan lantarki. Waɗannan hanyoyin suna taimakawa wajen tantancewa; amma karɓuwar kowane bayani a gaban shari’a har yanzu ya dogara ne akan dokar shaida da ta shafe shi da kuma hakikanin yadda aka fitar da shi da amfani da shi.",
+    "yo-NG": "SureEvidence ṣàlàyé ípéye ìfọwọ́sí oní-nọ́ńbà, orísun àti ṣíṣeé-ṣàyẹ̀wò fún àwọn àkọsílẹ̀ onídíjítà. Àwọn ọ̀nà wọ̀nyí ń ran ìjẹ́rìísí lọ́wọ́; ìtẹ́wọ́gbà àkọsílẹ̀ kọ̀ọ̀kan lábẹ́ òfin ṣì sinmi lórí òfin ẹ̀rí tó yẹ àti òtítọ́ nípa bí a ṣe gbé e jáde àti bí a ṣe lò ó.",
+    "ig-NG": "SureEvidence na-akọwa iguzosi ike n’eziokwu kriptografik, isi mmalite na ikike nnyocha maka ndekọ elektrọnik. Usoro ndị a na-enyere nnyocha aka; nnabata nke ndekọ ọ bụla n’ụlọikpe ka dabere n’iwu ihe akaebe dị irè na eziokwu gbasara otú e si nye ya na otú e si jiri ya.",
+    "pcm-NG": "SureEvidence set rules for cryptographic integrity, record origin and audit trail for electronic records. These tools dey help verification, but whether court or law go accept any particular record still depend on evidence law and the facts of how dem issue and use am."
+  },
+  "SureEvidence — Cryptographic Record Verification": {
+    "ha-NG": "SureEvidence — Tantance Sahihancin Bayanai ta Lissafin Sirri",
+    "yo-NG": "SureEvidence — Ìjẹ́rìísí Àkọsílẹ̀ Oní-nọ́ńbà",
+    "ig-NG": "SureEvidence — Nnyocha Ndekọ Kriptografik",
+    "pcm-NG": "SureEvidence — Cryptographic Record Verification"
+  },
+  "Technical Protocol & Data Security Clarifications": {
+    "ha-NG": "Ƙarin Haske kan Ƙa’idojin Sadarwa na Fasaha da Tsaron Bayanai",
+    "yo-NG": "Àwọn Àlàyé Lórí Ìlànà Ìbánisọ̀rọ̀ Ẹ̀rọ àti Ààbò Dátà",
+    "ig-NG": "Nkọwa Gbasara Protokọl Teknụzụ na Nchekwa Data",
+    "pcm-NG": "Technical Protocol & Data Security Clarifications"
+  },
+  "Technical details": {
+    "ha-NG": "Bayanin fasaha",
+    "yo-NG": "Àlàyé ìmọ̀-ẹ̀rọ",
+    "ig-NG": "Nkọwa teknụzụ",
+    "pcm-NG": "Technical details"
+  },
+  "TenementRate": {
+    "ha-NG": "TenementRate",
+    "yo-NG": "TenementRate",
+    "ig-NG": "TenementRate",
+    "pcm-NG": "TenementRate"
+  },
+  "Test an integration rule": {
+    "ha-NG": "Gwada ƙa’idar haɗa tsare-tsare",
+    "yo-NG": "Dán òfin ìsopọ̀ kan wò",
+    "ig-NG": "Nwalee iwu njikọta",
+    "pcm-NG": "Test integration rule"
+  },
+  "The Atlas found no evidence sufficient to assess these services as of the 2026-11-17 review.": {
+    "ha-NG": "Atlas bai sami isasshiyar shaida don tantance waɗannan ayyukan ba har zuwa bitar 2026-11-17.",
+    "yo-NG": "Atlas kò rí ẹ̀rí tó péye láti fi ṣàyẹ̀wò àwọn iṣẹ́ wọ̀nyí nígbà àtúnyẹ̀wò 2026-11-17.",
+    "ig-NG": "Atlas ahụghị ihe akaebe zuru ezu iji tụlee ọrụ ndị a dị ka ọ dị na nyocha nke 2026-11-17.",
+    "pcm-NG": "The Atlas no find enough evidence to assess these services as of the 2026-11-17 review."
+  },
+  "The Hourglass reference model (NS-RFC-001)": {
+    "ha-NG": "Tsarin misali na Hourglass (NS-RFC-001)",
+    "yo-NG": "Àwòkọ́ṣe ìtọ́kasí Hourglass (NS-RFC-001)",
+    "ig-NG": "Ụdị ntụaka Hourglass (NS-RFC-001)",
+    "pcm-NG": "The Hourglass reference model (NS-RFC-001)"
+  },
+  "The Local Government Stack specifies fourteen municipal service modules, source custody and direct settlement constraints. Registry coverage does not prove service deployment, lawful collection, fiscal compliance or USSD availability. Each operator must provide its own implementation evidence.": {
+    "ha-NG": "Tsarin Ƙananan Hukumomi yana bayyana bangarorin ayyukan ƙananan hukumomi goma sha huɗu, riƙe bayanan asali da sharuɗɗan tura kuɗi kai tsaye. Kasancewar suna a cikin rajista ba ya tabbatar da cewa an tura sabis ɗin, ana karɓar haraji bisa doka, ana bin ƙa’idar kuɗi ko akwai sabis na USSD. Kowane mai gudanarwa dole ne ya samar da tasa shaidar aiwatarwar.",
+    "yo-NG": "Ètò Ìjọba Ìbílẹ̀ ṣàlàyé abala iṣẹ́ ìjọba ìbílẹ̀ mẹ́rìnlá, ìtọ́jú orísun àti ààlà ìparí ìsanwó tààrà. Wíwà nínú àtòjọ ìforúkọsílẹ̀ kò fìdí rẹ̀ múlẹ̀ pé iṣẹ́ náà ti ń ṣiṣẹ́, pé ìgbàwọlé owó bá òfin mu, pé ó tẹ̀lé ìlànà ìṣúná tàbí pé USSD wà. Olùṣiṣẹ́ kọ̀ọ̀kan gbọ́dọ̀ pèsè ẹ̀rí ìmúṣẹ tirẹ̀.",
+    "ig-NG": "Usoro Ọchịchị Ime Obodo na-akọwa mọdụlụ ọrụ kansụl iri na anọ, njide isi mmalite na iwu ịkwụ ụgwọ kpọmkwem. Ndebanye aha na ndekọ anaghị egosi na ọrụ ahụ na-arụ ọrụ, na a na-anakọta ego n’ụzọ iwu kwadoro, na a na-agbaso iwu ego ma ọ bụ na USSD dị. Onye ọrụ ọ bụla ga-ewepụtarịrị ihe akaebe mmejuputa nke ya.",
+    "pcm-NG": "The Local Government Stack set out fourteen council service modules, source custody and direct settlement rules. Having a council inside the directory no prove say the service dey live, collection follow law, fiscal rules dey followed or USSD dey work. Each operator must show im own implementation evidence."
+  },
+  "The architectural inclusion rules provide for offline, assisted and basic-phone access where relevant. Availability of any particular USSD shortcode or local deployment should be confirmed from its responsible operator.": {
+    "ha-NG": "Ƙa’idojin haɗa kowa da kowa a tsarin gini sun tanadi hanyoyin samun sabis ba tare da intanet ba, ta hanyar taimakon wakili da kuma amfani da ƙaramar waya a inda ya dace. Ya kamata a tabbatar da samuwar kowace lambar USSD ko sabis a yankin daga mai gudanarwar da ke da alhaki.",
+    "yo-NG": "Àwọn òfin ìkómọ́ra ètò ìgbékalẹ̀ pèsè fún ààyè láìsí íńtánẹ́ẹ̀tì, ìrànlọ́wọ́ aṣojú àti lílo fóònù kékeré níbi tó bá yẹ. Wíwà kóòdù USSD kọ̀ọ̀kan tàbí iṣẹ́ ní agbègbè kan gbọ́dọ̀ jẹ́ ìfìdímúlẹ̀ láti ọ̀dọ̀ olùṣiṣẹ́ tó ní ojúṣe rẹ̀.",
+    "ig-NG": "Iwu nsonye nke nhazi sistemụ na-enye ohere maka ọrụ na-enweghị ịntanetị, enyemaka onye ọrụ na ojiji ekwentị nkịtị ebe ọ dabara. E kwesịrị ịjụ onye na-arụ ọrụ ahụ iji chọpụta ma koodu USSD ọ bụla ma ọ bụ ọrụ mpaghara ọ dị.",
+    "pcm-NG": "The architecture inclusion rules make provision for offline access, assisted service and basic phone access where e apply. Make person confirm from the responsible operator whether any particular USSD shortcode or local service dey available."
+  },
+  "The browser compares the SHA-256 digest of the sample document. The result is unsigned and covers only this comparison.": {
+    "ha-NG": "Burauzar tana kwatanta taƙaitacciyar lambar tantancewa ta SHA-256 na samfurin takardar. Sakamakon ba shi da sa hannu kuma ya shafi wannan kwatancen ne kawai.",
+    "yo-NG": "Aṣàwákiri náà ń fi àmì àkótán SHA-256 ti àpẹẹrẹ ìwé náà wéra. Èsì náà kò ní ìfọwọ́sí oní-nọ́ńbà, ó sì kàn ìfiwéra yìí nìkan.",
+    "ig-NG": "Braụza ahụ na-atụnyere akara dijitalụ SHA-256 nke akwụkwọ nlele ahụ. Nsonaazụ ahụ enweghị mbinye aka ma ọ gụnyere naanị ntụnyere a.",
+    "pcm-NG": "The browser dey compare the SHA-256 digest of the sample document. The result no get signature and e cover only this comparison."
+  },
+  "The canonical registry covers 774 local government and FCT area-council entries. Registry coverage, installed integrations and live service availability are distinct attributes and should be displayed separately in the atlas.": {
+    "ha-NG": "Rajistar asali ta ƙunshi ƙananan hukumomi da majalisun yankin FCT guda 774. Kasancewa a cikin rajista, haɗin tsare-tsaren da aka girka da kuma samuwar ayyukan da ke gudana abubuwa ne daban-daban kuma ya kamata a nuna su daban-daban a cikin Atlas.",
+    "yo-NG": "Àkọsílẹ̀ ìforúkọsílẹ̀ pàtàkì bo ìjọba ìbílẹ̀ àti ìgbìmọ̀ agbègbè FCT 774. Wíwà nínú àtòjọ, àwọn ìsopọ̀ tí a ti gbé kalẹ̀ àti wíwà iṣẹ́ tó ń lọ lọ́wọ́ jẹ́ àbùdá ọ̀tọ̀ọ̀tọ̀, a sì gbọ́dọ̀ fi wọ́n hàn lọ́tọ̀ọ̀tọ̀ nínú atlas náà.",
+    "ig-NG": "Ndekọ aha iwu kwadoro gụnyere ọchịchị ime obodo na kansụl mpaghara FCT 774. Ndebanye aha na ndekọ, njikọta e tinyere n’ọrụ na ọrụ ndị na-aga ugbu a bụ ihe dị iche iche ma e kwesịrị igosi ha iche iche n’ime atlas.",
+    "pcm-NG": "The official directory cover 774 local government and FCT area-council entries. Directory listing, installed integrations and live running services na different things and the atlas suppose show dem separately."
+  },
+  "The capability ledger maps 32 industries and recurring integration mechanisms, identifying existing providers and opportunities for reusable, open cross-provider specifications. It is not a claim that all industries use one central platform.": {
+    "ha-NG": "Kundin ayyuka yana zayyana fannoni 32 da hanyoyin haɗa tsare-tsare masu yawan faruwa, yana gano masu samar da ayyuka da ake da su da kuma damarmaki don buɗaɗɗun ƙa’idojin sadarwa tsakanin masu samar da ayyuka da za a iya sake amfani da su. Wannan ba da’awar cewa dukkan fannoni suna amfani da dandali ɗaya na tsakiya ba ne.",
+    "yo-NG": "Àkọsílẹ̀ agbára iṣẹ́ ń ṣàfihàn ẹ̀ka iṣẹ́ 32 àti àwọn ọ̀nà ìsopọ̀ tó sábà ń wáyé, ó sì ń tọ́ka sí àwọn olùpèsè tó wà àti àǹfààní fún àwọn àlàyé ìlànà ṣíṣí tí a lè tún lò láàárín àwọn olùpèsè. Kì í ṣe ìkéde pé gbogbo àwọn ẹ̀ka iṣẹ́ ń lo ètò àárín gbùngbùn kan ṣoṣo.",
+    "ig-NG": "Ndekọ ikike ọrụ na-akọwa ngalaba 32 na usoro njikọta na-apụtakarị, na-egosi ndị na-enye ọrụ dị adị na ohere maka nkọwa ụkpụrụ mepere emepe a pụrụ iji ọzọ n’etiti ndị na-enye ọrụ. Ọ bụghị nkwupụta na ngalaba niile na-eji otu ikpo okwu etiti.",
+    "pcm-NG": "The capability ledger map 32 industries and common integration patterns, showing providers wey dey already and where open reusable cross-provider specifications fit help. E no mean say all industries dey use one central platform."
+  },
+  "The local reference receipt records five passing executable scenarios, ITB-01 through ITB-05, covering 24 Gherkin steps. These checks exercise SDK fixtures in a local process. They do not establish production deployment, statutory approval or formal accreditation.": {
+    "ha-NG": "Rasitin gwajin misali na cikin gida yana adana yanayin gwaji biyar masu aiki da suka ci nasara, ITB-01 zuwa ITB-05, waɗanda suka ƙunshi matakan Gherkin 24. Waɗannan gwaje-gwajen suna gwada bayanan misali na SDK ne a cikin na’ura. Ba sa tabbatar da tura shirin a fili, sahalewar doka ko takardar shaidar amincewa.",
+    "yo-NG": "Ìwé-ẹ̀rí ìtọ́kasí abẹ́lé ṣàkọsílẹ̀ àpẹẹrẹ ìdánwò márùn-ún tó kọjá, ITB-01 dé ITB-05, tó bo ìgbésẹ̀ Gherkin 24. Àwọn àyẹ̀wò wọ̀nyí ń dán àwọn ohun èlò SDK wò nínú ìlànà abẹ́lé. Wọn kò fìdí ìgbékalẹ̀ iṣẹ́ gidi, àṣẹ lábẹ́ òfin tàbí ìfọwọ́sí onípele-gíga múlẹ̀.",
+    "ig-NG": "Akwụkwọ nnata ntụaka dị n’ime ngwaọrụ dekọrọ ọnọdụ nnwale ise gafere agafe, ITB-01 ruo ITB-05, nke gụnyere nzọụkwụ Gherkin 24. Nnyocha ndị a na-anwale data SDK n’ime usoro dị na ngwaọrụ. Ha anaghị egosi mmejuputa n’ọrụ dị ndụ, nkwado iwu ma ọ bụ asambodo iwu kwadoro.",
+    "pcm-NG": "The local reference receipt record five executable test scenarios wey pass, ITB-01 through ITB-05, covering 24 Gherkin steps. These checks dey test SDK fixtures locally. Dem no prove live production deployment, legal approval or formal accreditation."
+  },
+  "The ratified charter defines five tests: exit, code, audit, governance and fork. Each implementation requires its own evidence. Public verification keys and signed daily audit roots are not yet provisioned; charter requirements do not certify deployed services.": {
+    "ha-NG": "Yarjejeniyar gudanarwar da aka amince da ita ta bayyana gwaje-gwaje biyar: fita, lambar manhaja, binciken diddigi, shugabanci da kuma raba reshen manhaja. Kowace aiwatarwa tana buƙatar tata shaidar. Ba a samar da makullan tantancewa na jama’a da tushen binciken diddigi na yau da kullun mai sa hannu ba tukuna; sharuɗɗan yarjejeniyar ba sa ba da takardar shaidar amincewa ga ayyukan da aka tura.",
+    "yo-NG": "Ìwé ìpìlẹ̀ ìṣàkóso tí a ti fọwọ́ sí ṣàlàyé àyẹ̀wò márùn-ún: yíyọwọ́, kóòdù, àyẹ̀wò-ojúṣe, ìṣàkóso àti ṣíṣẹ̀dá ẹ̀ka ètò. Ìmúṣẹ kọ̀ọ̀kan nílò ẹ̀rí tirẹ̀. A kò tíì pèsè àwọn kọ́kọ́rọ́ ìjẹ́rìísí gbangba àti gbòǹgbò àyẹ̀wò ojoojúmọ́ tí a fọwọ́ sí; àwọn ohun tí ìwé ìpìlẹ̀ béèrè kì í ṣe ìwé-ẹ̀rí fún àwọn iṣẹ́ tí a gbé kalẹ̀.",
+    "ig-NG": "Akwụkwọ ntọala a kwadoro na-akọwa ule ise: ịpụ, koodu, nyocha, ọchịchị na ịkpụụrụ koodu rụọ nke onwe. Mmejuputa ọ bụla chọrọ ihe akaebe nke ya. E wepụtabeghị igodo nnyocha ọha na isi nyocha kwa ụbọchị e binyere aka; ihe akwụkwọ ntọala chọrọ anaghị agba akaebe maka ọrụ ndị e wepụtara.",
+    "pcm-NG": "The ratified charter set five tests: exit, code, audit, governance and fork. Each implementation need im own evidence. Dem never provision public verification keys and signed daily audit roots; charter rules no dey certify deployed services."
+  },
+  "Use the atlas to find a jurisdiction across all 36 States & FCT, open its profile, and follow links to all 774 Local Councils & Area Councils and Municipal Governance Stack specifications.": {
+    "ha-NG": "Yi amfani da Atlas don nemo yanki a faɗin dukkan Jihohi 36 da FCT, buɗe bayanansa, kuma ka bi mahaɗan zuwa dukkan Ƙananan Hukumomi da Majalisun Yanki 774 da ƙayyadaddun ƙa’idojin Tsarin Gudanarwar Ƙananan Hukumomi.",
+    "yo-NG": "Lo atlas náà láti wá agbègbè àṣẹ kan káàkiri gbogbo Ìpínlẹ̀ 36 àti FCT, ṣí àlàyé rẹ̀, kí o sì tẹ̀lé àwọn ìjápọ̀ lọ sí gbogbo Ìjọba Ìbílẹ̀ àti Ìgbìmọ̀ Agbègbè 774 àti àwọn àlàyé ìlànà Ètò Ìṣàkóso Ìjọba Ìbílẹ̀.",
+    "ig-NG": "Jiri atlas chọta mpaghara ọchịchị gafee Steeti 36 niile na FCT, mepee profaịlụ ya, ma soro njikọ gaa n’Ọchịchị Ime Obodo na Kansụl Mpaghara 774 niile na nkọwa ụkpụrụ Usoro Ọchịchị Kansụl.",
+    "pcm-NG": "Use the atlas to find any place across all 36 States & FCT, open im profile, and follow links to all 774 Local Councils & Area Councils and Municipal Governance Stack specifications."
+  },
+  "Vendor Neutrality and Open Licensing Standards": {
+    "ha-NG": "Rashin Fifita Wani Dan Kwangila da Ma’aunin Buɗaɗɗen Lasisi",
+    "yo-NG": "Àìfara-sọ́gbà Olùpèsè Kankan àti Àwọn Ìlànà Ìwé Àṣẹ Ṣíṣí",
+    "ig-NG": "Ịghara Ịdabere n’Otu Onye Na-enye Ọrụ na Ụkpụrụ Ikikere Mepere Emepe",
+    "pcm-NG": "Vendor Neutrality and Open Licensing Standards"
+  },
+  "Vendor Neutrality and Portability Mandates": {
+    "ha-NG": "Ka’idojin Rashin Fifita Dan Kwangila da Damar Sauya Mai Samar da Aiki",
+    "yo-NG": "Àwọn Òfin Àìfara-sọ́gbà Olùpèsè àti Ààyè Yíyí Olùpèsè Padà",
+    "ig-NG": "Iwu Ịghara Ịdabere n’Otu Onye Na-enye Ọrụ na Ikike Ịgbanwe Onye Ọrụ",
+    "pcm-NG": "Vendor Neutrality and Portability Rules"
+  },
+  "Verification and source": {
+    "ha-NG": "Tantancewa da tushen bayani",
+    "yo-NG": "Ìjẹ́rìísí àti orísun",
+    "ig-NG": "Nnyocha na isi mmalite",
+    "pcm-NG": "Verification and source"
+  },
+  "Verification scope": {
+    "ha-NG": "Iyakar tantancewa",
+    "yo-NG": "Ààlà ìjẹ́rìísí",
+    "ig-NG": "Oke nnyocha",
+    "pcm-NG": "Verification scope"
+  },
+  "View implementation requirements": {
+    "ha-NG": "Duba buƙatun aiwatarwa",
+    "yo-NG": "Wo àwọn ohun tí ìmúṣẹ nílò",
+    "ig-NG": "Lelee ihe achọrọ maka mmejuputa",
+    "pcm-NG": "See implementation requirements"
+  },
+  "View published test evidence": {
+    "ha-NG": "Duba shaidar gwajin da aka wallafa",
+    "yo-NG": "Wo ẹ̀rí àyẹ̀wò tí a tẹ̀ jáde",
+    "ig-NG": "Lelee ihe akaebe nnwale e bipụtara",
+    "pcm-NG": "See published test evidence"
+  },
+  "VitalProof": {
+    "ha-NG": "VitalProof",
+    "yo-NG": "VitalProof",
+    "ig-NG": "VitalProof",
+    "pcm-NG": "VitalProof"
+  },
+  "WardPHC": {
+    "ha-NG": "WardPHC",
+    "yo-NG": "WardPHC",
+    "ig-NG": "WardPHC",
+    "pcm-NG": "WardPHC"
+  },
+  "WardWorks": {
+    "ha-NG": "WardWorks",
+    "yo-NG": "WardWorks",
+    "ig-NG": "WardWorks",
+    "pcm-NG": "WardWorks"
+  },
+  "WashConnect": {
+    "ha-NG": "WashConnect",
+    "yo-NG": "WashConnect",
+    "ig-NG": "WashConnect",
+    "pcm-NG": "WashConnect"
+  },
+  "What are the eight everyday digital bottlenecks slowing down Nigeria's 32 industries?": {
+    "ha-NG": "Mene ne manyan matsalolin dijital guda takwas na yau da kullun da ke kawo tsaiko ga fannoni 32 na tattalin arzikin Najeriya?",
+    "yo-NG": "Kí ni àwọn ìdènà onídíjítà ojoojúmọ́ mẹ́jọ tó ń fa ìfàsẹ́yìn fún ẹ̀ka iṣẹ́ 32 ní Nàìjíríà?",
+    "ig-NG": "Gịnị bụ ihe mgbochi dijitalụ asatọ a na-ahụ kwa ụbọchị nke na-egbu oge na ngalaba 32 nke Naịjirịa?",
+    "pcm-NG": "Wetin be the eight everyday digital bottlenecks wey dey slow down Nigeria 32 industries?"
+  },
+  "What can developers verify through the interoperability test bed?": {
+    "ha-NG": "Me masu haɓaka manhaja za su iya tantancewa ta hanyar dandalin gwajin haɗa tsare-tsare?",
+    "yo-NG": "Kí ni àwọn olùdàgbàsókè lè jẹ́rìí sí nípasẹ̀ ibùdó àyẹ̀wò ìbáṣepọ̀ àwọn ètò?",
+    "ig-NG": "Gịnị ka ndị mmepe nwere ike inyocha site n’ebe nnwale njikọta sistemụ?",
+    "pcm-NG": "Wetin developers fit verify inside the interoperability test bed?"
+  },
+  "What do the NigeriaStack interoperability protocols specify?": {
+    "ha-NG": "Me ƙa’idojin sadarwa na haɗa tsare-tsare na NigeriaStack suka ƙayyade?",
+    "yo-NG": "Kí ni àwọn ìlànà ìbánisọ̀rọ̀ ìbáṣepọ̀ NigeriaStack ṣàlàyé?",
+    "ig-NG": "Gịnị ka protokọl njikọta sistemụ nke NigeriaStack na-akọwa?",
+    "pcm-NG": "Wetin the NigeriaStack interoperability protocols dey specify?"
+  },
+  "What is Nigeria Stack and how does it stay independent of government agencies and private vendors?": {
+    "ha-NG": "Mene ne Nigeria Stack kuma ta yaya yake ci gaba da zaman kansa ba tare da dogaro da hukumomin gwamnati ko ’yan kwangila masu zaman kansu ba?",
+    "yo-NG": "Kí ni Nigeria Stack, báwo sì ni ó ṣe ń dá dúró láìfaramọ́ àwọn ilé-iṣẹ́ ìjọba àti àwọn olùpèsè aládàáni?",
+    "ig-NG": "Gịnị bụ Nigeria Stack, kedu ka o si akwụrụ onwe ya n’adabereghị n’ụlọ ọrụ gọọmentị na ndị na-ere ngwanrọ nke onwe?",
+    "pcm-NG": "Wetin be Nigeria Stack and how e dey stay independent from government agencies and private vendors?"
+  },
+  "Who owns the records?": {
+    "ha-NG": "Wa ke da mallakar bayanan?",
+    "yo-NG": "Ta ló ni àwọn àkọsílẹ̀ náà?",
+    "ig-NG": "Ònye nwe ndekọ ndị ahụ?",
+    "pcm-NG": "Who own the records?"
+  },
+  "Workflows to assess": {
+    "ha-NG": "Tsarin ayyukan da za a tantance",
+    "yo-NG": "Àwọn ìlànà iṣẹ́ fún ìṣàyẹ̀wò",
+    "ig-NG": "Usoro ọrụ a ga-enyocha",
+    "pcm-NG": "Workflows to assess"
+  },
+  "f5ed6e4382661b3f9d1b70dc1e2668aafc3f0292": {
+    "ha-NG": "f5ed6e4382661b3f9d1b70dc1e2668aafc3f0292",
+    "yo-NG": "f5ed6e4382661b3f9d1b70dc1e2668aafc3f0292",
+    "ig-NG": "f5ed6e4382661b3f9d1b70dc1e2668aafc3f0292",
+    "pcm-NG": "f5ed6e4382661b3f9d1b70dc1e2668aafc3f0292"
+  }
+}
