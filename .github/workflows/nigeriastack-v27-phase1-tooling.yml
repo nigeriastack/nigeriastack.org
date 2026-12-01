@@ -1,0 +1,99 @@
+name: NigeriaStack v2.7 Phase 1 tooling diagnostics
+on:
+  push:
+    branches: ['review/subnational-municipal-v2.5-2026-11-24']
+    paths: ['.github/workflows/nigeriastack-v27-phase1-tooling.yml']
+permissions:
+  contents: read
+jobs:
+  tooling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+      - name: Install exact tooling versions in isolated temporary directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/ns-phase1" "$RUNNER_TEMP/ns-phase1-evidence"
+          cd "$RUNNER_TEMP/ns-phase1"
+          npm init -y
+          npm install --ignore-scripts --save-exact playwright@1.57.0 axe-core@4.10.3
+          cp package-lock.json "$RUNNER_TEMP/ns-phase1-evidence/"
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Exercise browser, axe and offline clock tooling (synthetic inputs only)
+        run: |
+          cd "$RUNNER_TEMP/ns-phase1"
+          cat > probe.mjs <<'NODE'
+          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
+          import { createServer } from 'node:http';
+          import { createHash } from 'node:crypto';
+          import { readFile, writeFile } from 'node:fs/promises';
+          import { join } from 'node:path';
+          import { pathToFileURL } from 'node:url';
+          const out=join(process.env.RUNNER_TEMP,'ns-phase1-evidence');
+          const sha=b=>createHash('sha256').update(b).digest('hex');
+          const cases=[];
+          const rows=[{id:'A',name:'Alpha'},{id:'B',name:'Beta'},{id:'C',name:'Gamma'}];
+          const html='<html lang="en"><head><meta charset="utf-8"><title>Tooling fixture</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main><h1>Tooling fixture</h1><form><label>Search <input name="q"></label><label>Sort <select name="sort"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label><label>Page <select name="page"><option>1</option><option>2</option></select></label><button>Apply</button></form><p id="status" role="status"></p><ul id="results"></ul><button id="export">Export JSON</button><a href="/record">Open record</a></main><script type="module">const p=new URLSearchParams(location.search);for(const e of document.querySelectorAll("input,select")){if(p.has(e.name))e.value=p.get(e.name)};let data=[];try{const r=await fetch("/api");if(!r.ok)throw Error("network");data=(await r.json()).filter(x=>x.name.toLowerCase().includes((p.get("q")||"").toLowerCase()));if(p.get("sort")==="desc")data.reverse();document.querySelector("#status").textContent=data.length+" results";document.querySelector("#results").replaceChildren(...data.slice(((Number(p.get("page"))||1)-1)*2,(Number(p.get("page"))||1)*2).map(x=>{const l=document.createElement("li");l.textContent=x.id;return l}))}catch{document.querySelector("#status").textContent="Unavailable"}document.querySelector("#export").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="results.json";a.click()};</script></body></html>';
+          const worker="self.addEventListener('install',e=>e.waitUntil(caches.open('fixture-v1').then(c=>c.add('/offline')).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(new URL(e.request.url).pathname==='/offline')e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))})";
+          const server=createServer((req,res)=>{
+            const path=new URL(req.url,'http://localhost').pathname;
+            if(path==='/api')return res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(rows));
+            if(path==='/sw.js')return res.writeHead(200,{'content-type':'application/javascript'}).end(worker);
+            if(path==='/offline')return res.writeHead(200,{'content-type':'text/html'}).end('<html lang="en"><title>Offline fixture</title><main><h1>Cached offline document</h1></main></html>');
+            if(path==='/record')return res.writeHead(200,{'content-type':'text/html'}).end('<html lang="en"><title>Record</title><main><h1>Record A</h1></main></html>');
+            res.writeHead(200,{'content-type':'text/html'}).end(html);
+          });
+          await new Promise(r=>server.listen(0,'127.0.0.1',r));
+          const origin='http://127.0.0.1:'+server.address().port;
+          let browser, ctx;
+          const report={scope:'Phase 1 tooling fixture only; not product acceptance or independent QA certification',commit:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,cases};
+          async function run(name,fn){try{const details=await fn();cases.push({name,ok:true,details});console.log('PASS',name,JSON.stringify(details));}catch(e){cases.push({name,ok:false,error:String(e)});console.error('FAIL',name,e);}}
+          try{
+            browser=await chromium.launch();report.browser=browser.version();
+            ctx=await browser.newContext({acceptDownloads:true,serviceWorkers:'block'});
+            await ctx.tracing.start({screenshots:true,snapshots:true,sources:true});
+            const page=await ctx.newPage();
+            const result=async()=> (await page.locator('#results li').allTextContents()).join(',');
+            const ready=async t=>await page.waitForFunction(t=>document.querySelector('#status')?.textContent===t,t);
+            await run('stateful HTTP navigation, search, sort, pagination, Back/Forward and reload',async()=>{
+              const r=await page.goto(origin);assert.equal(r.status(),200);await ready('3 results');assert.equal(await result(),'A,B');
+              await page.getByLabel('Search').fill('a');await page.getByLabel('Sort').selectOption('desc');await page.getByLabel('Page').selectOption('2');await page.getByRole('button',{name:'Apply'}).click();await ready('3 results');assert.equal(await result(),'A');
+              const url=page.url();await page.getByRole('link',{name:'Open record'}).click();await page.goBack();await ready('3 results');assert.equal(page.url(),url);assert.equal(await result(),'A');await page.goForward();assert.equal(new URL(page.url()).pathname,'/record');await page.goBack();await page.reload();await ready('3 results');assert.equal(await result(),'A');assert.equal(await page.getByLabel('Search').inputValue(),'a');assert.equal(await page.getByLabel('Sort').inputValue(),'desc');return {url,records:await result()};
+            });
+            await run('download integrity and network failure recovery',async()=>{
+              const [dl]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export JSON'}).click()]);const bytes=await readFile(await dl.path());assert.deepEqual(JSON.parse(bytes),rows.slice().reverse());await writeFile(join(out,'results.json'),bytes);
+              await page.route('**/api',r=>r.fulfill({status:503,body:'Unavailable'}),{times:1});await page.reload();await ready('Unavailable');await page.reload();await ready('3 results');assert.equal(await result(),'A');return {downloadSha256:sha(bytes),recovery:true};
+            });
+            await run('four viewports, keyboard, forced colors and reduced motion',async()=>{
+              await page.emulateMedia({forcedColors:'active',reducedMotion:'reduce'});const metrics=[];
+              for(const width of [320,768,1024,1440]){await page.setViewportSize({width,height:800});await page.reload();await ready('3 results');await page.keyboard.press('Tab');const m=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth,forced:matchMedia('(forced-colors: active)').matches,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,focus:document.activeElement.tagName}));assert.equal(m.w,width);assert(m.s<=m.w&&m.forced&&m.reduced);assert.equal(m.focus,'INPUT');metrics.push(m);}
+              return metrics;
+            });
+            await run('axe-core WCAG 2.1 AA positive and negative control',async()=>{
+              await page.emulateMedia({forcedColors:'none',reducedMotion:'no-preference'});await page.goto(origin);await ready('3 results');const axePath=join(process.cwd(),'node_modules/axe-core/axe.min.js');await page.addScriptTag({path:axePath});const runAxe=()=>page.evaluate(()=>axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));const good=await runAxe();await writeFile(join(out,'axe-good.json'),JSON.stringify(good));assert.equal(good.testEngine.version,'4.10.3');assert.deepEqual(good.violations.map(v=>v.id),[]);await page.evaluate(()=>{const b=document.createElement('button');b.id='deliberately-unnamed';document.querySelector('main').append(b)});const bad=await runAxe();await writeFile(join(out,'axe-mutant.json'),JSON.stringify(bad));assert(bad.violations.some(v=>v.id==='button-name'&&v.nodes.some(n=>n.target.includes('#deliberately-unnamed'))));return {version:good.testEngine.version,assetSha256:sha(await readFile(axePath)),detected:'button-name'};
+            });
+            await ctx.tracing.stop({path:join(out,'browser-trace.zip')});await ctx.close();ctx=null;
+            await run('secure-context ServiceWorker cache offline and actual KioskBase clock boundary',async()=>{
+              const c=await browser.newContext();try{const p=await c.newPage();await p.goto(origin+'/offline');const secure=await p.evaluate(async()=>{await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;return isSecureContext});assert(secure);await p.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));await c.setOffline(true);const r=await p.reload();assert.equal(r.status(),200);assert.equal(await p.locator('h1').textContent(),'Cached offline document');await c.setOffline(false);
+              const path=join(process.env.GITHUB_WORKSPACE,'packages/joinbody-kioskbase-crdt/dist/index.js');const {evaluateClockSyncAndQuarantine:evaluate}=await import(pathToFileURL(path).href);const ref=1000000;const test=(drift,visibilityTier='PUBLIC_OPEN_COMMONS')=>evaluate({delta:{deviceClockEpochMs:ref+drift,visibilityTier,caseOrRecordCategory:'SYNTHETIC'},referenceNtpOrGpsEpochMs:ref});const a=test(300000),b=test(300001),d=test(0,'INTERNAL_RESTRICTED_NDPA');assert(a.allowPublicOutboxSync&&a.allowFinalEnrolledSealing);assert(!b.allowPublicOutboxSync&&!b.allowFinalEnrolledSealing&&b.quarantineReason==='CLOCK_DRIFT_STAGING_HOLD');assert(!d.allowPublicOutboxSync&&!d.allowFinalEnrolledSealing);return {secure,offlineCache:true,clockCodeSha256:sha(await readFile(path)),atBoundary:a,overBoundary:b,restricted:d};}finally{await c.close();}
+            });
+          }finally{
+            if(ctx)await ctx.tracing.stop({path:join(out,'browser-trace.zip')}).catch(()=>{});
+            if(browser)await browser.close();await new Promise(r=>server.close(r));
+            await writeFile(join(out,'tooling-results.json'),JSON.stringify(report,null,2));
+          }
+          if(cases.length!==5||cases.some(x=>!x.ok))process.exitCode=1;
+          NODE
+          node probe.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-tooling-diagnostics
+          path: ${{ runner.temp }}/ns-phase1-evidence/
+          if-no-files-found: error
