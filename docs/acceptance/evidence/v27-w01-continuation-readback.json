@@ -1,0 +1,44 @@
+{
+  "scope": "Original Phase 1 acceptance reconciliation and Phase 2 Task 1.1 (W01) only; no release or bulk editorial certification",
+  "authority": {
+    "planSha256": "94377de5fa0e95db16ba6459051a3474787c2166f1247bdd74b13c11b48a2353",
+    "reliabilitySuiteSha256": "f464b0e7b662bc58e7d6690b84317abdb9de01db8237e822c7269758a94cfb45",
+    "sourceCommit": "f522cc8127d92283bbe8d77ab32b9f940ffc7b12",
+    "servingReceiptSha256": "0fffa9c5b42509492fe461c54a8b8eefa13f34ed4091c36ed3ed87c51d710d77"
+  },
+  "phase1": {
+    "disposition": "ACCEPTED_FOR_PROGRESSION_ON_EXISTING_OWNER_ACCEPTANCE_AND_NEW_TOOLING_EVIDENCE",
+    "scope": "Three original tooling objectives; separate new protected QA gate withdrawn; no claim that fresh macOS/Android probes passed",
+    "browserRun": 46652363526,
+    "verifierRun": 46653622015,
+    "existingSpeechBlob": "bdfe149ca7a50f71108e0c7ccb8c299e6930a2b5",
+    "existingOwnerAcceptanceBlob": "1c3bbf827121e03a920bba964a8ebdd240e3fc16",
+    "existingLocaleRenderBlob": "7453e8b6044def16e0b537083360d99d21f569c5"
+  },
+  "w01": {
+    "disposition": "EXISTING_ACCEPTED_BROWSER_RESULT_RETAINED_AND_SCOPE_RECHECKED",
+    "existingBrowserReceiptBlob": "843ad6196971e7535eb542f111a9c350512d6ce7",
+    "originalTestBlob": "8dd9a6e1d0ff6b31eaea6bfd32a58fce9846d294",
+    "freshLocalChecks": {
+      "routeHashes": 33,
+      "wireframes": 33,
+      "sourceBindings": 33,
+      "assetHashes": 4,
+      "missingWireframeActionTargets": 0,
+      "facetSortCombinations": 1350,
+      "exactIdSearches": 32,
+      "positiveReturnChecks": 3,
+      "negativeReturnChecks": 5,
+      "wrongRFCMutationRejected": true
+    },
+    "localEvidenceSha256": {
+      "routeReadback": "5ba9ff857c3389664e3e1ebb26c94a04c0fb1c306bca01bdcfda5ad181d9aa8c",
+      "functionReceipt": "462042506cf0afc68efcfa1650855f122000aa7ab3ed75b3dfc84cfc8ce29ae0",
+      "mutation": "0fd5f1ae1315b25746800d848102938610a0d5b2a6c05ccd9813527777bc94f7"
+    },
+    "freshBrowserRerun": false,
+    "editorialTrackClosure": false
+  },
+  "nextOriginalTask": "1.2 W02/W03 Protocols & Conformance Lifecycles",
+  "releasePerformed": false
+}
