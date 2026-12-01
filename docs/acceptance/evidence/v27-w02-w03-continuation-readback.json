@@ -1,0 +1,69 @@
+{
+  "scope": "Phase 2 Track 1 Task 1.2 W02/W03 only. Retain previously accepted product browser results and supplement with fresh scoped verification; no bulk editorial or release certification.",
+  "authority": {
+    "planSha256": "94377de5fa0e95db16ba6459051a3474787c2166f1247bdd74b13c11b48a2353",
+    "reliabilitySuiteSha256": "f464b0e7b662bc58e7d6690b84317abdb9de01db8237e822c7269758a94cfb45",
+    "sourceCommit": "f522cc8127d92283bbe8d77ab32b9f940ffc7b12",
+    "servingReceiptSha256": "0fffa9c5b42509492fe461c54a8b8eefa13f34ed4091c36ed3ed87c51d710d77",
+    "previousW01Commit": "0dd3c0fce4107670d4ce90a0f2480d89abb8a373",
+    "previousW01Blob": "d68d1f339066b5090d1e4b4f501ac463b524b9a9",
+    "originalWorkflowTestBlob": "76b6afba0b40ad9c8ee8b68f31b67147c6b0a8ce",
+    "existingProductBrowserReceiptBlob": "843ad6196971e7535eb542f111a9c350512d6ce7"
+  },
+  "w02": {
+    "disposition": "EXISTING_ACCEPTED_BROWSER_RESULT_RETAINED_AND_SCOPE_RECHECKED",
+    "guides": 7,
+    "municipalModules": 14,
+    "governingRfcDestinations": 8,
+    "protocolFamilyPages": 23,
+    "sourceFilesReadBack": 8,
+    "missingWireframeActionPaths": 0,
+    "guideFilteringAndReturnAssertions": 7,
+    "municipalExactIdAssertions": 14
+  },
+  "w03": {
+    "disposition": "EXISTING_ACCEPTED_BROWSER_RESULT_RETAINED_AND_SCOPE_RECHECKED",
+    "invalidPayloadCases": 7,
+    "independentSampleDigest": true,
+    "unsignedResultSchemaCases": 3,
+    "hostedVerifierRun": 46653622015,
+    "hostedVerifierArtifact": 15492310784,
+    "hostedVerifierArtifactSha256": "2bbc808508ac44d4d1d9c932414aa82ab83e9dc4a687aa85a5b7d12d22f4947f",
+    "hostedScope": "Actual verifier source on synthetic markup, not a fresh product browser run",
+    "matchingReceiptSha256": "34ce6c51d4ad54d0febfe6a6d27bcda69b99422c390ec214dcdded2ab7f212b0",
+    "mismatchingReceiptSha256": "6a046324e99dc083d03c22b91f19a56aaee310e6cde748ced22090bb1371fe77"
+  },
+  "freshReadback": {
+    "routeHashes": 32,
+    "sourceBindings": 32,
+    "wireframeBindings": 32,
+    "sharedAssetHashes": 7,
+    "jsAssertions": 39,
+    "wrongRfcMutationRejected": true,
+    "wrongTopicFilterMutationRejected": true,
+    "alwaysPassVerifierMutationRejected": true,
+    "modifiedReceiptRejected": true,
+    "missingReceiptRejected": true,
+    "positiveRerunAssertions": 39,
+    "allTenLiveReliabilityCasesRerun": false,
+    "freshFullProductBrowserRerun": {
+      "status": "BLOCKED_RUNTIME",
+      "error": "ERR_BLOCKED_BY_ADMINISTRATOR",
+      "completedCases": 0
+    },
+    "evidenceArchiveSha256": "b0da05d1f99ab9792779248b8e6a5112b0b7157356e0a14002b5fadaaa2dfc8a",
+    "evidenceArchiveBytes": 24465,
+    "rawEvidenceSha256": {
+      "route-readback.json": "c3bbb34ab9e996c4e0c0c240b8c39e21967e2047984d42daaaea528b098fc60b",
+      "function-readback.json": "5757276a57a1a2b6ff98dc1dd226512d7d531769b539de99ff26c2066003874b",
+      "browser-attempt.json": "3d4db1ef666017285cd2588dd43a843e6de848a898787966ce89a6c0b27f2e8c",
+      "hosted-verifier-readback.json": "1cb2087d02fd2c9960253dca3da8cabac1cfe4b91bd7cdc22ef3270711a7ad6a",
+      "reliability-mutations.json": "a138ba4c0cbbfde0a935ef3bf3d6297853022dac6b2a0c7250541bd002dda3f8"
+    }
+  },
+  "unchangedPriorDecisions": true,
+  "editorialTrackClosure": false,
+  "knownTrack3Issue": "Protocols parent H1 on accepted serving record differs from later owner-supplied parent reference; original Task 3.1 remains the location for reconciliation",
+  "nextOriginalTask": "1.3 W04 Governance & Intake Verification",
+  "releasePerformed": false
+}
