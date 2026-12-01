@@ -1,0 +1,62 @@
+name: NigeriaStack Phase 1 actual verifier browser tooling
+on:
+  push:
+    branches: [review/subnational-municipal-v2.5-2026-11-24]
+    paths: ['.github/workflows/nigeriastack-v27-phase1-verifier.yml']
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exercise actual verifier source in a synthetic HTTP fixture
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ns-verifier/evidence"
+          cp apps/archive-web-v25/verifier.mjs "$RUNNER_TEMP/ns-verifier/"
+          cd "$RUNNER_TEMP/ns-verifier"
+          npm init -y
+          npm install --save-exact playwright@1.57.0
+          npx playwright install chromium
+          cat > probe.cjs <<'JS'
+          const {chromium}=require('playwright'), http=require('http'), fs=require('fs'), crypto=require('crypto'), assert=require('assert/strict');
+          const raw=fs.readFileSync('verifier.mjs'), sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+          assert.equal(sha(raw),'5320cba8e116a58d68f06076e1d4ca86f949fd4c098f77f5104173f70dbd5df2');
+          const checks=[], report={scope:'Phase 1 actual verifier module on synthetic markup; not W03 product acceptance',sourceSha256:sha(raw),checks};
+          const server=http.createServer((req,res)=>{if(req.url==='/verifier.mjs'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end(raw)}else{res.writeHead(200,{'Content-Type':'text/html'});res.end('<!doctype html><html lang="en"><title>Verifier fixture</title><main><h1>Tooling fixture</h1><form id="local-verifier"><label>Payload<textarea></textarea></label><button type="button" data-example>Example</button><button>Check</button><button type="button" data-receipt hidden>Download</button><p role="status" data-status></p></form></main><script type="module" src="/verifier.mjs"></script></html>')}});
+          (async()=>{
+            let browser,ctx;
+            try{
+              await new Promise(r=>server.listen(0,'127.0.0.1',r));
+              browser=await chromium.launch(); report.browser=browser.version();ctx=await browser.newContext({acceptDownloads:true});
+              await ctx.tracing.start({screenshots:true,snapshots:true,sources:true});
+              const p=await ctx.newPage();await p.goto('http://127.0.0.1:'+server.address().port);
+              const input=p.locator('textarea'), status=p.locator('[data-status]'), download=p.locator('[data-receipt]');
+              async function waitText(t){await p.waitForFunction(x=>document.querySelector('[data-status]').textContent.includes(x),t)}
+              await input.fill('{');await p.getByRole('button',{name:'Check'}).click();await waitText('Enter valid JSON');assert.equal(await download.isVisible(),false);checks.push('invalid JSON rejected');
+              await p.getByRole('button',{name:'Example'}).click();await waitText('Example loaded');const sample=JSON.parse(await input.inputValue());assert.equal(sample.sha256,sha(sample.document));checks.push('browser SHA-256 equals Node SHA-256');
+              async function checkReceipt(expected,name){
+                await p.getByRole('button',{name:'Check'}).click();await waitText(expected==='pass'?'Check passed':'Check failed');
+                const [d]=await Promise.all([p.waitForEvent('download'),download.click()]);await d.saveAs('evidence/'+name+'.json');
+                const bytes=fs.readFileSync('evidence/'+name+'.json'), receipt=JSON.parse(bytes);
+                assert.deepEqual(receipt,{check:'synthetic-document-integrity/1',environment:'browser',intendedInput:'synthetic',result:expected,checks:{payloadShape:'pass',sha256Digest:expected}});
+                checks.push({result:expected,filename:d.suggestedFilename(),bytes:bytes.length,sha256:sha(bytes)});
+              }
+              await checkReceipt('pass','match');await input.fill(JSON.stringify({...sample,document:sample.document+' mutated'}));assert.equal(await download.isVisible(),false);assert.equal(await status.textContent(),'');checks.push('edit invalidated previous receipt');
+              await checkReceipt('fail','mismatch');await input.fill('{"document":""}');await p.getByRole('button',{name:'Check'}).click();await waitText('Provide a document string');assert.equal(await download.isVisible(),false);checks.push('invalid shape rejected');
+              report.status='PASS';
+            }catch(e){report.status='FAIL';report.error=String(e.stack||e);process.exitCode=1}
+            finally{if(ctx)await ctx.tracing.stop({path:'evidence/browser-trace.zip'});if(browser)await browser.close();server.close();fs.writeFileSync('evidence/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report))}
+          })();
+          JS
+          node probe.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-verifier-tooling
+          path: ${{ runner.temp }}/ns-verifier/evidence/
