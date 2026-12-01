@@ -20,7 +20,15 @@ jobs:
           mkdir -p evidence
           { ls -l /dev/kvm; id; } > evidence/runner.txt 2>&1 || true
           cat evidence/runner.txt
-          test -c /dev/kvm && test -r /dev/kvm && test -w /dev/kvm
+          test -c /dev/kvm
+          # Provision only the current job identity on the ephemeral hosted VM.
+          # Never grant global device permissions or modify the host security policy.
+          if ! test -r /dev/kvm || ! test -w /dev/kvm; then
+            command -v setfacl
+            sudo -n setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          getfacl /dev/kvm >> evidence/runner.txt
       - name: Install official Android SDK and Google Play emulator image
         shell: bash
         run: |
@@ -64,6 +72,10 @@ jobs:
           # Without a trustworthy speech capture and matching browser landmarks this remains open.
           echo "Native TalkBack browser spoken assertions not yet verified" | tee evidence/result.txt
           exit 2
+      - name: Remove temporary emulator device ACL
+        if: always()
+        shell: bash
+        run: sudo -n setfacl -x "u:$(id -un)" /dev/kvm || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
