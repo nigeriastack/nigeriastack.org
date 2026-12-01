@@ -1,0 +1,71 @@
+name: NigeriaStack Phase 1 Android TalkBack tooling
+on:
+  push:
+    branches: [review/subnational-municipal-v2.5-2026-11-24]
+    paths: ['.github/workflows/nigeriastack-v27-phase1-talkback.yml']
+permissions:
+  contents: read
+jobs:
+  talkback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify isolated runner can access emulator acceleration
+        shell: bash
+        run: |
+          mkdir -p evidence
+          { ls -l /dev/kvm; id; } > evidence/runner.txt 2>&1 || true
+          cat evidence/runner.txt
+          test -c /dev/kvm && test -r /dev/kvm && test -w /dev/kvm
+      - name: Install official Android SDK and Google Play emulator image
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_HOME="$RUNNER_TEMP/ns-android"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -fL --retry 2 --max-time 120 https://dl.google.com/android/repository/commandlinetools-linux-15859902_latest.zip -o "$RUNNER_TEMP/sdk.zip"
+          echo "4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583  $RUNNER_TEMP/sdk.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/sdk.zip" -d "$ANDROID_HOME/cmdline-tools"
+          mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "emulator" "system-images;android-35;google_apis_playstore;x86_64" > evidence/sdk-install.log 2>&1
+          sdkmanager --list_installed > evidence/sdk-versions.txt
+          echo no | avdmanager create avd -n ns-talkback -k "system-images;android-35;google_apis_playstore;x86_64" --force
+          emulator -accel-check
+          emulator -avd ns-talkback -no-window -no-boot-anim -no-snapshot -gpu swiftshader_indirect > evidence/emulator.log 2>&1 &
+          trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
+          timeout 150 adb wait-for-device
+          for i in $(seq 1 45); do
+            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break
+            sleep 3
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell getprop ro.build.fingerprint > evidence/android-build.txt
+          adb shell pm list packages com.google.android.marvin.talkback > evidence/talkback-package.txt
+          cat evidence/talkback-package.txt
+          grep -Fx 'package:com.google.android.marvin.talkback' evidence/talkback-package.txt
+          adb shell dumpsys package com.google.android.marvin.talkback > evidence/talkback-version.txt
+          # Standard test-only settings on the disposable emulator.
+          adb shell settings put secure enabled_accessibility_services com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService
+          adb shell settings put secure accessibility_enabled 1
+          sleep 5
+          adb shell dumpsys accessibility > evidence/accessibility-service.txt
+          adb shell am start -a android.settings.ACCESSIBILITY_SETTINGS
+          sleep 3
+          adb logcat -d -v threadtime > evidence/speech-logcat.txt
+          adb exec-out screencap -p > evidence/device.png
+          # Do not claim a native spoken heading/landmark assertion from package presence.
+          # Without a trustworthy speech capture and matching browser landmarks this remains open.
+          echo "Native TalkBack browser spoken assertions not yet verified" | tee evidence/result.txt
+          exit 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: talkback-native-capability
+          path: evidence/
