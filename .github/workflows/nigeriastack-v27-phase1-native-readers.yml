@@ -1,0 +1,118 @@
+name: NigeriaStack v2.7 Phase 1 native reader tooling
+on:
+  push:
+    branches: [review/subnational-municipal-v2.5-2026-11-24]
+    paths: ['.github/workflows/nigeriastack-v27-phase1-native-readers.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            reader: nvda
+            browser: chromium
+          - os: macos-15
+            reader: voiceOver
+            browser: webkit
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 9
+    defaults:
+      run:
+        shell: bash
+    env:
+      READER: ${{ matrix.reader }}
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install native reader tooling
+        run: |
+          mkdir -p evidence
+          npm init -y
+          npm install --save-exact @guidepup/setup @guidepup/guidepup playwright@1.57.0
+          npm ls --json > evidence/dependencies.json
+          cp package-lock.json evidence/
+          npx playwright install "$BROWSER"
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            npx @guidepup/setup setup --ci --macos-ignore-tcc-db
+          else
+            npx @guidepup/setup setup --ci
+          fi
+          npx @guidepup/setup install
+      - name: Assert native spoken heading and landmark output
+        run: |
+          cat > probe.cjs <<'JS'
+          const fs=require('fs'), http=require('http'), assert=require('assert/strict');
+          const reader=require('@guidepup/guidepup')[process.env.READER];
+          const browserType=require('playwright')[process.env.BROWSER];
+          const evidence={scope:'synthetic native screen reader tooling only', reader:process.env.READER, os:process.platform, observed:[], status:'FAIL'};
+          let browser,server;
+          async function seek(method,pattern){
+            for(let i=0;i<12;i++){
+              await reader[method]();
+              const speech=String(await reader.lastSpokenPhrase());
+              evidence.observed.push({command:method,speech});
+              if(pattern.test(speech))return speech;
+            }
+            throw Error('Required spoken marker not found: '+pattern);
+          }
+          (async()=>{
+            try {
+              server=http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end('<!doctype html><html lang="en"><title>Native reader tooling fixture</title><body><header role="banner">Fixture banner</header><nav aria-label="Indigo Compass"><a href="#content">Fixture link</a></nav><main id="content" aria-label="Cobalt main"><h1>Cobalt Lantern Heading</h1><p>Fixture content.</p><nav aria-label="Amber Harbor"><a href="#content">Fixture next link</a></nav></main></body></html>')});
+              await new Promise(r=>server.listen(0,'127.0.0.1',r));
+              browser=await browserType.launch({headless:false});
+              const page=await browser.newPage();
+              await reader.start();
+              await page.goto('http://127.0.0.1:'+server.address().port);
+              await page.bringToFront();
+              if(typeof reader.navigateToWebContent==='function')await reader.navigateToWebContent();
+              const heading=await seek('nextHeading',/Cobalt Lantern Heading/i);
+              assert.match(heading,/heading/i);
+              const landmark=await seek('nextLandmark',/Amber Harbor|Indigo Compass/i);
+              assert.match(landmark,/navigation/i);
+              evidence.speechLog=await reader.spokenPhraseLog();
+              evidence.status='PASS';
+            } catch(e){evidence.error=String(e.stack||e);process.exitCode=1}
+            finally {
+              try{await reader.stop()}catch(e){evidence.cleanupError=String(e);process.exitCode=1}
+              if(browser)await browser.close();
+              if(server)server.close();
+              fs.writeFileSync('evidence/native-reader.json',JSON.stringify(evidence,null,2));
+              console.log(JSON.stringify(evidence));
+            }
+          })();
+          JS
+          node probe.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.reader }}
+          path: evidence/
+  talkback-capability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Inspect official Android emulator capability
+        shell: bash
+        run: |
+          mkdir -p evidence
+          {
+            command -v adb
+            command -v emulator
+            command -v sdkmanager
+            emulator -accel-check
+            sdkmanager --list_installed
+          } > evidence/android-capability.txt 2>&1
+          cat evidence/android-capability.txt
+          test -r /dev/kvm && test -w /dev/kvm
+          # No downloaded third-party APK or synthetic speech is accepted.
+          # The native TalkBack spoken assertion remains open until tested.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-capability-only
+          path: evidence/
