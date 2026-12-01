@@ -1,0 +1,57 @@
+{
+  "htmlSha256": "4ab6d531a2bcb6d412239e216e2a792c3690fbe4ce24ad7a98527a1ca7e63b34",
+  "results": [
+    {
+      "width": 1440,
+      "filename": "v27-home-1440.png",
+      "sha256": "d244ed5e073e889867003525f657224facc7f110282e28ece66370c9a4f45dcb",
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "loadedFonts": [
+        "JetBrains Mono",
+        "Public Sans",
+        "Source Serif 4"
+      ]
+    },
+    {
+      "width": 768,
+      "filename": "v27-home-768.png",
+      "sha256": "fb3cb11721d78c219c32af05511e9a2dccd28fb49fcb6aca00bcdd9db972a116",
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "loadedFonts": [
+        "JetBrains Mono",
+        "Public Sans",
+        "Source Serif 4"
+      ]
+    },
+    {
+      "width": 390,
+      "filename": "v27-home-390.png",
+      "sha256": "986638743b59a7e3fcdba8de159083e146c12efff237b217ea8ab2680b6743f5",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "loadedFonts": [
+        "JetBrains Mono",
+        "Public Sans",
+        "Source Serif 4"
+      ]
+    },
+    {
+      "width": 320,
+      "filename": "v27-home-320.png",
+      "sha256": "10a40124a7af3dce2f3e365ae308cd30f8f872fe73191cf6234769c260dc2a9c",
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "loadedFonts": [
+        "JetBrains Mono",
+        "Public Sans",
+        "Source Serif 4"
+      ]
+    }
+  ]
+}
