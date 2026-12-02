@@ -1,6 +1,6 @@
 {
   "suite": "NigeriaStack Reliability Test Suite (RT-01..RT-10)",
-  "testedCommit": "f522cc8127d92283bbe8d77ab32b9f940ffc7b12",
+  "testedCommit": "92279bea39e778413492041465bcd0068e95f44a",
   "pipelineDagSha256": "3c2afed125c575c42730ece2523cce124368cb41cefc0b78199efcf2384086b8",
   "totalTests": 10,
   "verifiedPass": 10,

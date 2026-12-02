@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from lxml import html
 
-from parent_review import API_PORTAL, CONTRIBUTION_ISSUES, CONTRIBUTION_TYPES, GITHUB_ORG, SPECIFICATION_REPO
+from parent_review import CONTRIBUTION_ISSUES, CONTRIBUTION_TYPES, GITHUB_ORG, SPECIFICATION_REPO
 from governed_copy import ANSWERS, ENTITY_GRAPH, FAQS, ROOT_METADATA
 from review_copy import GUIDE_COPY, PARENT_COPY, WORKING_GROUPS
 
@@ -60,6 +60,7 @@ def verify_copy(directory, receipt):
     observed = Counter()
     rows = []
     for route, digest in receipt['renderedPageSha256'].items():
+        verify(not re.fullmatch(r'/rfcs/NS-RFC-0(?:1[5-9]|[2-7][0-9]|80)', route), f'Extended RFC bloat leaked into build: {route}')
         data = page_path(directory, route).read_bytes()
         verify(sha256(data).hexdigest() == digest, f'HTML differs from the receipt at {route}')
         page = html.fromstring(data)
@@ -96,10 +97,7 @@ def verify_copy(directory, receipt):
         observed['noticeFooters'] += len(notices)
         footer_links = set(page.xpath('//footer//a/@href'))
         verify({GITHUB_ORG, SPECIFICATION_REPO}.issubset(footer_links), f'Missing source links at {route}')
-        portal_links = page.xpath('//footer//a[@href=$url]', url=API_PORTAL)
-        verify(len(portal_links) == 1 and normalized(portal_links[0]) == 'API.net.ng (planned portal)',
-               f'Planned portal link is absent or implies availability at {route}')
-        observed['plannedPortalFooterLinks'] += 1
+        verify(not any('api.net.ng' in href.lower() for href in footer_links), f'Commercial/unverified api.net.ng bleed in footer at {route}')
         observed['footersWithGitHub'] += 1
         target = {'/': GITHUB_ORG, '/rfcs': SPECIFICATION_REPO, '/governance': GITHUB_ORG}.get(route)
         if target:
@@ -151,11 +149,11 @@ def verify_copy(directory, receipt):
         primary = ' '.join(main.xpath('.//text()[not(ancestor::details[not(@open)]) and not(ancestor::*[@hidden])]'))
         details = [normalized(node) for node in main.xpath('.//details[not(@open) and not(ancestor::details[not(@open)])]')]
         rows.append((route, title, description, normalized(heading), normalized(lead), ' '.join(primary.split()), '\n\n'.join(details)))
-    verify(len(rows) == 955, 'Expected 955 reviewed page records')
+    verify(len(rows) == 889, f'Expected 889 clean reviewed page records (66 extended RFC bloat routes removed), got {len(rows)}')
     verify(observed['archiveParentHeadingBindings'] == len(PARENT_COPY), 'Archive parent heading coverage changed')
     verify('.technical-requirements ol { list-style-type: disc; }' in (directory / '_assets/review.css').read_text(),
            'Technical requirements must render list markers as bullets')
-    verify(len({row[1] for row in rows}) == len({row[2] for row in rows}) == 955, 'Titles or descriptions are duplicated')
+    verify(len({row[1] for row in rows}) == len({row[2] for row in rows}) == 889, 'Titles or descriptions are duplicated')
     return rows, dict(pages=len(rows), **observed)
 
 

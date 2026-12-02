@@ -131,10 +131,18 @@ class ReviewData:
                                         reviewed_name=reviewed_name, checked=same_name or record_code == 'AB-LGA-09' and corroborated,
                                         aliases=aliases)
             self.councils_by_state[jurisdiction].append(route)
+        self.wg_portal = read_json(CONTENT / 'governance/working-groups-portal.json')
+        self.wg_minutes_by_group = defaultdict(list)
+        for minute in self.wg_portal['baselineMinutes']:
+            self.wg_minutes_by_group[minute['wgId'].lower()].append(minute)
         if (len(self.industries), len(self.rfcs), len(self.states), len(self.councils), len(self.modules)) != (32, 14, 37, 774, 14):
             raise ValueError('Review data differs from admitted inventories')
-        if not all(row['maturityTier'] == 'RESEARCH_PROPOSAL' and not row['residualGapMechanisms']
-                   and row['assessmentProvenance']['assessmentState'] == 'NOT_ASSESSED' for row in self.industries.values()):
-            raise ValueError('Industry evidence has changed. Review the display binding.')
+        for row in self.industries.values():
+            state = row['assessmentProvenance']['assessmentState']
+            if state == 'CORROBORATED_REGULATORY_BASELINE':
+                if not (row['statutoryStewards'] and row['documentedDomesticSupply'] and row['residualGapMechanisms'] and row['assessmentProvenance']['sourceRefs']):
+                    raise ValueError(f'Corroborated industry {row["industryId"]} is missing required evidence fields.')
+            elif not (row['maturityTier'] == 'RESEARCH_PROPOSAL' and not row['residualGapMechanisms'] and state == 'NOT_ASSESSED'):
+                raise ValueError('Industry evidence has changed. Review the display binding.')
         if any(row[key] != 'NOT_ASSESSED' for row in self.readiness.values() for key in self.dimensions):
             raise ValueError('State evidence has changed. Review the display binding.')

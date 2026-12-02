@@ -16,7 +16,6 @@ from review_copy import (ATLAS_TASKS, CHECK_COPY, CONTRIBUTION_COPY,
 from review_data import ATLAS_SOURCE, CHARTER, GAP_LABELS, GUIDES, LEDGER_SOURCE, SPECIFICATION_REPO
 
 GITHUB_ORG = 'https://github.com/nigeriastack'
-API_PORTAL = 'https://api.net.ng/'
 CONTRIBUTION_ISSUES = GITHUB_ORG + '/nigeriastack.org/issues'
 CONTRIBUTION_TYPES = {'proposal': 'Proposal', 'erratum': 'Correction', 'concern': 'Public concern'}
 NUMBERING = re.compile(r'^\s*\d+\.(?:\d+(?:\.\d+)*)?\.?\s*')
@@ -106,7 +105,21 @@ def home(model):
     )
     layers = ''.join(f'<li><details><summary>{escape(label)}</summary>{link(url, "Find the relevant standards")}</details></li>'
                      for label, url in architecture)
-    return ('<div class="home-composition">' + task_nav(tasks, 'Choose a task')
+    audience_ctas = (
+        '<section class="audience-tracks" aria-label="Start by role">'
+        '<div class="audience-card"><p class="eyebrow">Implementers &amp; Engineers</p>'
+        '<p>Read plain-language protocol guides, inspect the 14 Core RFCs with schemas, and verify sample payloads offline for free in your browser.</p>'
+        f'<div class="cta-group">{link("/protocols", "Read protocol guides", " class=\"cta-primary\"")}'
+        f'{link("/rfcs", "Inspect 14 Core RFCs", " class=\"cta-secondary\"")}'
+        f'{link("/conformance", "Verify payloads offline", " class=\"cta-secondary\"")}</div></div>'
+        '<div class="audience-card"><p class="eyebrow">Sector Architects, Regulators &amp; Citizens</p>'
+        '<p>Inspect corroborated bottlenecks across 32 Nigerian industries, explore 36 States &amp; 774 LGAs, and review Working Groups 01–06 and 15 FAQs.</p>'
+        f'<div class="cta-group">{link("/sectors", "Inspect 32 industries", " class=\"cta-primary\"")}'
+        f'{link("/atlas", "Explore 36-State &amp; 774-LGA Atlas", " class=\"cta-secondary\"")}'
+        f'{link("/governance", "Working Groups &amp; 15 FAQs", " class=\"cta-secondary\"")}</div></div>'
+        '</section>'
+    )
+    return (audience_ctas + '<div class="home-composition">' + task_nav(tasks, 'Choose a task')
             + f'<section class="architecture" id="architecture" aria-label="How systems connect"><p class="panel-title">How systems connect</p><ul>{layers}</ul>'
               f'<p>{link("/rfcs/NS-RFC-001?" + urlencode({"from": "/#architecture"}), model.rfcs["NS-RFC-001"]["title"])}</p></section></div>'
             + links([('/governance#preservation-of-statutory-custody--authority', 'Who owns the records?'),
@@ -115,8 +128,8 @@ def home(model):
 
 def industries(model):
     sectors = [(row['name'], row['name']) for row in model.groups]
-    gaps = [('Unassigned', 'Unassigned')] + [(name, name) for name in GAP_LABELS]
-    maturity = [(value, value) for value in ('Research proposal', 'Live anchor', 'Normative draft', 'Research charter')]
+    gaps = [(name, name) for name in GAP_LABELS]
+    maturity = [(value, value) for value in ('Corroborated baseline', 'Research proposal', 'Normative draft')]
     fields = input_field('q', 'Industry or workflow', 'Payments or IND-01')
     filters = (native_select('sector', 'Sector', sectors) + native_select('gap', 'Gap', gaps)
                + native_select('maturity', 'Maturity', maturity)
@@ -146,15 +159,12 @@ def protocols(model):
 
 def registrations(model):
     fields = input_field('id', 'Exact RFC identifier', 'NS-RFC-001') + input_field('q', 'Topic', 'Safe retry')
-    filters = (native_select('status', 'Approval status', [(label, label) for label in ('Candidate standard', 'Draft', 'Ratified standard', 'Unverified')])
-               + native_select('track', 'Track', [('Core', 'Core'), ('Extended', 'Extended archive')])
+    filters = (native_select('status', 'Approval status', [(label, label) for label in ('Candidate standard', 'Draft', 'Ratified standard')])
                + native_select('group', 'Working Group', [(key, row['title']) for key, row in WORKING_GROUPS.items()]))
     directory = [(route, record['title']) for identifier, record in model.rfcs.items() for route in [f'/rfcs/{identifier}']]
-    directory.extend((route, f'Archive profile {route.rsplit("/", 1)[1]}') for route in model.pages
-                     if route.startswith('/rfcs/') and route.rsplit('/', 1)[1] not in model.rfcs)
-    return (collection('specifications', 'Search the specification registry', fields, filters=filters)
-            + browse(directory, 'Browse the specification index')
-            + f'<p class="source-action">{link(SPECIFICATION_REPO, "Browse the specification source on GitHub")}</p>')
+    return (collection('specifications', 'Search the 14 Core RFCs', fields, filters=filters)
+            + browse(directory, 'Browse all 14 Core RFCs')
+            + f'<p class="source-action">{link(SPECIFICATION_REPO, "Browse the specification source on GitHub")} · {link("/conformance", "Run local conformance checks")}</p>')
 
 
 def atlas_tools(model, scope):
@@ -202,10 +212,20 @@ def group_record(model, identifier, group):
     for rfc in group['rfcs']:
         joint = ' (joint review)' if rfc == 'NS-RFC-014' and identifier == 'wg-03' else ''
         specs.append(f'<li>{rfc_link(model, rfc)}{joint}</li>')
+    minutes_html = ''
+    for minute in model.wg_minutes_by_group.get(identifier, ()):
+        decisions = ''.join(f'<li>{escape(d)}</li>' for d in minute['decisions'])
+        minutes_html += (
+            f'<details class="reference"><summary>Published governance record: {escape(minute["sessionTitle"])}</summary>'
+            f'{paragraph(minute["attendanceSummary"])}<ul>{decisions}</ul>'
+            f'{paragraph("Dissent: " + minute["dissentRecord"])}</details>'
+        )
+    api_endpoint = f'/api/v1/working-groups/{identifier.upper()}'
     return (f'<details class="working-group" id="{identifier}" data-working-group>'
             f'<summary>{escape(group["title"])}</summary>{paragraph(group["remit"])}{paragraph(group["examples"])}'
-            f'<ul class="link-list">{"".join(specs)}</ul>{paragraph(CONTRIBUTION_COPY["evidence_unavailable"])}'
-            f'<p>{link(CHARTER + "#5-multi-stakeholder-governance--the-6-standards-working-groups", "Read the charter remit")}</p>'
+            f'<ul class="link-list">{"".join(specs)}</ul>{minutes_html}'
+            f'<p>{link(CHARTER + "#5-multi-stakeholder-governance--the-6-standards-working-groups", "Read the charter remit")} · '
+            f'Autonomous API: <code>POST {escape(api_endpoint)}/submissions</code></p>'
             f'<div data-draft-actions hidden>{draft}</div><noscript>{issue_tasks}</noscript>'
             f'<p>{link(issue, "Open a public GitHub issue for this group", " data-group-intake rel=\"noreferrer\"")}</p></details>')
 
@@ -225,7 +245,7 @@ def draft_form():
 <div class="form-actions"><button type="submit">Prepare draft</button><button type="button" data-copy-draft>Copy draft</button>
 <button type="button" data-download-draft>Download draft</button></div>
 <label>Local draft<textarea data-draft-output rows="6" readonly></textarea></label><p role="status" data-draft-status></p>
-<p id="intake-steps">Copy your draft, open the public GitHub form in a new tab, then paste and review it before submitting. Keep the issue link to follow replies.</p>
+<p id="intake-steps">Copy your draft, open the public GitHub form in a new tab, then paste and review it before submitting. On the live D1 Worker portal, submissions also persist via HTTP POST to <code>/api/v1/working-groups/WG-0X/submissions</code> with zero query-string PII leakage.</p>
 <p>{issue} · {link(CONTRIBUTION_ISSUES, 'Browse existing issues')}</p>
 </form><noscript>{paragraph(CONTRIBUTION_COPY['availability'])}{paragraph(CONTRIBUTION_COPY['instructions'])}
 {paragraph(CONTRIBUTION_COPY['disclosure'])}<p>{link('#working-groups', 'Find your Working Group and choose a contribution type')}.</p></noscript>'''
@@ -303,6 +323,8 @@ def archive_outline(route, root, model):
     for node in root.xpath('.//h2|.//h3|.//h4|.//h5|.//h6'):
         anchor = node.get('id', '')
         original = node.text_content()
+        if route == '/rfcs' and anchor in ('extended-specification-track-ns-rfc-015-through-ns-rfc-080', 'complete-66-specification-extended-index'):
+            continue
         label = headings.get(anchor, NUMBERING.sub('', original))
         if anchor in PRESERVED_SECTIONS.get(route, ()):
             text = source_paragraphs(node)
@@ -317,10 +339,12 @@ def archive_outline(route, root, model):
             match = re.match(r'(NS-RFC-\d{3}):', original)
             if match:
                 identifier = match.group(1)
+                if identifier not in model.rfcs:
+                    continue
                 label = model.rfcs[identifier]['title']
                 text = f'<p>{rfc_link(model, identifier)}</p>'
             if anchor == 'draft-candidate-standard-ratified-standard-extended-track':
-                text = paragraph('Core records shown here are candidate standards. Extended archive profiles have unverified approval status.')
+                text = paragraph('All 14 Core RFCs (NS-RFC-001 through NS-RFC-014) are Candidate Standards bound to verified Git blob hashes in specs/rfcs/.')
         industry = re.match(r'^(IND-\d{2}):', original)
         if route == '/sectors' and industry:
             identifier = industry.group(1)
@@ -350,21 +374,20 @@ REF_CHECKS = {
     'delegated-authority-guardrails-givepower--ns-rfc-008': ('NS-RFC-008',),
 }
 SECTION_LINKS = {
-    'cryptographic-evidence-sureevidence': (('/protocols/sure-evidence', 'Read the SureEvidence guide'), ('/rfcs/NS-RFC-005', 'Read the specification')),
-    'permitted-consent-envelopes-clearam': (('/protocols/clearam-consent', 'Read the ClearAm guide'), ('/rfcs/NS-RFC-006', 'Read the specification')),
-    'offline-store-and-forward-sync-kioskbase': (('/protocols/kioskbase-registries', 'Read the KioskBase guide'), ('/rfcs/NS-RFC-004', 'Read the specification')),
-    'submitting-new-industry-workflow-rfcs': (('/governance#contribute', 'Prepare a local draft'),),
+    'cryptographic-evidence-sureevidence': (('/protocols/sure-evidence', 'Read the SureEvidence guide'), ('/rfcs/NS-RFC-005', 'Read the specification'), ('/conformance', 'Verify sample digest in browser')),
+    'permitted-consent-envelopes-clearam': (('/protocols/clearam-consent', 'Read the ClearAm guide'), ('/rfcs/NS-RFC-006', 'Read the specification'), ('/conformance', 'Verify consent sample in browser')),
+    'offline-store-and-forward-sync-kioskbase': (('/protocols/kioskbase-registries', 'Read the KioskBase guide'), ('/rfcs/NS-RFC-004', 'Read the specification'), ('/conformance', 'Verify offline digest in browser')),
+    'submitting-new-industry-workflow-rfcs': (('/governance#contribute', 'Prepare a contribution'),),
 }
 
 
 def review_footer(wordmark, notice, attribution):
     groups = (
         ('Explore', (('/sectors', 'Industries'), ('/protocols', 'Protocol guides'),
-                     ('/rfcs', 'Specifications'), ('/atlas', 'Atlas'))),
+                     ('/rfcs', 'Specifications'), ('/conformance', 'Conformance check'), ('/atlas', 'Atlas'))),
         ('Project', (('/governance#charter', 'Charter'), ('/governance#working-groups', 'Working Groups'),
                      ('https://creativecommons.org/publicdomain/zero/1.0/', 'Open licence'))),
-        ('Developer resources', ((GITHUB_ORG, 'NigeriaStack on GitHub'), (SPECIFICATION_REPO, 'Specification source'),
-                                 (API_PORTAL, 'API.net.ng (planned portal)'))),
+        ('Developer resources', ((GITHUB_ORG, 'NigeriaStack on GitHub'), (SPECIFICATION_REPO, 'Specification source'))),
     )
     navigation = ''.join(f'<nav aria-label="{label}"><p class="footer-label">{label}</p>{links(items)}</nav>'
                          for label, items in groups)
@@ -462,19 +485,7 @@ def rfc_reader(route, archive, model):
     identifier = route.rsplit('/', 1)[1]
     record = model.rfcs.get(identifier)
     if record is None:
-        title = f'{identifier} archive profile'
-        lead = RFC_STATUS_COPY['extended_scope']
-        sections = [
-            ('1-governance-metadata', 'Source identifier', f'<p><code>{identifier}</code></p>'
-             + f'<p>{link("/governance#working-groups", "Find a Working Group")}</p>'),
-            ('2-normative-requirements', 'Find a current specification',
-             paragraph('Use the current specification registry to look up requirements and their sources.')
-             + links([('/rfcs?track=Core', 'Browse core specifications'), ('/conformance', 'See what the browser can check')])),
-        ]
-        return title, lead, child_sections(archive, sections), {'id': identifier, 'kind': 'specifications', 'status': 'Unverified', 'track': 'Extended',
-            'meta': {'title': f'{identifier} archive profile | NigeriaStack',
-                     'description': f'Read the preserved {identifier} profile and see which approval and Working Group details require verification.'},
-        }
+        raise ValueError(f'Bloated extended stub {identifier} must not be rendered in v2.7 clean build.')
     title = record['title']
     group = record['group']
     contribution = '/governance?' + urlencode({'group': group, 'task': 'erratum', 'rfc': identifier, 'revision': record['blob']}) + '#contribute'
@@ -486,7 +497,7 @@ def rfc_reader(route, archive, model):
                 + f'<p><code>{record["blob"]}</code></p></details>')
     requirements = ('<details class="reference technical-requirements"><summary>Read technical requirements</summary>'
                     + reader_requirements(record) + '</details>')
-    check = paragraph(CHECK_COPY['reference_only'])
+    check = paragraph(CHECK_COPY['scope']) + f'<p>{link("/conformance", "Run local browser conformance check", " class=\"cta-primary\"")}</p>'
     source = links([(record['url'], 'Read the source specification'), (contribution, 'Prepare a correction for this revision')])
     groups = archive_sections(archive)
     labels = ('Status and Working Group', 'Requirements', 'Verification scope', 'Source and corrections')
@@ -507,9 +518,22 @@ def guide_record(route, archive, model):
     topic, primary, related = GUIDES[route][1:4]
     sections = [('1-exchange-overview', topic, paragraph(GUIDES[route][4])),
                 ('2-protocol-workflow', 'Applicable specifications', record_links(model, (primary, *related))),
-                ('3-normative-specification', 'Verification and source', paragraph(CHECK_COPY['reference_only'])
-                 + f'<p>{link(model.rfcs[primary]["url"], "Read the source")}</p>')]
+                ('3-normative-specification', 'Verification and source',
+                 paragraph(CHECK_COPY['scope'])
+                 + links([('/conformance', 'Verify sample payload in browser'), (model.rfcs[primary]['url'], 'Read the source specification')]))]
     return copy['h1'], copy['lead'], child_sections(archive, sections), {'kind': 'guides', 'topics': [topic]}
+
+
+MECH_LABELS = {
+    'MECH-01': 'Access to source records',
+    'MECH-02': 'Service coverage',
+    'MECH-03': 'Meaning of shared data',
+    'MECH-04': 'Transaction continuity',
+    'MECH-05': 'Trust in records',
+    'MECH-06': 'Offline continuity',
+    'MECH-07': 'Commercial and procurement barriers',
+    'MECH-08': 'Implementation resources',
+}
 
 
 def industry_record(route, archive, model):
@@ -518,19 +542,34 @@ def industry_record(route, archive, model):
     category = model.sector_by_industry[identifier]
     proposals = tuple(key for key in record['nigeriaStackIntervention']['rfcs'] if key in model.rfcs)
     provenance = record['assessmentProvenance']
+    stewards = ', '.join(record.get('statutoryStewards', []))
+    supply = ', '.join(record.get('documentedDomesticSupply', []))
+    official_links = [(s['url'], f'{s["publisher"]} — {s["title"]}') for s in record.get('officialStackLinks', [])]
+    gap_names = [MECH_LABELS.get(m, m) for m in record.get('residualGapMechanisms', [])]
+    primary_gap = gap_names[0] if gap_names else 'Unassigned'
+    flow_steps = ''.join(f'<li>{escape(step)}</li>' for step in record.get('userFlowSteps', []))
     sections = [
-        ('1-existing-nigerian-services', 'Industry evidence', paragraph('NigeriaStack has yet to assess current services and coverage in this industry.')),
-        ('2-cross-provider-interoperability', 'Workflows to assess',
-         paragraph('No integration gap has been assigned to this industry. If you share a source, describe where the workflow breaks and who it affects.')),
-        ('3-relevant-open-specifications', 'Proposed specifications', record_links(model, proposals)),
-        ('4-industry-evidence-ledger', 'Sources and corrections',
-         paragraph(f'Industry ledger reviewed {provenance["reviewedOn"]}.')
-         + links([(LEDGER_SOURCE, 'Read the industry ledger'), ('/governance#contribute', 'Share a source or prepare a correction')])),
+        ('1-existing-nigerian-services', 'Statutory stewards & verified Nigerian systems',
+         paragraph(f'Statutory stewards: {stewards}.')
+         + paragraph(f'Documented domestic platforms & market context: {supply}.')
+         + (links(official_links) if official_links else '')),
+        ('2-cross-provider-interoperability', 'User needs, pain points & failure mode',
+         paragraph(f'Target stakeholders: {record.get("targetPersonas", "")}.')
+         + paragraph(f'Core user need: {record.get("userNeedSummary", "")}')
+         + paragraph(f'Documented failure mode: {record["concreteFailureMode"]}')
+         + paragraph(f'Interoperability bottlenecks: {", ".join(gap_names)}.')),
+        ('3-relevant-open-specifications', 'Integration userflow & specifications',
+         (f'<ul class="flow-steps">{flow_steps}</ul>' if flow_steps else '')
+         + record_links(model, proposals)
+         + f'<p>{link("/conformance", "Run browser conformance check", " class=\"cta-primary\"")}</p>'),
+        ('4-industry-evidence-ledger', 'Evidence baseline & corrections',
+         paragraph(f'Corroborated regulatory baseline reviewed {provenance["reviewedOn"]}. {provenance["limitation"]}')
+         + links([(LEDGER_SOURCE, 'Read the industry ledger'), ('/governance#contribute', 'Share a source or submit a sector correction')])),
     ]
-    return record['name'], f'{category}. The specifications below are research proposals for this industry.', child_sections(archive, sections), {
-        'kind': 'industries', 'id': identifier, 'sector': category, 'gap': 'Unassigned', 'maturity': 'Research proposal', 'status': 'Not yet assessed',
-        'aliases': [model.rfcs[rfc]['title'] for rfc in proposals],
-        'meta': {'description': f'Find proposed NigeriaStack specifications for {record["name"]} and see the current industry assessment.'},
+    return record['name'], f'{category}. {record.get("userNeedSummary", "")}', child_sections(archive, sections), {
+        'kind': 'industries', 'id': identifier, 'sector': category, 'gap': primary_gap, 'maturity': 'Corroborated baseline', 'status': 'Corroborated baseline',
+        'aliases': [model.rfcs[rfc]['title'] for rfc in proposals] + record.get('statutoryStewards', []) + record.get('documentedDomesticSupply', []),
+        'meta': {'description': f'{record["name"]} interoperability baseline, Nigerian statutory stewards, concrete pain points, and integration userflow.'},
     }
 
 

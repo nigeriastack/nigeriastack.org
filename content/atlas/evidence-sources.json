@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewDate": "2026-11-17",
+  "reviewDate": "2026-12-02",
   "sources": {
     "NBS-GHSP-W5-LGA": {
       "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/82/variable/F93/V3866?name=lga",
@@ -47,6 +47,294 @@
       "sourceType": "PRIMARY_PORTAL_SEARCH_EXCERPT",
       "supports": "Search excerpt describes online applications, payment and tracking for specified land services.",
       "limitations": "Direct fetch returned 404. No transaction completed or operator verification obtained. Excerpt does not establish production operation, statewide coverage, open interfaces, interoperability or readiness."
+    },
+    "CBN-OPEN-BANKING-2023": {
+      "url": "https://www.cbn.gov.ng/Out/2023/CCD/Operational%20Guidelines%20for%20Open%20Banking%20in%20Nigeria.pdf",
+      "publisher": "Central Bank of Nigeria (CBN)",
+      "title": "Operational Guidelines for Open Banking in Nigeria",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_REGULATORY_DIRECTIVE",
+      "supports": "Open Banking Registry (OBR), API Provider/Consumer tiers, customer consent governance, and incident SLAs.",
+      "limitations": "Regulatory directive; individual institution API conformance requires live operator testing."
+    },
+    "CBN-PAYMENTS-SUPERVISION": {
+      "url": "https://www.cbn.gov.ng/PaymentsSystem/",
+      "publisher": "Central Bank of Nigeria (CBN)",
+      "title": "Payments System Supervision — BVN, NUBAN, Card & Electronic Channels",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "CBN oversight of NUBAN, BVN, agent banking, PTSPs, and electronic payment channels.",
+      "limitations": "Regulatory overview; does not certify private switch uptime or timeout reconciliation."
+    },
+    "NIBSS-NPS-NIP": {
+      "url": "https://nibss-plc.com.ng/national-payment-stack/",
+      "publisher": "Nigeria Inter-Bank Settlement System Plc (NIBSS)",
+      "title": "National Payment Stack (NPS), NIBSS Instant Payment (NIP), NQR & BVN",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_INFRASTRUCTURE_PORTAL",
+      "supports": "Existence and scope of Nigeria's inter-bank instant transfer rails (NIP), National Payment Stack (NPS), NQR, and BVN.",
+      "limitations": "Operator documentation; bilateral settlement error handling across third-party apps varies by integrator."
+    },
+    "NAICOM-PORTAL": {
+      "url": "https://naicom.gov.ng/",
+      "publisher": "National Insurance Commission (NAICOM)",
+      "title": "NAICOM Regulatory Mandate & Insurance Sector Supervision",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Statutory regulation of Nigerian insurers and market integrity oversight.",
+      "limitations": "Agency portal; claims-exchange interoperability across hospitals and police extracts remains fragmented."
+    },
+    "SEC-NIGERIA-HUB": {
+      "url": "https://sec.gov.ng/operators-portal/",
+      "publisher": "Securities and Exchange Commission (SEC) Nigeria",
+      "title": "SEC Capital Market Operators Portal & Multi-Agency Regulatory Hub",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Statutory licensing and compliance oversight for Nigerian capital market operators and securities registries.",
+      "limitations": "Portal covers registered capital market operators; unlisted MSME debt and municipal lien verification lack unified open schemas."
+    },
+    "NRS-EINVOICE-MBS": {
+      "url": "https://einvoice.nrs.gov.ng/",
+      "publisher": "Nigeria Revenue Service (NRS)",
+      "title": "NRS Merchant Buyer Solution (MBS) e-Invoicing System",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Federal fiscalization, encrypted invoice exchange, QR invoice validation, and Peppol-aligned cross-border e-invoicing.",
+      "limitations": "Federal e-invoicing infrastructure; harmonization with 36 State IRS portals and zero-escrow public registry fees remains an open interoperability need."
+    },
+    "FRC-NIGERIA": {
+      "url": "https://frcnigeria.gov.ng/",
+      "publisher": "Financial Reporting Council of Nigeria (FRC)",
+      "title": "Financial Reporting Standards, IFRS S1/S2 Guidance & Corporate Governance",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "National accounting, sustainability disclosure (IFRS S1/S2), and corporate reporting standards.",
+      "limitations": "Standard-setting portal; SME ERP tax-code and e-invoice reconciliation mappings remain vendor-fragmented."
+    },
+    "NIMC-NINAUTH-VNIN": {
+      "url": "https://ninauth.nimc.gov.ng/",
+      "publisher": "National Identity Management Commission (NIMC)",
+      "title": "NINAuth Official Digital ID Authentication & Virtual NIN Tokenization",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Official NIN verification, merchant-specific expiring Virtual NIN tokens (72-hour validity), USSD *346# tokenization, and QR identity checks.",
+      "limitations": "Covers national identity verification; does not replace statutory professional roll checks (NBA, MDCN, COREN) or cross-agency NDPA consent receipts."
+    },
+    "CAC-ICRP-BOR": {
+      "url": "https://icrp.cac.gov.ng/",
+      "publisher": "Corporate Affairs Commission (CAC)",
+      "title": "CAC Official Company Registration Portal (iCRP) & Beneficial Ownership Register (BOR)",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "National corporate registration, public company search, and Beneficial Ownership Register under CAMA 2020.",
+      "limitations": "Web registry surface; cryptographic machine-verifiable corporate credentials for automated KYB/lending workflows remain limited."
+    },
+    "PENCOM-PENCAP": {
+      "url": "https://www.pencom.gov.ng/",
+      "publisher": "National Pension Commission (PenCom)",
+      "title": "PenCom Regulatory Framework & PENCAP Portal",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Statutory regulation of Nigeria's Contributory Pension Scheme (CPS) and Retirement Savings Accounts (RSAs).",
+      "limitations": "Covers pensions; employers still reconcile PAYE, ITF, NSITF, and NHF deductions across separate federal and 36-state portals."
+    },
+    "NIPOST-PORTAL": {
+      "url": "https://ipms.nipost.gov.ng/nipost/default.aspx",
+      "publisher": "Nigerian Postal Service (NIPOST)",
+      "title": "NIPOST Postal Operations & Addressing Services",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "National postal infrastructure, EMS tracking, and postcode administration.",
+      "limitations": "Does not provide unified offline rural waybill provenance or standardized interstate courier handoff schemas."
+    },
+    "NSW-BODOGWU-TRADE": {
+      "url": "https://nsw.ng/project-background/",
+      "publisher": "National Single Window Secretariat (Federal Government of Nigeria)",
+      "title": "Nigeria National Single Window (NSW) & Customs Trade Facilitation Modernization",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Federal mandate to eliminate duplicate trade documentation, revenue leakages, and cross-agency interoperability barriers alongside NCS B'Odogwu.",
+      "limitations": "Phased rollout across ports and agencies; full machine-readable manifest interoperability across customs, SON, NAFDAC, and terminal operators is ongoing."
+    },
+    "FCCPC-PORTAL": {
+      "url": "https://fccpc.gov.ng/",
+      "publisher": "Federal Competition and Consumer Protection Commission (FCCPC)",
+      "title": "FCCPC Competition & Consumer Protection Enforcement Mandate",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Statutory competition oversight and consumer protection enforcement across digital commerce, food, aviation, and retail markets.",
+      "limitations": "Regulatory enforcement body; does not operate an open federated product/catalogue exchange network."
+    },
+    "NERC-PORTAL": {
+      "url": "https://nerc.gov.ng/need-help/services/how-to-file-a-complaint/",
+      "publisher": "Nigerian Electricity Regulatory Commission (NERC)",
+      "title": "NERC Customer Service, Metering & DisCo Redress Regulations",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Statutory metering, connection/disconnection, cash collection, and customer redress rules across Nigerian electricity distribution companies.",
+      "limitations": "Regulatory framework; open cryptographic feeder/smart-meter telemetry exchange across DisCos and mini-grids is not yet standardized."
+    },
+    "FRSC-NVIS-VERIFY": {
+      "url": "https://ndlverification.frsc.gov.ng/verify",
+      "publisher": "Federal Road Safety Corps (FRSC)",
+      "title": "FRSC Driver's Licence Verification Portal & National Vehicle Identification System (NVIS)",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Official online driver's licence RID# verification and centralized NVIS vehicle registration.",
+      "limitations": "Requires online lookup; offline checkpoint verification of interstate manifests and commercial roadworthiness certificates remains a gap."
+    },
+    "LAMATA-COWRY": {
+      "url": "https://www.lamata-ng.com/electronic-fare-payment-system/",
+      "publisher": "Lagos Metropolitan Area Transport Authority (LAMATA)",
+      "title": "LAMATA Electronic Fare Payment System (Cowry Card)",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Contactless Cowry Card fare collection across Lagos BRT, rail, and ferry corridors.",
+      "limitations": "State-scoped closed-loop scheme; nationwide multi-modal interoperability with NRC rail and other state transit systems is not yet unified."
+    },
+    "FMAFS-AGRICULTURE": {
+      "url": "https://agriculture.gov.ng/",
+      "publisher": "Federal Ministry of Agriculture and Food Security (FMAFS)",
+      "title": "FMAFS National Cooperative Identity Reform (RH-CRRP 2030) & Seed Sector Roadmap",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Federal cooperative digitalization, smallholder identity reform, seed traceability, and agricultural output reporting.",
+      "limitations": "Policy and national programmes; interoperable offline farm-boundary polygons and cryptographically verifiable warehouse receipts remain a cross-bank gap."
+    },
+    "SON-STANDARDS": {
+      "url": "https://son.gov.ng/about-son/",
+      "publisher": "Standards Organisation of Nigeria (SON)",
+      "title": "SON Statutory Mandate — Nigerian Industrial Standards (NIS) & Product Certification",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "National industrial standards setting, metrology, and industrial product certification under the SON Act.",
+      "limitations": "Standards body; real-time tamper-evident factory quality and environmental telemetry exchange across buyers and regulators is not yet standardized."
+    },
+    "NIMET-CLIMATE": {
+      "url": "https://nimet.gov.ng/datarequest",
+      "publisher": "Nigerian Meteorological Agency (NiMet)",
+      "title": "NiMet Meteorological Data Request, Weather Center & State of the Climate Reports",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Statutory weather, climate, aviation SIGMET, and seasonal forecasting mandate under the NiMet Act 2003.",
+      "limitations": "Data dissemination relies heavily on manual requests and static reports rather than open machine-readable geo-alert APIs for parametric insurance and flood early warning."
+    },
+    "FMOH-NDHI-2025": {
+      "url": "https://health.gov.ng/fg-rallies-stakeholders-to-build-national-digital-health-backbone/",
+      "publisher": "Federal Ministry of Health and Social Welfare (FMOHSW)",
+      "title": "Nigeria Digital in Health Initiative (NDHI) — National Digital Health Architecture",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_STATEMENT",
+      "supports": "Federal initiative endorsed by the National Council on Health to unify DHIS2, SORMAS, NHIA systems, LMIS, and hospital EMRs into an interoperable National Health Information Exchange.",
+      "limitations": "Active multi-year rollout targeting 2027; patient-controlled NDPA consent and HL7 FHIR cross-facility referral exchange remain under active implementation."
+    },
+    "NHIA-PORTAL": {
+      "url": "https://www.nhia.gov.ng/",
+      "publisher": "National Health Insurance Authority (NHIA)",
+      "title": "NHIA Act 2022 & National Health Financing Observatory (NHFO)",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Statutory universal health coverage mandate and health financing transparency.",
+      "limitations": "Insurance oversight portal; real-time clinical claim verification across private HMOs and public clinics requires standardized FHIR/consent exchange."
+    },
+    "NAFDAC-GREENBOOK": {
+      "url": "https://greenbook.nafdac.gov.ng/",
+      "publisher": "National Agency for Food and Drug Administration and Control (NAFDAC)",
+      "title": "NAFDAC Registered Product Database (Greenbook), Services Portal & Med Safety App",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Official verification database for registered drugs, foods, vaccines, and medical devices plus pharmacovigilance reporting.",
+      "limitations": "Product registry; end-to-end e-prescription verification and hyperlocal food-hygiene compliance signals across delivery apps remain disconnected."
+    },
+    "JAMB-NIPEDS-NUC": {
+      "url": "https://nipeds.jamb.gov.ng/",
+      "publisher": "Joint Admissions and Matriculation Board (JAMB) & National Universities Commission (NUC)",
+      "title": "Nigeria Integrated Post-Secondary Education Data System (NIPEDS) & NUC Regulatory Framework",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Centralized examination result bank and post-secondary admissions data governance alongside NUC university oversight.",
+      "limitations": "Covers admissions/exam banks; instant cryptographic W3C Verifiable Credentials for university transcripts and degree verification by employers remain unstandardized."
+    },
+    "NJC-NCMS-EFILING": {
+      "url": "https://efiling.courts.gov.ng/",
+      "publisher": "National Judicial Council (NJC)",
+      "title": "Nigeria Case Management System (NCMS) e-Filing Portal",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Official NJC judicial electronic filing infrastructure under Section 153 of the 1999 Constitution.",
+      "limitations": "Deployment across superior/federal courts does not cover offline state magistracies and customary courts, nor standardize Evidence Act s. 84 cryptographic provenance envelopes."
+    },
+    "NCAA-AVIATION": {
+      "url": "https://ncaa.gov.ng/about/industry-overview/",
+      "publisher": "Nigeria Civil Aviation Authority (NCAA)",
+      "title": "NCAA Aviation Safety & Economic Regulation Overview",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Statutory regulation of Nigerian airports, commercial air operators, and air-freight handling.",
+      "limitations": "Aviation regulatory overview; hospitality guest KYC privacy minimization and multi-party domestic tourism settlement lack open consent/commerce protocols."
+    },
+    "NCC-TELECOM-CSIRT": {
+      "url": "https://csirt.ncc.gov.ng/index.php/resources/security-advisories",
+      "publisher": "Nigerian Communications Commission (NCC) & NCC-CSIRT",
+      "title": "NCC Telecom Regulation, Device Checker (*315#) & CSIRT Incident Reporting Advisories",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Statutory telecom oversight, 4-hour operator cyber incident reporting, phishing domain warnings, and official device verification channels.",
+      "limitations": "Regulatory advisories; unified carrier-level anti-fraud APIs (SIM-swap velocity, silent number verification) across all 4 Nigerian MNOs remain unstandardized."
+    },
+    "NDPC-GAID-2025": {
+      "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf",
+      "publisher": "Nigeria Data Protection Commission (NDPC)",
+      "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_REGULATORY_DIRECTIVE",
+      "supports": "Binding statutory procedures for data controller registration, privacy notices, cross-border transfers, automated decision safeguards (s. 37), and breach reporting.",
+      "limitations": "Legal directive; machine-readable cross-institution consent tokens and privacy-preserving fraud-signal exchange require shared technical specifications."
+    },
+    "NITDA-NAIS-2025": {
+      "url": "https://ncair.nitda.gov.ng/wp-content/uploads/2025/09/National-Artificial-Intelligence-Strategy-19092025.pdf",
+      "publisher": "National Information Technology Development Agency (NITDA) & NCAIR",
+      "title": "Nigeria National Artificial Intelligence Strategy (NAIS) 2025",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_POLICY_PUBLICATION",
+      "supports": "Federal framework for sovereign AI compute, Nigerian indigenous language datasets, responsible AI governance, and DPI alignment.",
+      "limitations": "National strategy; deterministic legal/judicial glossaries and human-in-the-loop agent delegation protocols require formal technical standards."
+    },
+    "OSGOF-SURVEY": {
+      "url": "https://osgof.gov.ng/mission-vision/",
+      "publisher": "Office of the Surveyor General of the Federation (OSGOF)",
+      "title": "OSGOF Statutory Surveying, Mapping & Cadastral Mandate",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Federal apex authority for geodetic control, national mapping, boundary demarcation, and cadastral survey support.",
+      "limitations": "Apex mapping mandate; offline-verifiable parcel and street-address synchronization with 36 State GIS bureaus and 774 LGAs remains incomplete."
+    },
+    "NBS-OFFICIAL-STATS": {
+      "url": "https://www.nigerianstat.gov.ng/",
+      "publisher": "National Bureau of Statistics (NBS)",
+      "title": "NBS Official Economic Statistics, Code of Practice & e-Library",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_PORTAL",
+      "supports": "Authoritative national statistical releases (GDP, GHS Panel, Agricultural Sample Census) and official statistics code of practice.",
+      "limitations": "Statistical publications; Nigerian statutes, gazettes, and regulatory circulars across assemblies still circulate primarily as unindexed PDFs without point-in-time ASTs."
+    },
+    "FMCIDE-AI-DPI": {
+      "url": "https://fmcide.gov.ng/nigeria-launches-ai-scaling-hub-in-collaboration-with-gates-foundation-to-accelerate-impact-in-health-education-and-agriculture/",
+      "publisher": "Federal Ministry of Communications, Innovation & Digital Economy (FMCIDE)",
+      "title": "FMCIDE Digital Economy, AI Scaling Hub & National DPI Initiatives",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_OFFICIAL_STATEMENT",
+      "supports": "Federal policy leadership for responsible AI scaling in health, education, agriculture, and cross-sector digital public infrastructure.",
+      "limitations": "Ministerial policy programme; open conformance testbeds and chaos-resilience suites for private developers remain an ecosystem gap."
+    },
+    "UNODC-NIGERIA-CYBER-2025": {
+      "url": "https://www.unodc.org/conig/uploads/documents/Cybercrime_Assessment_in_Nigeria_WEB.pdf",
+      "publisher": "UNODC Nigeria (citing NFIU Act 2018, Cybercrimes Amendment Act 2024, ONSA-NCCC)",
+      "title": "Cybercrime Assessment in Nigeria 2025 — Institutional Mapping (NFIU, ONSA-NCCC, NPF-NCCC)",
+      "retrievedOn": "2026-12-02",
+      "sourceType": "PRIMARY_INSTITUTIONAL_ASSESSMENT",
+      "supports": "Documents statutory mandates of NFIU (s. 3 suspicious transaction reporting), ONSA-NCCC, and Cybercrimes (Amendment) Act 2024, plus documented financial-sector fraud losses.",
+      "limitations": "Assessment report; cross-bank real-time mule-account signal exchange under NDPA 2023 privacy rules remains unstandardized."
     }
   }
 }

@@ -63,8 +63,10 @@ for (const path of sources.filter(p => p.startsWith('specs/rfcs/'))) {
 const industries = json(paths.industry).industries;
 for (const [index, row] of industries.entries()) {
   const pointer = `${paths.industry}#/industries/${index}`;
-  insert('industry_capability_ledger', { industry_id: row.industryId, macro_sector: row.macroSector ?? '', industry_name: row.name, civic_bottleneck_summary: row.concreteFailureMode, primary_gap_mechanisms_json: j(row.residualGapMechanisms), building_blocks_json: j(row.nigeriaStackIntervention.buildingBlocks), protocols_json: j(row.nigeriaStackIntervention.protocols ?? []), evidence_confidence: 'UNRESOLVED', documented_incumbents_json: j(row.documentedDomesticSupply), statutory_regulators_json: j(row.statutoryStewards) }, pointer);
-  fts('INDUSTRY', row.industryId, `/sectors/${slug(json(paths.routeGroups).groups.find(g=>g.industryIds.includes(row.industryId)).name)}/${row.industryId}`, row.name, `Source assertions; evidence unresolved. ${row.concreteFailureMode}`, row.statutoryStewards.join(' '), pointer);
+  const confidence = row.assessmentProvenance?.assessmentState === 'CORROBORATED_REGULATORY_BASELINE' ? 'CORROBORATED' : 'UNRESOLVED';
+  insert('industry_capability_ledger', { industry_id: row.industryId, macro_sector: row.macroSector ?? '', industry_name: row.name, civic_bottleneck_summary: row.concreteFailureMode, primary_gap_mechanisms_json: j(row.residualGapMechanisms), building_blocks_json: j(row.nigeriaStackIntervention.buildingBlocks), protocols_json: j(row.nigeriaStackIntervention.protocols ?? []), evidence_confidence: confidence, documented_incumbents_json: j(row.documentedDomesticSupply), statutory_regulators_json: j(row.statutoryStewards) }, pointer);
+  const ftsBody = [row.userNeedSummary ?? '', row.concreteFailureMode, row.documentedDomesticSupply.join(', '), (row.userFlowSteps ?? []).join(' ')].filter(Boolean).join(' ');
+  fts('INDUSTRY', row.industryId, `/sectors/${slug(json(paths.routeGroups).groups.find(g=>g.industryIds.includes(row.industryId)).name)}/${row.industryId}`, row.name, ftsBody, row.statutoryStewards.join(' '), pointer);
 }
 const registry = json(paths.lga);
 const atlas = json(paths.state);
@@ -111,8 +113,39 @@ for (const [index, row] of json(paths.rag).benchmarks.entries()) {
  const body=aliases.length?aliases.map(a=>a.leadAnswer).join(' '):overrides[row.benchmarkId]||row.leadAnswerUnder65Words;
  fts('RAG_BENCHMARK', row.benchmarkId, `${row.boundRoute}#${row.benchmarkId}`, row.h2Heading, body, row.primarySources.join(' '), `${paths.rag}#/benchmarks/${index}; reviewed copy overrides are separately hashed`);
 }
+const wgPortal = json('content/governance/working-groups-portal.json');
+for (const [index, wg] of wgPortal.workingGroups.entries()) {
+  insert('working_groups', {
+    wg_id: wg.wgId,
+    slug: wg.slug,
+    title: wg.title,
+    charter_remit: wg.charterRemit,
+    scope_examples: wg.scopeExamples,
+    owned_rfcs_json: j(wg.ownedRfcs),
+    charter_section_ref: wg.charterSectionRef,
+    meeting_cadence: wg.meetingCadence,
+    status: wg.status,
+    updated_at_utc: '2026-12-02T08:40:00Z',
+  }, `content/governance/working-groups-portal.json#/workingGroups/${index}`);
+}
+for (const [index, m] of wgPortal.baselineMinutes.entries()) {
+  const canonical = j(m);
+  insert('working_group_minutes', {
+    minute_id: m.minuteId,
+    wg_id: m.wgId,
+    session_date_utc: m.sessionDateUtc,
+    session_title: m.sessionTitle,
+    rfc_refs_json: j(m.rfcRefs),
+    attendance_summary: m.attendanceSummary,
+    decisions_json: j(m.decisions),
+    dissent_record: m.dissentRecord,
+    publication_status: m.publicationStatus,
+    sha256_digest: hash(canonical),
+    published_at_utc: m.sessionDateUtc,
+  }, `content/governance/working-groups-portal.json#/baselineMinutes/${index}`);
+}
 if (lgaCount !== 774 || industries.length !== 32 || modules.length !== 14) throw new Error('Canonical cardinality mismatch');
 lines.push('-- No daily_merkle_audit_roots inserted: no signed production audit evidence supplied.', 'COMMIT;', '');
 const output = lines.join('\n');
 for (const path of ['scripts/seed-d1-from-canonical-json.sql', 'apps/web/scripts/seed-d1-from-canonical-json.sql']) writeFileSync(resolve(root, path), output);
-console.log(j({ rfcs: 14, industries: industries.length, jurisdictions: 37, readinessCells: 296, lgas: lgaCount, modules: modules.length, faq: 15, benchmarks: 15, auditRootsInserted: 0, seedSha256: hash(output) }));
+console.log(j({ rfcs: 14, industries: industries.length, jurisdictions: 37, readinessCells: 296, lgas: lgaCount, modules: modules.length, workingGroups: wgPortal.workingGroups.length, baselineMinutes: wgPortal.baselineMinutes.length, faq: 15, benchmarks: 15, auditRootsInserted: 0, seedSha256: hash(output) }));

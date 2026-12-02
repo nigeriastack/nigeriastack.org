@@ -159,3 +159,20 @@ dd { margin: 0; color: var(--ns-text-secondary); }
 @media (max-width: 28rem) {
   .review .footer-inner { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* v2.7 Swiss-Blueprint Commons Bar, Dual-Audience CTAs & Flow Steps (W3C DTCG semantic tokens only) */
+.commons-bar { background: var(--ns-surface-terminal); color: var(--ns-text-on-terminal); border-block-end: var(--ns-primitive-border-accent) solid var(--ns-action-primary-bg); font-family: var(--ns-font-code); font-size: var(--review-fine-print); }
+.commons-bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ns-primitive-space-2) var(--ns-primitive-space-4); padding-block: var(--ns-primitive-space-2); }
+.commons-bar a { color: var(--ns-text-on-terminal); }
+.audience-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--ns-primitive-space-4); margin-block: 0 var(--ns-primitive-space-6); }
+.audience-card { background: var(--ns-surface-panel); border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline); border-block-start: var(--ns-primitive-border-structural) solid var(--ns-action-primary-bg); padding: var(--ns-primitive-space-4); }
+.audience-card .eyebrow { font-family: var(--ns-font-code); font-size: var(--review-fine-print); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ns-action-primary-bg); margin-block: 0 var(--ns-primitive-space-2); }
+.cta-group { display: flex; flex-wrap: wrap; gap: var(--ns-primitive-space-2); margin-block-start: var(--ns-primitive-space-3); }
+.cta-primary, .cta-secondary { display: inline-flex; align-items: center; min-block-size: var(--ns-touch-target-min); padding: var(--ns-primitive-space-2) var(--ns-primitive-space-3); border-radius: var(--ns-primitive-radius-technical); font-weight: 680; text-decoration: none; border: var(--ns-primitive-border-structural) solid var(--ns-action-primary-bg); }
+.cta-primary { background: var(--ns-action-primary-bg); color: var(--ns-text-on-primary); }
+.cta-primary:hover { background: var(--ns-action-primary-hover-bg); border-color: var(--ns-action-primary-hover-bg); color: var(--ns-text-on-primary); }
+.cta-secondary { background: var(--ns-surface-panel); color: var(--ns-action-primary-bg); }
+.cta-secondary:hover { background: var(--ns-surface-well); }
+.flow-steps { list-style: none; padding-inline-start: 0; margin-block: var(--ns-primitive-space-3); display: grid; gap: var(--ns-primitive-space-2); }
+.flow-steps li { background: var(--ns-surface-panel); border-inline-start: var(--ns-primitive-border-structural) solid var(--ns-action-primary-bg); padding: var(--ns-primitive-space-2) var(--ns-primitive-space-3); }
+

@@ -340,6 +340,7 @@ def render_page(page, review=None):
 </head>
 <body{layout}>
 <a class="skip" href="#page-content">Skip to content</a>
+{('<div class="commons-bar" role="note" aria-label="Commons status"><div class="frame commons-bar-inner"><span>OPEN STANDARDS COMMONS · CC0-1.0 PUBLIC DOMAIN · INDEPENDENT OF GOVERNMENT AGENCIES &amp; COMMERCIAL VENDORS</span><span><a href="/governance#charter">Governance Charter</a> · <a href="https://github.com/nigeriastack">GitHub Source</a></span></div></div>' if review else '')}
 <header class="site-header">
   <div class="frame header-inner">
     {wordmark}
@@ -380,6 +381,9 @@ def audit_links(results):
     return internal, invalid
 
 
+EXTENDED_BLOAT_RFC = re.compile(r"^/rfcs/NS-RFC-0(?:1[5-9]|[2-7][0-9]|80)$")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -392,11 +396,18 @@ def main():
     require(sha256(arguments.archive.read_bytes()).hexdigest() == ARCHIVE_DIGEST,
             "The source ZIP differs from the audited v2.5 archive")
     index = json.loads(arguments.index.read_text())
+    excluded_extended = []
     with ZipFile(arguments.archive) as archive:
         require(archive.testzip() is None, "Source ZIP failed its CRC check")
         corrections, excluded = check_manifest(archive, index)
-        pages = [read_page(archive, row) for row in index["pages"]]
-    review = ReviewData(index["pages"]) if arguments.review else None
+        selected_rows = []
+        for row in index["pages"]:
+            if arguments.review and EXTENDED_BLOAT_RFC.fullmatch(row["route"]):
+                excluded_extended.append(row["route"])
+                continue
+            selected_rows.append(row)
+        pages = [read_page(archive, row) for row in selected_rows]
+    review = ReviewData(selected_rows) if arguments.review else None
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(partial(render_page, review=review), pages))
     internal, invalid = audit_links(results)
@@ -444,6 +455,8 @@ def main():
         "sourceManifestRows": 960,
         "distinctManifestUrls": 959,
         "standalonePages": len(results),
+        "excludedExtendedBloatCount": len(excluded_extended),
+        "excludedExtendedBloatRoutes": excluded_extended,
         "governanceAnchors": corrections,
         "linkedHeadingIds": SOURCE_FRAGMENTS,
         "excludedDuplicateBindings": excluded,

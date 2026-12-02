@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0.0",
+  "charterVersion": "2026.6-RATIFIED",
+  "charterUrl": "https://github.com/nigeriastack/nigeriastack.org/blob/main/docs/governance/NIGERIA_STACK_INSTITUTIONAL_CHARTER.md",
+  "stewardshipNotice": "Autonomous Working Group governance portal for NigeriaStack (nigeriastack.org) attributed to Digital Economic Development Initiative | DIGITECO (digiteco.org). Public submissions use HTTP POST with mandatory conflict-of-interest disclosure and zero query-string draft leakage.",
+  "workingGroups": [
+    {
+      "wgId": "WG-01",
+      "slug": "wg-01",
+      "title": "Architecture and Reliable Data Exchange",
+      "charterRemit": "Governs the 5-Layer Vendor-Neutral Hourglass, asynchronous signed message transport, and deterministic UNKNOWN_TIMEOUT safe-retry state machines.",
+      "scopeExamples": "Signed async envelopes, interrupted network exchanges, idempotent reference locking, and zero-lock-in layer boundaries.",
+      "ownedRfcs": ["NS-RFC-001", "NS-RFC-002", "NS-RFC-003"],
+      "charterSectionRef": "#5-multi-stakeholder-governance--the-6-standards-working-groups",
+      "meetingCadence": "Bi-weekly open technical session (public minutes published with SHA-256 digest)",
+      "status": "ACTIVE_PUBLIC_INTAKE"
+    },
+    {
+      "wgId": "WG-02",
+      "slug": "wg-02",
+      "title": "Digital Evidence and Legal Records",
+      "charterRemit": "Governs cryptographic provenance envelopes aligned with Evidence Act 2011 s. 84, key discovery, and bi-temporal multilingual Nigerian legal ASTs.",
+      "scopeExamples": "Court orders, land-search certificates, academic credentials, PKI signing keys, and statutory text versioning.",
+      "ownedRfcs": ["NS-RFC-005", "NS-RFC-013"],
+      "charterSectionRef": "#5-multi-stakeholder-governance--the-6-standards-working-groups",
+      "meetingCadence": "Bi-weekly legal-technical review session (public minutes published with SHA-256 digest)",
+      "status": "ACTIVE_PUBLIC_INTAKE"
+    },
+    {
+      "wgId": "WG-03",
+      "slug": "wg-03",
+      "title": "Consent, Privacy and Public Revenue",
+      "charterRemit": "Governs NDPA 2023 and NDPC GAID 2025 revocable consent envelopes and zero-escrow direct treasury pass-through routing (SC/CV/343/2024).",
+      "scopeExamples": "Purpose-bound consent tokens, instant revocation callbacks, NRS e-invoicing alignment, and zero-escrow statutory revenue splits.",
+      "ownedRfcs": ["NS-RFC-006", "NS-RFC-009", "NS-RFC-014"],
+      "charterSectionRef": "#5-multi-stakeholder-governance--the-6-standards-working-groups",
+      "meetingCadence": "Bi-weekly privacy & fiscal standards session (joint review on NS-RFC-014)",
+      "status": "ACTIVE_PUBLIC_INTAKE"
+    },
+    {
+      "wgId": "WG-04",
+      "slug": "wg-04",
+      "title": "Commerce, Logistics and Agriculture",
+      "charterRemit": "Governs open decentralized commerce catalogues, customs/port single-window manifests, and verifiable farm-boundary polygons and warehouse receipts.",
+      "scopeExamples": "Federated MSME retail catalogues, NCS B'Odogwu/NSW trade manifests, transit ticketing, and smallholder warehouse receipts.",
+      "ownedRfcs": ["NS-RFC-007", "NS-RFC-010", "NS-RFC-012"],
+      "charterSectionRef": "#5-multi-stakeholder-governance--the-6-standards-working-groups",
+      "meetingCadence": "Bi-weekly trade & sectoral commerce session",
+      "status": "ACTIVE_PUBLIC_INTAKE"
+    },
+    {
+      "wgId": "WG-05",
+      "slug": "wg-05",
+      "title": "Local Registries, Offline Services and Health",
+      "charterRemit": "Governs offline-first KioskBase CRDT synchronization, the 14 Fourth-Schedule LGA municipal modules across 774 councils, and NDHX FHIR health/education profiles.",
+      "scopeExamples": "2G/offline council registries, hybrid logical clock conflict merges, ward primary health referrals, and municipal revenue receipts.",
+      "ownedRfcs": ["NS-RFC-004", "NS-RFC-011", "NS-RFC-014"],
+      "charterSectionRef": "#5-multi-stakeholder-governance--the-6-standards-working-groups",
+      "meetingCadence": "Bi-weekly sub-national & offline resilience session",
+      "status": "ACTIVE_PUBLIC_INTAKE"
+    },
+    {
+      "wgId": "WG-06",
+      "slug": "wg-06",
+      "title": "Agent Delegation and Safety Checks",
+      "charterRemit": "Governs GivePower bounded AI agent delegation mandates, NDPA 2023 s. 37 human-approval gates, and interactive conformance testbed safety rules.",
+      "scopeExamples": "Capability-scoped agent tokens, prompt-injection boundaries, human-in-the-loop sign-off thresholds, and verifier test vectors.",
+      "ownedRfcs": ["NS-RFC-008"],
+      "charterSectionRef": "#5-multi-stakeholder-governance--the-6-standards-working-groups",
+      "meetingCadence": "Bi-weekly AI safety & conformance session",
+      "status": "ACTIVE_PUBLIC_INTAKE"
+    }
+  ],
+  "baselineMinutes": [
+    {
+      "minuteId": "MIN-WG01-2026-001",
+      "wgId": "WG-01",
+      "sessionDateUtc": "2026-12-02T08:00:00Z",
+      "sessionTitle": "Charter Baseline & Candidate Standard Scope Lock (NS-RFC-001..003)",
+      "rfcRefs": ["NS-RFC-001", "NS-RFC-002", "NS-RFC-003"],
+      "attendanceSummary": "Published institutional charter baseline record (open stakeholder quorum call active; no closed-door votes recorded).",
+      "decisions": [
+        "Locked NS-RFC-001, NS-RFC-002, and NS-RFC-003 as Candidate Standards bound to verified Git blob digests in rfc-sources.json.",
+        "Authorized removal of unverified extended stubs (NS-RFC-015..080) from publication surfaces."
+      ],
+      "dissentRecord": "None recorded at charter baseline.",
+      "publicationStatus": "PUBLISHED_CHARTER_BASELINE"
+    },
+    {
+      "minuteId": "MIN-WG02-2026-001",
+      "wgId": "WG-02",
+      "sessionDateUtc": "2026-12-02T08:00:00Z",
+      "sessionTitle": "Charter Baseline & Evidence Act s. 84 / Legal AST Remit (NS-RFC-005, NS-RFC-013)",
+      "rfcRefs": ["NS-RFC-005", "NS-RFC-013"],
+      "attendanceSummary": "Published institutional charter baseline record (open legal-technical reviewer call active).",
+      "decisions": [
+        "Confirmed SureEvidence (NS-RFC-005) technical verification scope distinct from judicial admissibility determinations.",
+        "Enforced mandatory human legal-semantic approval gate on all Hausa, Yorùbá, Igbo, and Pidgin statutory slots (NS-RFC-013)."
+      ],
+      "dissentRecord": "None recorded at charter baseline.",
+      "publicationStatus": "PUBLISHED_CHARTER_BASELINE"
+    },
+    {
+      "minuteId": "MIN-WG03-2026-001",
+      "wgId": "WG-03",
+      "sessionDateUtc": "2026-12-02T08:00:00Z",
+      "sessionTitle": "Charter Baseline — ClearAm Consent & Zero-Escrow Treasury Invariance (NS-RFC-006, 009, 014)",
+      "rfcRefs": ["NS-RFC-006", "NS-RFC-009", "NS-RFC-014"],
+      "attendanceSummary": "Published institutional charter baseline record (joint fiscal review with WG-05 active).",
+      "decisions": [
+        "Anchored ClearAm consent envelopes (NS-RFC-006) to NDPA 2023 and NDPC GAID 2025.",
+        "Maintained strict platform_escrow_amount_kobo == 0 OPA policy invariant across NS-RFC-009 and NS-RFC-014."
+      ],
+      "dissentRecord": "None recorded at charter baseline.",
+      "publicationStatus": "PUBLISHED_CHARTER_BASELINE"
+    },
+    {
+      "minuteId": "MIN-WG04-2026-001",
+      "wgId": "WG-04",
+      "sessionDateUtc": "2026-12-02T08:00:00Z",
+      "sessionTitle": "Charter Baseline — Open Commerce, Customs & AgriTrust Profiles (NS-RFC-007, 010, 012)",
+      "rfcRefs": ["NS-RFC-007", "NS-RFC-010", "NS-RFC-012"],
+      "attendanceSummary": "Published institutional charter baseline record (open trade/agritech implementer intake active).",
+      "decisions": [
+        "Aligned IND-09..11, IND-14, IND-15, and IND-18 sector profiles to verified Nigerian statutory sources (NSW/B'Odogwu, FMAFS, FCCPC, SON, NiMet)."
+      ],
+      "dissentRecord": "None recorded at charter baseline.",
+      "publicationStatus": "PUBLISHED_CHARTER_BASELINE"
+    },
+    {
+      "minuteId": "MIN-WG05-2026-001",
+      "wgId": "WG-05",
+      "sessionDateUtc": "2026-12-02T08:00:00Z",
+      "sessionTitle": "Charter Baseline — KioskBase Offline Sync, 14 LGA Modules & NDHX Health (NS-RFC-004, 011, 014)",
+      "rfcRefs": ["NS-RFC-004", "NS-RFC-011", "NS-RFC-014"],
+      "attendanceSummary": "Published institutional charter baseline record (open state/LGA and FMOH NDHI stakeholder call active).",
+      "decisions": [
+        "Maintained all 14 Fourth-Schedule municipal workflows (LGA-01..LGA-14) as open candidate specifications distinct from assessed live council deployments.",
+        "Aligned IND-19 and IND-20 sector baselines to FMOHSW NDHI, NHIA Act 2022, NAFDAC Greenbook, and JAMB NIPEDS."
+      ],
+      "dissentRecord": "None recorded at charter baseline.",
+      "publicationStatus": "PUBLISHED_CHARTER_BASELINE"
+    },
+    {
+      "minuteId": "MIN-WG06-2026-001",
+      "wgId": "WG-06",
+      "sessionDateUtc": "2026-12-02T08:00:00Z",
+      "sessionTitle": "Charter Baseline — GivePower Agent Delegation & Human Approval Gates (NS-RFC-008)",
+      "rfcRefs": ["NS-RFC-008"],
+      "attendanceSummary": "Published institutional charter baseline record (open AI safety & conformance intake active).",
+      "decisions": [
+        "Anchored GivePower human-approval rules (NS-RFC-008) to NITDA National AI Strategy 2025 and NDPA 2023 s. 37 automated-decision safeguards."
+      ],
+      "dissentRecord": "None recorded at charter baseline.",
+      "publicationStatus": "PUBLISHED_CHARTER_BASELINE"
+    }
+  ]
+}

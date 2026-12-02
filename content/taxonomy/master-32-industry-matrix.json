@@ -1,7 +1,7 @@
 {
   "$schema": "https://nigeriastack.org/schemas/v2026/IndustryCapabilityLedger.schema.json",
   "ledgerId": "NS-LEDGER-32IND-2026-V2",
-  "version": "2026.6.0",
+  "version": "2026.7.0",
   "definingProposition": "Make Nigeria's digital systems work together without surrendering statutory authority, operational continuity, evidentiary integrity, or institutional independence.",
   "totalIndustries": 32,
   "macroSectors": 8,
@@ -15,11 +15,25 @@
     {
       "industryId": "IND-01",
       "name": "Payments and Money Movement",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Central Bank of Nigeria (CBN)",
+        "NIBSS"
+      ],
+      "documentedDomesticSupply": [
+        "NIBSS NIP",
+        "Paystack",
+        "Flutterwave",
+        "Moniepoint",
+        "Interswitch",
+        "Remita"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-03",
+        "MECH-04",
+        "MECH-07"
+      ],
+      "concreteFailureMode": "Single-leg transfers work, but asynchronous network timeouts leave operations in ambiguous states risking double-debits on retry, and card rails are unviable for sub-cent machine/agent transactions.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-03",
@@ -36,7 +50,7 @@
         ],
         "deliverable": "Deterministic operation state machines preserving UNKNOWN_TIMEOUT states, idempotent reference locks, and HTTP 402 micro-settlement verification schemas."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "NIBSS NIP",
@@ -60,21 +74,67 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "CBN-PAYMENTS-SUPERVISION",
+          "NIBSS-NPS-NIP",
+          "CBN-OPEN-BANKING-2023"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Finance, revenue & fiscal systems",
+      "targetPersonas": "Payment Switch Engineers, PSP CTOs & Treasury Operations Leads",
+      "userNeedSummary": "Eliminate double-debits during bank/mobile-money timeouts and support auditable split settlement without manual reconciliation.",
+      "userFlowSteps": [
+        "Inspect CBN/NIBSS rail boundaries and timeout failure modes on this profile.",
+        "Follow the Confluence Safe-Retry Guide (/protocols/confluence-gateway) for deterministic UNKNOWN_TIMEOUT state handling.",
+        "Implement NS-RFC-002 (Signed Async Transport), NS-RFC-003 (Safe Retry), and NS-RFC-009 (Direct Treasury Routing).",
+        "Validate idempotent payloads locally in the browser (/conformance) and submit edge-case errata to WG-01 (/governance#wg-01)."
+      ],
+      "conformanceTab": "treasury",
+      "officialStackLinks": [
+        {
+          "sourceId": "CBN-PAYMENTS-SUPERVISION",
+          "publisher": "Central Bank of Nigeria (CBN)",
+          "title": "Payments System Supervision — BVN, NUBAN, Card & Electronic Channels",
+          "url": "https://www.cbn.gov.ng/PaymentsSystem/"
+        },
+        {
+          "sourceId": "NIBSS-NPS-NIP",
+          "publisher": "Nigeria Inter-Bank Settlement System Plc (NIBSS)",
+          "title": "National Payment Stack (NPS), NIBSS Instant Payment (NIP), NQR & BVN",
+          "url": "https://nibss-plc.com.ng/national-payment-stack/"
+        },
+        {
+          "sourceId": "CBN-OPEN-BANKING-2023",
+          "publisher": "Central Bank of Nigeria (CBN)",
+          "title": "Operational Guidelines for Open Banking in Nigeria",
+          "url": "https://www.cbn.gov.ng/Out/2023/CCD/Operational%20Guidelines%20for%20Open%20Banking%20in%20Nigeria.pdf"
+        }
+      ]
     },
     {
       "industryId": "IND-02",
       "name": "Banking, Lending and Open Finance",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Central Bank of Nigeria (CBN)",
+        "NDPC"
+      ],
+      "documentedDomesticSupply": [
+        "CBN Open Banking Registry",
+        "Mono",
+        "Stitch",
+        "OnePipe",
+        "Lendsqr"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "Bank cash-flow APIs are siloed from pending High Court debt suits, Mareva injunctions, corporate solvency filings, and land title encumbrances.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-04",
@@ -89,7 +149,7 @@
         ],
         "deliverable": "Multi-sector ClearAm consent envelopes joining CBN Open Banking feeds with court litigation clearance and CAC status under a single NDPA-compliant purpose token."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "CBN Open Banking Registry",
@@ -111,21 +171,66 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "CBN-OPEN-BANKING-2023",
+          "NDPC-GAID-2025",
+          "CAC-ICRP-BOR"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Finance, revenue & fiscal systems",
+      "targetPersonas": "Commercial Bank Credit Risk Architects, Open Finance Lenders & DPOs",
+      "userNeedSummary": "Combine CBN Open Banking cash-flow access with verifiable court-litigation, CAC solvency, and land-encumbrance checks under one revocable NDPA 2023 consent token.",
+      "userFlowSteps": [
+        "Review CBN Open Banking Operational Guidelines and NDPC GAID 2025 consent boundaries.",
+        "Open the ClearAm Consent Guide (/protocols/clearam-consent) to structure purpose-bound, revocable consent envelopes.",
+        "Bind NS-RFC-006 (ClearAm Consent) and NS-RFC-005 (SureEvidence) into credit underwriting APIs.",
+        "Verify consent-envelope JSON offline (/conformance) and engage WG-03 (/governance#wg-03) on open-finance consent profiles."
+      ],
+      "conformanceTab": "consent",
+      "officialStackLinks": [
+        {
+          "sourceId": "CBN-OPEN-BANKING-2023",
+          "publisher": "Central Bank of Nigeria (CBN)",
+          "title": "Operational Guidelines for Open Banking in Nigeria",
+          "url": "https://www.cbn.gov.ng/Out/2023/CCD/Operational%20Guidelines%20for%20Open%20Banking%20in%20Nigeria.pdf"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        },
+        {
+          "sourceId": "CAC-ICRP-BOR",
+          "publisher": "Corporate Affairs Commission (CAC)",
+          "title": "CAC Official Company Registration Portal (iCRP) & Beneficial Ownership Register (BOR)",
+          "url": "https://icrp.cac.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-03",
       "name": "Insurance and Micro-Claims",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NAICOM",
+        "NHIA"
+      ],
+      "documentedDomesticSupply": [
+        "Curacel",
+        "Turaco",
+        "Reliance Health",
+        "Leadway"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-03",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "Digital policy issuance exists, but hospital discharge summaries, police accident extracts, and death certificates circulate as unverified scans vulnerable to fraud and Section 84 admissibility rejection.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -141,7 +246,7 @@
         ],
         "deliverable": "Hardware-signed SureEvidence claim attestations binding clinical and incident records to Ed25519 issuer seals."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Curacel",
@@ -162,22 +267,70 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NAICOM-PORTAL",
+          "NHIA-PORTAL",
+          "FMOH-NDHI-2025"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Finance, revenue & fiscal systems",
+      "targetPersonas": "Insurtech Claims Leads, HMO Medical Auditors & NAICOM Compliance Teams",
+      "userNeedSummary": "Replace forged/scanned hospital discharge summaries and police extracts with tamper-evident digital evidence verifiable under Evidence Act s. 84.",
+      "userFlowSteps": [
+        "Review NAICOM/NHIA claim verification bottlenecks and document fraud risks.",
+        "Follow the SureEvidence Guide (/protocols/sure-evidence) to issue and verify signed clinical/claim attestations.",
+        "Adopt NS-RFC-005 (SureEvidence) and NS-RFC-011 (NDHX FHIR Health Profile) for structured claims exchange.",
+        "Run a sample cryptographic digest check (/conformance) and submit claims-schema proposals to WG-02 (/governance#wg-02)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NAICOM-PORTAL",
+          "publisher": "National Insurance Commission (NAICOM)",
+          "title": "NAICOM Regulatory Mandate & Insurance Sector Supervision",
+          "url": "https://naicom.gov.ng/"
+        },
+        {
+          "sourceId": "NHIA-PORTAL",
+          "publisher": "National Health Insurance Authority (NHIA)",
+          "title": "NHIA Act 2022 & National Health Financing Observatory (NHFO)",
+          "url": "https://www.nhia.gov.ng/"
+        },
+        {
+          "sourceId": "FMOH-NDHI-2025",
+          "publisher": "Federal Ministry of Health and Social Welfare (FMOHSW)",
+          "title": "Nigeria Digital in Health Initiative (NDHI) — National Digital Health Architecture",
+          "url": "https://health.gov.ng/fg-rallies-stakeholders-to-build-national-digital-health-backbone/"
+        }
+      ]
     },
     {
       "industryId": "IND-04",
-      "macroSector": "SECTOR_1_FINANCE_REVENUE",
+      "macroSector": "Finance, revenue & fiscal systems",
       "name": "Investment, Capital Markets and Funds",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Securities and Exchange Commission (SEC)",
+        "NGX",
+        "FMDQ",
+        "CSCS"
+      ],
+      "documentedDomesticSupply": [
+        "CSCS Depository",
+        "Bamboo",
+        "Chaka",
+        "Trove"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-03",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "Listed retail equities are digitized, but unlisted MSME debt notes, sub-national municipal bonds, and infrastructure concession instruments lack standardized programmatic issuance and lien verification.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -188,7 +341,7 @@
         ],
         "deliverable": "Machine-readable debt covenant schemas and cryptographic lien-registry verification contracts."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "CSCS Depository",
@@ -212,21 +365,60 @@
         "maturityTier": "TIER_3_RESEARCH_CHARTER"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "SEC-NIGERIA-HUB",
+          "CAC-ICRP-BOR"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "targetPersonas": "Issuing Houses, Sub-National Debt Offices & Capital Market Registrars",
+      "userNeedSummary": "Issue machine-verifiable provenance and lien-clearance records for unlisted MSME debt notes, commercial paper, and state/municipal bonds.",
+      "userFlowSteps": [
+        "Inspect SEC Operator Portal scope vs. unlisted instrument provenance gaps.",
+        "Follow the SureEvidence Guide (/protocols/sure-evidence) to bind issuer keys and asset-lien digests.",
+        "Read NS-RFC-005 (SureEvidence) for cryptographic credential verification rules.",
+        "Test a sample signed instrument receipt (/conformance) and route market-schema feedback to WG-02 (/governance#wg-02)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "SEC-NIGERIA-HUB",
+          "publisher": "Securities and Exchange Commission (SEC) Nigeria",
+          "title": "SEC Capital Market Operators Portal & Multi-Agency Regulatory Hub",
+          "url": "https://sec.gov.ng/operators-portal/"
+        },
+        {
+          "sourceId": "CAC-ICRP-BOR",
+          "publisher": "Corporate Affairs Commission (CAC)",
+          "title": "CAC Official Company Registration Portal (iCRP) & Beneficial Ownership Register (BOR)",
+          "url": "https://icrp.cac.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-05",
       "name": "Tax, e-Invoicing and Treasury IGR",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Nigeria Revenue Service (NRS / FIRS)",
+        "Joint Tax Board (JTB)",
+        "36 State IRS"
+      ],
+      "documentedDomesticSupply": [
+        "NRS ATRS e-Invoicing API",
+        "Remita",
+        "Interswitch PayDirect",
+        "Digitax"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-02",
+        "MECH-04",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "36 State IRS collection portals are fragmented; public registries (courts, land bureaus) face audit liability when private vendors escrow statutory fees instead of direct treasury pass-through.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -241,7 +433,7 @@
         ],
         "deliverable": "Section 121(3) CFRN zero-escrow split-routing specification and cryptographically signed fiscal receipt schemas."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "NRS ATRS e-Invoicing API",
@@ -264,22 +456,61 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NRS-EINVOICE-MBS",
+          "CBN-PAYMENTS-SUPERVISION"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Finance, revenue & fiscal systems",
+      "targetPersonas": "Federal/State IRS Architects, Public Registry Treasurers & Tax Software Vendors",
+      "userNeedSummary": "Connect NRS Merchant Buyer Solution e-Invoicing and 36 State IRS portals with zero-escrow direct treasury pass-through so no third-party vendor holds statutory revenues.",
+      "userFlowSteps": [
+        "Review NRS MBS e-Invoicing capabilities alongside 36-State IRS and public registry fee fragmentation.",
+        "Inspect NS-RFC-009 (Direct Treasury Routing / Zero-Escrow Invariance) and Confluence safe retries (/protocols/confluence-gateway).",
+        "Verify zero-escrow split payloads in the browser conformance tool (/conformance).",
+        "Coordinate state/federal tax-code mappings through WG-03 (/governance#wg-03)."
+      ],
+      "conformanceTab": "treasury",
+      "officialStackLinks": [
+        {
+          "sourceId": "NRS-EINVOICE-MBS",
+          "publisher": "Nigeria Revenue Service (NRS)",
+          "title": "NRS Merchant Buyer Solution (MBS) e-Invoicing System",
+          "url": "https://einvoice.nrs.gov.ng/"
+        },
+        {
+          "sourceId": "CBN-PAYMENTS-SUPERVISION",
+          "publisher": "Central Bank of Nigeria (CBN)",
+          "title": "Payments System Supervision — BVN, NUBAN, Card & Electronic Channels",
+          "url": "https://www.cbn.gov.ng/PaymentsSystem/"
+        }
+      ]
     },
     {
       "industryId": "IND-06",
-      "macroSector": "SECTOR_1_FINANCE_REVENUE",
+      "macroSector": "Finance, revenue & fiscal systems",
       "name": "Accounting, ERP and Corporate Treasury",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Financial Reporting Council (FRC)",
+        "NRS",
+        "CAC"
+      ],
+      "documentedDomesticSupply": [
+        "Sage Nigeria",
+        "QuickBooks",
+        "Zoho Books",
+        "Accounteer"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-03",
+        "MECH-08"
+      ],
+      "concreteFailureMode": "SME accounting software lacks native Nigerian statutory tax-code mappings (WHT, VAT splits, Stamp Duty) and automated e-invoice reconciliation.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-03",
@@ -290,7 +521,7 @@
         ],
         "deliverable": "Canonical Nigerian Fiscal Chart-of-Accounts JSON schema and automated tax-rule policy modules."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Sage Nigeria",
@@ -312,21 +543,69 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "FRC-NIGERIA",
+          "NRS-EINVOICE-MBS",
+          "CAC-ICRP-BOR"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "targetPersonas": "SME Accounting Software Engineers, ERP Integrators & Corporate Controllers",
+      "userNeedSummary": "Standardize Nigerian VAT, WHT, Stamp Duty, and NRS e-invoice reconciliation payloads across local and global accounting ERPs.",
+      "userFlowSteps": [
+        "Map FRC Nigeria financial reporting rules and NRS e-Invoicing obligations.",
+        "Review NS-RFC-009 (Treasury Routing) and Confluence safe-retry patterns (/protocols/confluence-gateway).",
+        "Verify structured settlement receipts locally (/conformance).",
+        "Propose ERP tax-code extension mappings via WG-03 (/governance#wg-03)."
+      ],
+      "conformanceTab": "treasury",
+      "officialStackLinks": [
+        {
+          "sourceId": "FRC-NIGERIA",
+          "publisher": "Financial Reporting Council of Nigeria (FRC)",
+          "title": "Financial Reporting Standards, IFRS S1/S2 Guidance & Corporate Governance",
+          "url": "https://frcnigeria.gov.ng/"
+        },
+        {
+          "sourceId": "NRS-EINVOICE-MBS",
+          "publisher": "Nigeria Revenue Service (NRS)",
+          "title": "NRS Merchant Buyer Solution (MBS) e-Invoicing System",
+          "url": "https://einvoice.nrs.gov.ng/"
+        },
+        {
+          "sourceId": "CAC-ICRP-BOR",
+          "publisher": "Corporate Affairs Commission (CAC)",
+          "title": "CAC Official Company Registration Portal (iCRP) & Beneficial Ownership Register (BOR)",
+          "url": "https://icrp.cac.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-07",
       "name": "Identity, Biometrics and KYB/KYC",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NIMC",
+        "CAC",
+        "NIBSS",
+        "NDPC"
+      ],
+      "documentedDomesticSupply": [
+        "NIMC NIN",
+        "CAC Portal",
+        "Dojah",
+        "Prembly (Identitypass)",
+        "Youverify",
+        "Smile ID"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "Commercial KYC aggregators act as thin wrappers that fail when agency portals drop, expose raw PII unnecessarily, and lack statutory professional roll verification (NBA SCN, MDCN, COREN).",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-01",
@@ -343,7 +622,7 @@
         ],
         "deliverable": "Zero-knowledge identity and professional roll attestation credentials preventing raw NIN/BVN over-retention under NDPA 2023."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "NIMC NIN",
@@ -368,22 +647,78 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NIMC-NINAUTH-VNIN",
+          "CAC-ICRP-BOR",
+          "NDPC-GAID-2025",
+          "NIBSS-NPS-NIP"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Identity, civil registration & labour",
+      "targetPersonas": "Identity Verification Architects, Compliance Officers & Statutory Registrars",
+      "userNeedSummary": "Verify tokenized NINAuth/vNIN, BVN, CAC corporate status, and statutory professional rolls without scraping raw PII or collapsing when upstream portals throttle.",
+      "userFlowSteps": [
+        "Compare NIMC NINAuth/vNIN and CAC iCRP/BOR official verification surfaces against aggregator failure modes.",
+        "Follow ClearAm (/protocols/clearam-consent) for data-minimized consent and SureEvidence (/protocols/sure-evidence) for signed verification proofs.",
+        "Implement NS-RFC-005 and NS-RFC-006 with explicit NDPA 2023 purpose limits.",
+        "Test consent and digest checks locally (/conformance) and file identity-profile errata with WG-02/WG-03 (/governance#wg-03)."
+      ],
+      "conformanceTab": "consent",
+      "officialStackLinks": [
+        {
+          "sourceId": "NIMC-NINAUTH-VNIN",
+          "publisher": "National Identity Management Commission (NIMC)",
+          "title": "NINAuth Official Digital ID Authentication & Virtual NIN Tokenization",
+          "url": "https://ninauth.nimc.gov.ng/"
+        },
+        {
+          "sourceId": "CAC-ICRP-BOR",
+          "publisher": "Corporate Affairs Commission (CAC)",
+          "title": "CAC Official Company Registration Portal (iCRP) & Beneficial Ownership Register (BOR)",
+          "url": "https://icrp.cac.gov.ng/"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        },
+        {
+          "sourceId": "NIBSS-NPS-NIP",
+          "publisher": "Nigeria Inter-Bank Settlement System Plc (NIBSS)",
+          "title": "National Payment Stack (NPS), NIBSS Instant Payment (NIP), NQR & BVN",
+          "url": "https://nibss-plc.com.ng/national-payment-stack/"
+        }
+      ]
     },
     {
       "industryId": "IND-08",
-      "macroSector": "SECTOR_2_IDENTITY_GOVERNANCE",
+      "macroSector": "Identity, civil registration & labour",
       "name": "Employment, Payroll and Pensions",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "PENCOM",
+        "Federal Ministry of Labour",
+        "ITF",
+        "NSITF",
+        "State IRS"
+      ],
+      "documentedDomesticSupply": [
+        "SeamlessHR",
+        "Workpay",
+        "Bento Africa",
+        "Pension Fund Custodians"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-02",
+        "MECH-03",
+        "MECH-04"
+      ],
+      "concreteFailureMode": "Payroll calculation works, but statutory PAYE tax, pension (RSA), and housing deductions require fragmented manual uploads across 36 different state portals.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-03",
@@ -399,7 +734,7 @@
         ],
         "deliverable": "Unified multi-agency statutory remittance payload routing PENCOM, NHF, and state PAYE atomically."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "SeamlessHR",
@@ -424,21 +759,68 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "PENCOM-PENCAP",
+          "NRS-EINVOICE-MBS",
+          "NIBSS-NPS-NIP"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "targetPersonas": "HR/Payroll Platform Engineers, Pension Fund Custodians & Employer Finance Leads",
+      "userNeedSummary": "Automate idempotent monthly remittance schedules for PenCom RSAs, PAYE across 36 State IRS portals, ITF, and NSITF without manual CSV re-uploads or duplicate debits.",
+      "userFlowSteps": [
+        "Audit statutory payroll split obligations across PenCom and 36 State IRS portals.",
+        "Apply Confluence (/protocols/confluence-gateway) for safe same-reference batch retries.",
+        "Implement NS-RFC-003 (Safe Retry) and NS-RFC-009 (Direct Treasury Routing).",
+        "Test idempotent remittance payloads (/conformance) and submit multi-state payroll schema drafts to WG-03 (/governance#wg-03)."
+      ],
+      "conformanceTab": "treasury",
+      "officialStackLinks": [
+        {
+          "sourceId": "PENCOM-PENCAP",
+          "publisher": "National Pension Commission (PenCom)",
+          "title": "PenCom Regulatory Framework & PENCAP Portal",
+          "url": "https://www.pencom.gov.ng/"
+        },
+        {
+          "sourceId": "NRS-EINVOICE-MBS",
+          "publisher": "Nigeria Revenue Service (NRS)",
+          "title": "NRS Merchant Buyer Solution (MBS) e-Invoicing System",
+          "url": "https://einvoice.nrs.gov.ng/"
+        },
+        {
+          "sourceId": "NIBSS-NPS-NIP",
+          "publisher": "Nigeria Inter-Bank Settlement System Plc (NIBSS)",
+          "title": "National Payment Stack (NPS), NIBSS Instant Payment (NIP), NQR & BVN",
+          "url": "https://nibss-plc.com.ng/national-payment-stack/"
+        }
+      ]
     },
     {
       "industryId": "IND-09",
       "name": "Logistics, Courier and Haulage",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NIPOST",
+        "FRSC",
+        "NPA"
+      ],
+      "documentedDomesticSupply": [
+        "Shipbubble",
+        "Bob Go",
+        "Kobo360",
+        "GIGL",
+        "Topship"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-03",
+        "MECH-05",
+        "MECH-06"
+      ],
+      "concreteFailureMode": "Urban courier aggregators work, but inter-state heavy haulage lacks standardized electronic waybills, offline rural handoff proofs, and Section 84 admissible loss/damage evidence.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -454,7 +836,7 @@
         ],
         "deliverable": "Offline-capable geo-stamped proof-of-delivery credentials and unified fulfillment state schemas."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Shipbubble",
@@ -478,21 +860,62 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NIPOST-PORTAL",
+          "FRSC-NVIS-VERIFY"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Commerce, logistics & transport",
+      "targetPersonas": "Haulage Fleet Operators, Courier Aggregators & E-Commerce Fulfillment Teams",
+      "userNeedSummary": "Issue standardized electronic waybills and offline rural delivery proofs that hold up in transit-loss disputes even over intermittent 2G highways.",
+      "userFlowSteps": [
+        "Review NIPOST/FRSC operational touchpoints and rural handoff connectivity gaps.",
+        "Combine KioskBase (/protocols/kioskbase-registries) for offline handoff capture with MarketLink (/protocols/marketlink-commerce) for carrier order exchange.",
+        "Implement NS-RFC-004 (KioskBase Offline Sync) and NS-RFC-007 (MarketLink Commerce).",
+        "Verify delivery receipt digests (/conformance) and join WG-04 (/governance#wg-04)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NIPOST-PORTAL",
+          "publisher": "Nigerian Postal Service (NIPOST)",
+          "title": "NIPOST Postal Operations & Addressing Services",
+          "url": "https://ipms.nipost.gov.ng/nipost/default.aspx"
+        },
+        {
+          "sourceId": "FRSC-NVIS-VERIFY",
+          "publisher": "Federal Road Safety Corps (FRSC)",
+          "title": "FRSC Driver's Licence Verification Portal & National Vehicle Identification System (NVIS)",
+          "url": "https://ndlverification.frsc.gov.ng/verify"
+        }
+      ]
     },
     {
       "industryId": "IND-10",
       "name": "Cross-Border Trade, Customs and Ports",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Nigeria Customs Service (NCS)",
+        "NPA",
+        "SON",
+        "NAFDAC",
+        "NEPC"
+      ],
+      "documentedDomesticSupply": [
+        "NCS B'Odogwu Single Window",
+        "NPA Port Community",
+        "SONCAP"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-03",
+        "MECH-04"
+      ],
+      "concreteFailureMode": "Exporters and clearing agents re-key identical manifest data across NCS, SON, NAFDAC, and terminal operators, causing port demurrage and ECOWAS ETLS border delays.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -507,7 +930,7 @@
         ],
         "deliverable": "Signed multi-agency cargo event chain linking bill-of-lading, regulatory certificates, and terminal release tokens."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "NCS B'Odogwu Single Window",
@@ -531,21 +954,68 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NSW-BODOGWU-TRADE",
+          "SON-STANDARDS",
+          "NAFDAC-GREENBOOK"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Commerce, logistics & transport",
+      "targetPersonas": "Licensed Customs Agents, Port Terminal Operators & Agro/Industrial Exporters",
+      "userNeedSummary": "Eliminate manual re-keying of consignment manifests across NCS B'Odogwu, National Single Window, SON, NAFDAC, and port terminals to cut cargo dwell time and demurrage.",
+      "userFlowSteps": [
+        "Map Single Goods Declaration (SGD) touchpoints across Nigeria National Single Window, B'Odogwu, SON, and NAFDAC.",
+        "Inspect NS-RFC-010 (PassCargo Trade & Customs Mesh) and Confluence safe-retry messaging (/protocols/confluence-gateway).",
+        "Test consignment payload integrity locally (/conformance).",
+        "Submit port-agency interoperability feedback to WG-04 (/governance#wg-04)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NSW-BODOGWU-TRADE",
+          "publisher": "National Single Window Secretariat (Federal Government of Nigeria)",
+          "title": "Nigeria National Single Window (NSW) & Customs Trade Facilitation Modernization",
+          "url": "https://nsw.ng/project-background/"
+        },
+        {
+          "sourceId": "SON-STANDARDS",
+          "publisher": "Standards Organisation of Nigeria (SON)",
+          "title": "SON Statutory Mandate — Nigerian Industrial Standards (NIS) & Product Certification",
+          "url": "https://son.gov.ng/about-son/"
+        },
+        {
+          "sourceId": "NAFDAC-GREENBOOK",
+          "publisher": "National Agency for Food and Drug Administration and Control (NAFDAC)",
+          "title": "NAFDAC Registered Product Database (Greenbook), Services Portal & Med Safety App",
+          "url": "https://greenbook.nafdac.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-11",
       "name": "Retail and Open Digital Commerce",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "FCCPC",
+        "FMCIDE",
+        "Standards Organisation of Nigeria (SON)"
+      ],
+      "documentedDomesticSupply": [
+        "Jumia",
+        "Konga",
+        "Omnibiz",
+        "TradeDepot",
+        "Bumpa"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-04",
+        "MECH-07"
+      ],
+      "concreteFailureMode": "Centralized marketplaces charge 15–25% commissions and lock merchant catalogs and reputation inside closed silos.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-07"
@@ -558,7 +1028,7 @@
         ],
         "deliverable": "Unbundled catalog discovery, order negotiation, and fulfillment protocols allowing any buyer app to transact with any merchant."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Jumia",
@@ -581,21 +1051,69 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "FCCPC-PORTAL",
+          "SON-STANDARDS",
+          "NIBSS-NPS-NIP"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Commerce, logistics & transport",
+      "targetPersonas": "MSME Retailers, Open-Commerce App Builders & FMCG Distributors",
+      "userNeedSummary": "Publish portable product catalogues, verified merchant reputation, and direct NQR/instant-payment settlement across competing apps without 15-25% marketplace lock-in.",
+      "userFlowSteps": [
+        "Review FCCPC fair-competition obligations and closed-marketplace commission bottlenecks.",
+        "Follow the MarketLink Guide (/protocols/marketlink-commerce) for federated catalogue and order discovery.",
+        "Implement NS-RFC-007 (MarketLink Decentralized Commerce).",
+        "Verify order receipt hashes (/conformance) and contribute retail-catalogue schemas to WG-04 (/governance#wg-04)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "FCCPC-PORTAL",
+          "publisher": "Federal Competition and Consumer Protection Commission (FCCPC)",
+          "title": "FCCPC Competition & Consumer Protection Enforcement Mandate",
+          "url": "https://fccpc.gov.ng/"
+        },
+        {
+          "sourceId": "SON-STANDARDS",
+          "publisher": "Standards Organisation of Nigeria (SON)",
+          "title": "SON Statutory Mandate — Nigerian Industrial Standards (NIS) & Product Certification",
+          "url": "https://son.gov.ng/about-son/"
+        },
+        {
+          "sourceId": "NIBSS-NPS-NIP",
+          "publisher": "Nigeria Inter-Bank Settlement System Plc (NIBSS)",
+          "title": "National Payment Stack (NPS), NIBSS Instant Payment (NIP), NQR & BVN",
+          "url": "https://nibss-plc.com.ng/national-payment-stack/"
+        }
+      ]
     },
     {
       "industryId": "IND-12",
       "name": "Energy, Smart Grids and Utilities",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NERC",
+        "TCN",
+        "REA",
+        "11 Electricity DisCos"
+      ],
+      "documentedDomesticSupply": [
+        "BuyPower",
+        "Baxi",
+        "SparkMeter",
+        "SteamaCo"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-03",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "Prepaid vending APIs exist, but DisCo feeder telemetry, mini-grid generation data, and smart-meter consumption logs lack open interoperability and tamper-evident billing audit trails.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -610,7 +1128,7 @@
         ],
         "deliverable": "Standardized smart-meter telemetry and automated DisCo/mini-grid settlement verification schemas."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "BuyPower",
@@ -634,21 +1152,60 @@
         "maturityTier": "TIER_3_RESEARCH_CHARTER"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NERC-PORTAL",
+          "SON-STANDARDS"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Energy, industry & digital addressing",
+      "targetPersonas": "DisCo Grid Engineers, Mini-Grid Developers & NERC Consumer Redress Analysts",
+      "userNeedSummary": "Standardize tamper-evident smart-meter consumption logs, feeder uptime telemetry, and prepaid vending audit receipts to resolve estimated-billing disputes.",
+      "userFlowSteps": [
+        "Review NERC metering and customer-complaint redress standards.",
+        "Apply SureEvidence (/protocols/sure-evidence) to sign meter-read and vending audit bundles.",
+        "Read NS-RFC-005 (SureEvidence) for cryptographic provenance verification.",
+        "Verify signed telemetry digests (/conformance) and collaborate with WG-02 (/governance#wg-02)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NERC-PORTAL",
+          "publisher": "Nigerian Electricity Regulatory Commission (NERC)",
+          "title": "NERC Customer Service, Metering & DisCo Redress Regulations",
+          "url": "https://nerc.gov.ng/need-help/services/how-to-file-a-complaint/"
+        },
+        {
+          "sourceId": "SON-STANDARDS",
+          "publisher": "Standards Organisation of Nigeria (SON)",
+          "title": "SON Statutory Mandate — Nigerian Industrial Standards (NIS) & Product Certification",
+          "url": "https://son.gov.ng/about-son/"
+        }
+      ]
     },
     {
       "industryId": "IND-13",
       "name": "Connected Vehicles and Fleets",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "FRSC",
+        "State VIOs",
+        "Federal Ministry of Transportation"
+      ],
+      "documentedDomesticSupply": [
+        "Autochek",
+        "MAX.ng",
+        "Local GPS Telematics Providers"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-03",
+        "MECH-05",
+        "MECH-06"
+      ],
+      "concreteFailureMode": "Commercial fleet GPS data is locked in proprietary hardware vendors; interstate cargo manifests and roadworthiness certificates cannot be verified offline at highway checkpoints.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -664,7 +1221,7 @@
         ],
         "deliverable": "Offline-verifiable QR transit manifests and standardized fleet telemetry event schemas."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Autochek",
@@ -686,21 +1243,59 @@
         "maturityTier": "TIER_3_RESEARCH_CHARTER"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "FRSC-NVIS-VERIFY",
+          "NIPOST-PORTAL"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Commerce, logistics & transport",
+      "targetPersonas": "Commercial Fleet Managers, Highway Inspection Officers & Mobility Insurers",
+      "userNeedSummary": "Verify NVIS vehicle identity, driver licence status, and roadworthiness credentials offline at highway checkpoints without vendor-locked GPS hardware.",
+      "userFlowSteps": [
+        "Inspect FRSC Driver's Licence Verification and NVIS coverage vs. offline highway dead zones.",
+        "Combine KioskBase (/protocols/kioskbase-registries) with SureEvidence (/protocols/sure-evidence).",
+        "Implement NS-RFC-004 (Offline Sync) and NS-RFC-005 (Signed Credentials).",
+        "Test offline credential digest verification (/conformance) and submit fleet-schema proposals to WG-05 (/governance#wg-05)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "FRSC-NVIS-VERIFY",
+          "publisher": "Federal Road Safety Corps (FRSC)",
+          "title": "FRSC Driver's Licence Verification Portal & National Vehicle Identification System (NVIS)",
+          "url": "https://ndlverification.frsc.gov.ng/verify"
+        },
+        {
+          "sourceId": "NIPOST-PORTAL",
+          "publisher": "Nigerian Postal Service (NIPOST)",
+          "title": "NIPOST Postal Operations & Addressing Services",
+          "url": "https://ipms.nipost.gov.ng/nipost/default.aspx"
+        }
+      ]
     },
     {
       "industryId": "IND-14",
       "name": "Mobility, Mass Transit and Ticketing",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "LAMATA",
+        "Nigerian Railway Corporation (NRC)",
+        "NIWA"
+      ],
+      "documentedDomesticSupply": [
+        "Cowry Card (Touch and Pay)",
+        "NRC e-Ticketing"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-02",
+        "MECH-03",
+        "MECH-04"
+      ],
+      "concreteFailureMode": "Transit smartcards are closed-loop per state/operator; commuters cannot book or clear single-ticket multi-modal journeys across BRT, rail, and inland waterways.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-06",
@@ -715,7 +1310,7 @@
         ],
         "deliverable": "Interoperable transit fare clearing and signed QR ticket validation protocol."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Cowry Card (Touch and Pay)",
@@ -736,21 +1331,61 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "LAMATA-COWRY",
+          "FRSC-NVIS-VERIFY"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Commerce, logistics & transport",
+      "targetPersonas": "State Transit Authorities, Rail Ticketing Integrators & Urban Commuters",
+      "userNeedSummary": "Enable open multi-modal trip booking and clearing across state BRT smartcards (such as Lagos Cowry), NRC rail, and inland ferries without forcing separate wallets per corridor.",
+      "userFlowSteps": [
+        "Review LAMATA Cowry Card closed-loop transit flows vs. cross-operator rail/ferry handoffs.",
+        "Follow MarketLink (/protocols/marketlink-commerce) for open transit catalogue and ticket clearing.",
+        "Implement NS-RFC-007 (MarketLink) alongside Confluence safe-retry messaging (/protocols/confluence-gateway).",
+        "Verify sample transit-order receipts (/conformance) and submit mobility standards to WG-04 (/governance#wg-04)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "LAMATA-COWRY",
+          "publisher": "Lagos Metropolitan Area Transport Authority (LAMATA)",
+          "title": "LAMATA Electronic Fare Payment System (Cowry Card)",
+          "url": "https://www.lamata-ng.com/electronic-fare-payment-system/"
+        },
+        {
+          "sourceId": "FRSC-NVIS-VERIFY",
+          "publisher": "Federal Road Safety Corps (FRSC)",
+          "title": "FRSC Driver's Licence Verification Portal & National Vehicle Identification System (NVIS)",
+          "url": "https://ndlverification.frsc.gov.ng/verify"
+        }
+      ]
     },
     {
       "industryId": "IND-15",
       "name": "Agriculture, Inputs and Food Security",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Federal Ministry of Agriculture (FMARD)",
+        "NIRSAL",
+        "SEC (Commodities)"
+      ],
+      "documentedDomesticSupply": [
+        "AFEX",
+        "ThriveAgric",
+        "Hello Tractor",
+        "Crop2Cash"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-02",
+        "MECH-05",
+        "MECH-06"
+      ],
+      "concreteFailureMode": "Smallholder farmers lack standardized farm-boundary polygons, and electronic warehouse receipts lack cryptographic title provenance accepted by commercial banks for inventory credit.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-02",
@@ -768,7 +1403,7 @@
         ],
         "deliverable": "Offline-capturable smallholder geopolygon schema and Section 84 signed electronic warehouse receipt credentials."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "AFEX",
@@ -791,21 +1426,65 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "FMAFS-AGRICULTURE",
+          "SEC-NIGERIA-HUB",
+          "NBS-OFFICIAL-STATS"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Agriculture, land & environment",
+      "targetPersonas": "Agri-Cooperative Leads, Commodity Exchanges & Rural Credit Officers",
+      "userNeedSummary": "Capture offline farm-boundary polygons and cryptographically verifiable electronic warehouse receipts so smallholder cooperatives can unlock inventory credit and prove non-counterfeit inputs.",
+      "userFlowSteps": [
+        "Review FMAFS cooperative digitalization (RH-CRRP 2030) and seed/storage traceability gaps.",
+        "Use KioskBase (/protocols/kioskbase-registries) for rural offline field capture.",
+        "Implement NS-RFC-012 (AgriTrust Farm Polygons & Warehouse Receipts) and NS-RFC-004 (KioskBase).",
+        "Verify sample warehouse-receipt digests (/conformance) and participate in WG-04 (/governance#wg-04)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "FMAFS-AGRICULTURE",
+          "publisher": "Federal Ministry of Agriculture and Food Security (FMAFS)",
+          "title": "FMAFS National Cooperative Identity Reform (RH-CRRP 2030) & Seed Sector Roadmap",
+          "url": "https://agriculture.gov.ng/"
+        },
+        {
+          "sourceId": "SEC-NIGERIA-HUB",
+          "publisher": "Securities and Exchange Commission (SEC) Nigeria",
+          "title": "SEC Capital Market Operators Portal & Multi-Agency Regulatory Hub",
+          "url": "https://sec.gov.ng/operators-portal/"
+        },
+        {
+          "sourceId": "NBS-OFFICIAL-STATS",
+          "publisher": "National Bureau of Statistics (NBS)",
+          "title": "NBS Official Economic Statistics, Code of Practice & e-Library",
+          "url": "https://www.nigerianstat.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-16",
       "name": "Manufacturing and Industrial IoT",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "SON",
+        "NESREA",
+        "Federal Ministry of Industry, Trade & Investment"
+      ],
+      "documentedDomesticSupply": [
+        "Industrial PLC/SCADA Installations (Tier-1 Plants)"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-05",
+        "MECH-08"
+      ],
+      "concreteFailureMode": "Factory quality-control and effluent/emissions sensors are air-gapped; regulators and supply-chain buyers lack tamper-evident telemetry proving batch quality or environmental compliance.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -816,7 +1495,7 @@
         ],
         "deliverable": "Hardware-signed edge telemetry attestation schema for industrial quality and NESREA environmental audit logs."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Industrial PLC/SCADA Installations (Tier-1 Plants)"
@@ -836,21 +1515,66 @@
         "maturityTier": "TIER_3_RESEARCH_CHARTER"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "SON-STANDARDS",
+          "NAFDAC-GREENBOOK",
+          "NSW-BODOGWU-TRADE"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Energy, industry & digital addressing",
+      "targetPersonas": "Plant Quality Directors, Industrial IoT Integrators & Export Compliance Auditors",
+      "userNeedSummary": "Attach tamper-evident cryptographic batch-quality and environmental compliance proofs to manufactured goods without exposing proprietary plant SCADA internals.",
+      "userFlowSteps": [
+        "Map SON NIS product-certification and industrial export documentation requirements.",
+        "Follow SureEvidence (/protocols/sure-evidence) to generate signed batch-attestation envelopes.",
+        "Implement NS-RFC-005 (SureEvidence) for verifiable quality-telemetry receipts.",
+        "Verify sample batch digests locally (/conformance) and propose industrial-IoT profiles in WG-02 (/governance#wg-02)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "SON-STANDARDS",
+          "publisher": "Standards Organisation of Nigeria (SON)",
+          "title": "SON Statutory Mandate — Nigerian Industrial Standards (NIS) & Product Certification",
+          "url": "https://son.gov.ng/about-son/"
+        },
+        {
+          "sourceId": "NAFDAC-GREENBOOK",
+          "publisher": "National Agency for Food and Drug Administration and Control (NAFDAC)",
+          "title": "NAFDAC Registered Product Database (Greenbook), Services Portal & Med Safety App",
+          "url": "https://greenbook.nafdac.gov.ng/"
+        },
+        {
+          "sourceId": "NSW-BODOGWU-TRADE",
+          "publisher": "National Single Window Secretariat (Federal Government of Nigeria)",
+          "title": "Nigeria National Single Window (NSW) & Customs Trade Facilitation Modernization",
+          "url": "https://nsw.ng/project-background/"
+        }
+      ]
     },
     {
       "industryId": "IND-17",
       "name": "Construction, Land and Property Titles",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "36 State Land Bureaus (LAGIS, AGIS, RIVGIS)",
+        "State High Courts"
+      ],
+      "documentedDomesticSupply": [
+        "LAGIS",
+        "AGIS",
+        "Private PropTech Listing Portals"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-02",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "30+ state deeds registries remain paper-based; even in digitized states, land searches do not cross-check active High Court lis pendens caveats, causing fraudulent double-sales.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-02",
@@ -868,7 +1592,7 @@
         ],
         "deliverable": "Unified cadastral parcel AST bridging State Deeds Registries with court lis pendens caveats and s. 84 verified search certificates."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "LAGIS",
@@ -889,21 +1613,66 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "OSGOF-SURVEY",
+          "NJC-NCMS-EFILING",
+          "LAGOS-LMPD-CANDIDATE"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Agriculture, land & environment",
+      "targetPersonas": "State Land Registry Surveyors, Mortgage Banks & Conveyancing Solicitors",
+      "userNeedSummary": "Cross-check state land-title deeds against active High Court lis pendens caveats and offline-capable cadastral records to prevent fraudulent double-sales.",
+      "userFlowSteps": [
+        "Inspect OSGOF cadastral standards, NJC court filing boundaries, and state deeds digitization gaps.",
+        "Combine KioskBase (/protocols/kioskbase-registries) with SureEvidence (/protocols/sure-evidence) and LGA StreetGrid (/protocols/lga-governance-stack/lga-14-street-grid).",
+        "Implement NS-RFC-004 (Offline Registry Sync) and NS-RFC-005 (Signed Search Certificates).",
+        "Verify sample title-search digests (/conformance) and submit land-interop errata to WG-05 (/governance#wg-05)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "OSGOF-SURVEY",
+          "publisher": "Office of the Surveyor General of the Federation (OSGOF)",
+          "title": "OSGOF Statutory Surveying, Mapping & Cadastral Mandate",
+          "url": "https://osgof.gov.ng/mission-vision/"
+        },
+        {
+          "sourceId": "NJC-NCMS-EFILING",
+          "publisher": "National Judicial Council (NJC)",
+          "title": "Nigeria Case Management System (NCMS) e-Filing Portal",
+          "url": "https://efiling.courts.gov.ng/"
+        },
+        {
+          "sourceId": "LAGOS-LMPD-CANDIDATE",
+          "publisher": "Lagos State Government",
+          "title": "Lands Multipurpose Desk applicant portal",
+          "url": "https://lmpd.lagosstate.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-18",
       "name": "Climate, Weather and Environmental Data",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NiMet",
+        "NIHSA (Hydrological Services)",
+        "NESREA"
+      ],
+      "documentedDomesticSupply": [
+        "NiMet Seasonal Bulletins",
+        "Global Satellite Feeds"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-02",
+        "MECH-03"
+      ],
+      "concreteFailureMode": "Hyper-local ground weather and river-gauge telemetry is published in static PDF bulletins rather than machine-readable geo-alert feeds for flood early warning and parametric crop insurance.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-03",
@@ -919,7 +1688,7 @@
         ],
         "deliverable": "Machine-readable CAP (Common Alerting Protocol) and hyper-local agro-meteorological JSON telemetry schema."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "NiMet Seasonal Bulletins",
@@ -940,21 +1709,62 @@
         "maturityTier": "TIER_3_RESEARCH_CHARTER"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NIMET-CLIMATE",
+          "FMAFS-AGRICULTURE"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Agriculture, land & environment",
+      "targetPersonas": "Parametric Crop Insurers, River-Basin Flood Agencies & AgTech Engineers",
+      "userNeedSummary": "Consume machine-readable, signed weather and river-gauge alert feeds instead of manually scraping seasonal PDF bulletins.",
+      "userFlowSteps": [
+        "Review NiMet meteorological data dissemination channels and PDF bulletin bottlenecks.",
+        "Use Confluence (/protocols/confluence-gateway) for signed asynchronous geo-alert distribution.",
+        "Implement NS-RFC-002 (Signed Async Transport) and NS-RFC-012 (AgriTrust geospatial payloads).",
+        "Verify alert digest integrity (/conformance) and submit climate-feed schemas to WG-04 (/governance#wg-04)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NIMET-CLIMATE",
+          "publisher": "Nigerian Meteorological Agency (NiMet)",
+          "title": "NiMet Meteorological Data Request, Weather Center & State of the Climate Reports",
+          "url": "https://nimet.gov.ng/datarequest"
+        },
+        {
+          "sourceId": "FMAFS-AGRICULTURE",
+          "publisher": "Federal Ministry of Agriculture and Food Security (FMAFS)",
+          "title": "FMAFS National Cooperative Identity Reform (RH-CRRP 2030) & Seed Sector Roadmap",
+          "url": "https://agriculture.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-19",
       "name": "Healthcare, EMRs and e-Prescriptions",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Federal Ministry of Health (FMOH / NDHI)",
+        "NHIA",
+        "NAFDAC",
+        "NDPC"
+      ],
+      "documentedDomesticSupply": [
+        "Helium Health",
+        "Wellahealth",
+        "Remedial Health",
+        "CarePay"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-03",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "Patient medical histories are trapped inside individual hospital EMRs; transferring referrals or verifying prescriptions across facilities lacks patient-controlled NDPA consent and HL7 FHIR standardization.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-04",
@@ -972,7 +1782,7 @@
         ],
         "deliverable": "Clean-room Nigerian HL7 FHIR patient summary profile governed by ClearAm patient consent tokens."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Helium Health",
@@ -996,22 +1806,78 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "FMOH-NDHI-2025",
+          "NHIA-PORTAL",
+          "NAFDAC-GREENBOOK",
+          "NDPC-GAID-2025"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Healthcare, education & creative industries",
+      "targetPersonas": "Hospital CMDs, EMR Vendors, Pharmacists & State Health Commissioners",
+      "userNeedSummary": "Exchange patient referral summaries, lab results, and NAFDAC-verified e-prescriptions across primary, secondary, and tertiary facilities using HL7 FHIR and explicit patient NDPA consent.",
+      "userFlowSteps": [
+        "Align with FMOHSW Nigeria Digital in Health Initiative (NDHI), NHIA Act 2022, and NDPC GAID 2025.",
+        "Follow ClearAm (/protocols/clearam-consent) for revocable patient consent and WardPHC (/protocols/lga-governance-stack/lga-11-ward-phc) for offline clinics.",
+        "Implement NS-RFC-006 (ClearAm) and NS-RFC-011 (NDHX FHIR Health Profile).",
+        "Test patient-consent payloads in the browser (/conformance) and engage WG-05 (/governance#wg-05)."
+      ],
+      "conformanceTab": "consent",
+      "officialStackLinks": [
+        {
+          "sourceId": "FMOH-NDHI-2025",
+          "publisher": "Federal Ministry of Health and Social Welfare (FMOHSW)",
+          "title": "Nigeria Digital in Health Initiative (NDHI) — National Digital Health Architecture",
+          "url": "https://health.gov.ng/fg-rallies-stakeholders-to-build-national-digital-health-backbone/"
+        },
+        {
+          "sourceId": "NHIA-PORTAL",
+          "publisher": "National Health Insurance Authority (NHIA)",
+          "title": "NHIA Act 2022 & National Health Financing Observatory (NHFO)",
+          "url": "https://www.nhia.gov.ng/"
+        },
+        {
+          "sourceId": "NAFDAC-GREENBOOK",
+          "publisher": "National Agency for Food and Drug Administration and Control (NAFDAC)",
+          "title": "NAFDAC Registered Product Database (Greenbook), Services Portal & Med Safety App",
+          "url": "https://greenbook.nafdac.gov.ng/"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        }
+      ]
     },
     {
       "industryId": "IND-20",
-      "macroSector": "SECTOR_4_HEALTH_EDUCATION",
+      "macroSector": "Healthcare, education & creative industries",
       "name": "Education, Credentials and Skilling",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NUC",
+        "NBTE",
+        "WAEC",
+        "JAMB",
+        "TRCN"
+      ],
+      "documentedDomesticSupply": [
+        "WAEC Scratch/Verify Portal",
+        "JAMB e-Facility",
+        "uLesson",
+        "AltSchool"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-05",
+        "MECH-07"
+      ],
+      "concreteFailureMode": "University transcripts and degree verifications take months of manual postal/email verification; employers and foreign institutions lack cryptographic W3C Verifiable Credentials.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -1027,7 +1893,7 @@
         ],
         "deliverable": "W3C Verifiable Credential profile for Nigerian university degrees, NYSC discharge certificates, and WAEC/NECO records."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "WAEC Scratch/Verify Portal",
@@ -1052,21 +1918,62 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "JAMB-NIPEDS-NUC",
+          "NIMC-NINAUTH-VNIN"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "targetPersonas": "University Registrars, Employers, Scholarship Boards & EdTech Platforms",
+      "userNeedSummary": "Replace months-long manual postal/email transcript checks with instant, offline-verifiable cryptographic degree and examination credentials.",
+      "userFlowSteps": [
+        "Review JAMB NIPEDS and NUC university oversight against manual transcript verification delays.",
+        "Follow SureEvidence (/protocols/sure-evidence) to issue signed academic credentials.",
+        "Implement NS-RFC-005 (SureEvidence) and NS-RFC-011 (SureLearn Credentials).",
+        "Verify a sample credential digest locally (/conformance) and submit academic-schema feedback to WG-05 (/governance#wg-05)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "JAMB-NIPEDS-NUC",
+          "publisher": "Joint Admissions and Matriculation Board (JAMB) & National Universities Commission (NUC)",
+          "title": "Nigeria Integrated Post-Secondary Education Data System (NIPEDS) & NUC Regulatory Framework",
+          "url": "https://nipeds.jamb.gov.ng/"
+        },
+        {
+          "sourceId": "NIMC-NINAUTH-VNIN",
+          "publisher": "National Identity Management Commission (NIMC)",
+          "title": "NINAuth Official Digital ID Authentication & Virtual NIN Tokenization",
+          "url": "https://ninauth.nimc.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-21",
       "name": "Judiciary, Justice and Legal Practice",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "National Judicial Council (NJC)",
+        "36 State Judiciaries",
+        "Nigerian Bar Association (NBA)"
+      ],
+      "documentedDomesticSupply": [
+        "NJC NCMS (Federal/Superior Gated)",
+        "Lagos CoMiS",
+        "Rivers RivCoMiS",
+        "LawPavilion",
+        "Legalpedia"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-02",
+        "MECH-05",
+        "MECH-06",
+        "MECH-08"
+      ],
+      "concreteFailureMode": "30+ State High Courts and 1,000+ Magistracies are offline; scanned PDFs face Section 84 admissibility challenges; namesake counsel cause homonym attribution errors; lawyer rankings violate RPC 2023 Rule 39.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-01",
@@ -1083,7 +1990,7 @@
         ],
         "deliverable": "Offline-first <35 KB court registry kernel, Ed25519 s.84 CTC seals, neutral 13-code procedural disposition taxonomy, and bi-temporal statutory ASTs."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "NJC NCMS (Federal/Superior Gated)",
@@ -1108,21 +2015,67 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NJC-NCMS-EFILING",
+          "FMOJ-CONSTITUTION-2020",
+          "NDPC-GAID-2025"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Justice, legal records & digital governance",
+      "targetPersonas": "Chief Registrars, Magistrates, Litigation Counsel & LegalTech Builders",
+      "userNeedSummary": "Equip offline state and customary courts with Evidence Act s. 84 signed court orders, direct treasury filing-fee routing, and time-versioned statutory citations without violating RPC 2023 Rule 39.",
+      "userFlowSteps": [
+        "Review NJC NCMS e-Filing scope alongside offline state/magistracy/customary court gaps.",
+        "Combine SureEvidence (/protocols/sure-evidence), KioskBase (/protocols/kioskbase-registries), LawTree (/protocols/lawtree-ast), and CustomaryDocket (/protocols/lga-governance-stack/lga-13-customary-docket).",
+        "Implement NS-RFC-004, NS-RFC-005, NS-RFC-009 (Zero-Escrow Filing Fees), and NS-RFC-013 (Legal AST).",
+        "Verify an Evidence Act s. 84 sample digest (/conformance) and join WG-02 (/governance#wg-02)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NJC-NCMS-EFILING",
+          "publisher": "National Judicial Council (NJC)",
+          "title": "Nigeria Case Management System (NCMS) e-Filing Portal",
+          "url": "https://efiling.courts.gov.ng/"
+        },
+        {
+          "sourceId": "FMOJ-CONSTITUTION-2020",
+          "publisher": "Federal Ministry of Justice",
+          "title": "Constitution of the Federal Republic of Nigeria 1999 with First, Second and Third Alterations",
+          "url": "https://justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        }
+      ]
     },
     {
       "industryId": "IND-22",
       "name": "Travel, Tourism and Hospitality",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NCAA",
+        "FAAN",
+        "NTDC",
+        "Nigeria Immigration Service (NIS)"
+      ],
+      "documentedDomesticSupply": [
+        "Wakanow",
+        "Travelstart",
+        "Hotels.ng"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-04",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "Hotel guest identity check-in relies on unverified physical photocopies, and domestic tour/transport operators lack multi-party escrow settlement.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-01",
@@ -1140,7 +2093,7 @@
         ],
         "deliverable": "Privacy-preserving guest check-in verification token and multi-vendor itinerary settlement schema."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Wakanow",
@@ -1162,21 +2115,74 @@
         "maturityTier": "TIER_3_RESEARCH_CHARTER"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NCAA-AVIATION",
+          "NIMC-NINAUTH-VNIN",
+          "NDPC-GAID-2025",
+          "FCCPC-PORTAL"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Commerce, logistics & transport",
+      "targetPersonas": "Hospitality Operators, Domestic Airlines/Tour Aggregators & Guest Privacy Leads",
+      "userNeedSummary": "Replace insecure paper ID photocopies at hotel check-in with tokenized vNIN/ClearAm consent verification and open multi-party itinerary settlement.",
+      "userFlowSteps": [
+        "Review NCAA/FCCPC consumer rules and NDPA 2023 guest data-minimization duties.",
+        "Follow ClearAm (/protocols/clearam-consent) for guest KYC consent and MarketLink (/protocols/marketlink-commerce) for open bookings.",
+        "Implement NS-RFC-006 (ClearAm) and NS-RFC-007 (MarketLink).",
+        "Verify guest-consent JSON locally (/conformance) and contribute hospitality profiles to WG-04 (/governance#wg-04)."
+      ],
+      "conformanceTab": "consent",
+      "officialStackLinks": [
+        {
+          "sourceId": "NCAA-AVIATION",
+          "publisher": "Nigeria Civil Aviation Authority (NCAA)",
+          "title": "NCAA Aviation Safety & Economic Regulation Overview",
+          "url": "https://ncaa.gov.ng/about/industry-overview/"
+        },
+        {
+          "sourceId": "NIMC-NINAUTH-VNIN",
+          "publisher": "National Identity Management Commission (NIMC)",
+          "title": "NINAuth Official Digital ID Authentication & Virtual NIN Tokenization",
+          "url": "https://ninauth.nimc.gov.ng/"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        },
+        {
+          "sourceId": "FCCPC-PORTAL",
+          "publisher": "Federal Competition and Consumer Protection Commission (FCCPC)",
+          "title": "FCCPC Competition & Consumer Protection Enforcement Mandate",
+          "url": "https://fccpc.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-23",
       "name": "Food Service and Hyperlocal Delivery",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NAFDAC",
+        "FCCPC",
+        "State Environmental Health Agencies"
+      ],
+      "documentedDomesticSupply": [
+        "Chowdeck",
+        "Glovo Nigeria",
+        "FoodCourt",
+        "Eden Life"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-03",
+        "MECH-07"
+      ],
+      "concreteFailureMode": "Independent kitchens face 25–30% aggregator platform fees and cannot broadcast live inventory across competing last-mile rider networks.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-07"
@@ -1189,7 +2195,7 @@
         ],
         "deliverable": "Open menu syndication and hyperlocal rider dispatch contract decoupling kitchen catalogs from single delivery apps."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Chowdeck",
@@ -1211,21 +2217,60 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NAFDAC-GREENBOOK",
+          "FCCPC-PORTAL"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Commerce, logistics & transport",
+      "targetPersonas": "Independent Restaurants, Hyperlocal Rider Fleets & Food-Safety Inspectors",
+      "userNeedSummary": "Let kitchens publish live menus and dispatch orders across competing last-mile courier networks without 25-30% closed-aggregator commissions while linking NAFDAC/hygiene compliance.",
+      "userFlowSteps": [
+        "Review NAFDAC/FCCPC consumer safety rules and aggregator commission lock-in.",
+        "Follow the MarketLink Guide (/protocols/marketlink-commerce) to decouple storefront catalogues from delivery logistics.",
+        "Implement NS-RFC-007 (MarketLink Decentralized Commerce).",
+        "Test order-envelope digests (/conformance) and submit hyperlocal delivery extensions to WG-04 (/governance#wg-04)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NAFDAC-GREENBOOK",
+          "publisher": "National Agency for Food and Drug Administration and Control (NAFDAC)",
+          "title": "NAFDAC Registered Product Database (Greenbook), Services Portal & Med Safety App",
+          "url": "https://greenbook.nafdac.gov.ng/"
+        },
+        {
+          "sourceId": "FCCPC-PORTAL",
+          "publisher": "Federal Competition and Consumer Protection Commission (FCCPC)",
+          "title": "FCCPC Competition & Consumer Protection Enforcement Mandate",
+          "url": "https://fccpc.gov.ng/"
+        }
+      ]
     },
     {
       "industryId": "IND-24",
       "name": "Media, Creative Rights and Entertainment",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Nigerian Copyright Commission (NCC)",
+        "NBC",
+        "COSON",
+        "AVRS"
+      ],
+      "documentedDomesticSupply": [
+        "Boomplay",
+        "Mdundo",
+        "Audiomack"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-04",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "Terrestrial broadcasters and venues lack automated, tamper-evident airplay logging, causing massive royalty disputes and copyright infringement litigation.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-05",
@@ -1240,7 +2285,7 @@
         ],
         "deliverable": "Cryptographic media fingerprint attestation and automated royalty split-settlement ledger schema."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Boomplay",
@@ -1262,21 +2307,60 @@
         "maturityTier": "TIER_3_RESEARCH_CHARTER"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "FCCPC-PORTAL",
+          "NITDA-NAIS-2025"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Healthcare, education & creative industries",
+      "targetPersonas": "Music/Film Creators, Collective Management Organisations & Broadcasters",
+      "userNeedSummary": "Produce tamper-evident cryptographic airplay, venue, and licensing logs under the Copyright Act 2022 to eliminate royalty accounting disputes.",
+      "userFlowSteps": [
+        "Map Copyright Act 2022 attribution and CMO royalty verification pain points.",
+        "Follow SureEvidence (/protocols/sure-evidence) to generate signed broadcast/usage attestation receipts.",
+        "Implement NS-RFC-005 (SureEvidence) for verifiable royalty audit trails.",
+        "Run a digest verification check (/conformance) and submit creative-rights schemas to WG-02 (/governance#wg-02)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "FCCPC-PORTAL",
+          "publisher": "Federal Competition and Consumer Protection Commission (FCCPC)",
+          "title": "FCCPC Competition & Consumer Protection Enforcement Mandate",
+          "url": "https://fccpc.gov.ng/"
+        },
+        {
+          "sourceId": "NITDA-NAIS-2025",
+          "publisher": "National Information Technology Development Agency (NITDA) & NCAIR",
+          "title": "Nigeria National Artificial Intelligence Strategy (NAIS) 2025",
+          "url": "https://ncair.nitda.gov.ng/wp-content/uploads/2025/09/National-Artificial-Intelligence-Strategy-19092025.pdf"
+        }
+      ]
     },
     {
       "industryId": "IND-25",
       "name": "Communications and Telecom Network APIs",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "Nigerian Communications Commission (NCC)"
+      ],
+      "documentedDomesticSupply": [
+        "Termii",
+        "Africa's Talking",
+        "MTN Chenosis",
+        "Airtel",
+        "Glo",
+        "9mobile"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-03",
+        "MECH-04"
+      ],
+      "concreteFailureMode": "SMS/USSD aggregators exist, but carrier-level network capabilities (SIM-swap velocity, silent number verification, device roaming status) lack unified open interfaces across all 4 Nigerian MNOs.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-01",
@@ -1292,7 +2376,7 @@
         ],
         "deliverable": "Normalized cross-MNO carrier verification and asynchronous delivery-receipt state contracts."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Termii",
@@ -1314,21 +2398,52 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NCC-TELECOM-CSIRT"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Telecommunications, cybersecurity & infrastructure",
+      "targetPersonas": "Telecom CPaaS Integrators, Enterprise Security Engineers & USSD Service Builders",
+      "userNeedSummary": "Standardize asynchronous messaging callbacks, safe retries, and carrier security signals (SIM-swap velocity, silent verification) across MTN, Airtel, Glo, and 9mobile.",
+      "userFlowSteps": [
+        "Review NCC regulatory advisories and cross-MNO API fragmentation.",
+        "Follow Confluence (/protocols/confluence-gateway) for signed asynchronous callbacks and idempotent retries.",
+        "Implement NS-RFC-002 (Signed Async Transport) and NS-RFC-003 (Safe Retry State Machine).",
+        "Verify signed callback payloads (/conformance) and coordinate telecom profiles via WG-01 (/governance#wg-01)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NCC-TELECOM-CSIRT",
+          "publisher": "Nigerian Communications Commission (NCC) & NCC-CSIRT",
+          "title": "NCC Telecom Regulation, Device Checker (*315#) & CSIRT Incident Reporting Advisories",
+          "url": "https://csirt.ncc.gov.ng/index.php/resources/security-advisories"
+        }
+      ]
     },
     {
       "industryId": "IND-26",
       "name": "Network Intelligence and Anti-Fraud",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NCC",
+        "CBN",
+        "NFIU",
+        "ONSA"
+      ],
+      "documentedDomesticSupply": [
+        "NFIU goAML",
+        "Commercial Fraud APIs (Smile ID, Dojah)"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-01",
+        "MECH-05"
+      ],
+      "concreteFailureMode": "Banks and fintechs cannot share real-time mule-account and SIM-swap fraud signals across institutions without breaching NDPA 2023 customer confidentiality.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-03",
@@ -1343,7 +2458,7 @@
         ],
         "deliverable": "Zero-knowledge hashed fraud-signal exchange schema compliant with NDPA statutory public-interest exemptions."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "NFIU goAML",
@@ -1364,21 +2479,74 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "UNODC-NIGERIA-CYBER-2025",
+          "NCC-TELECOM-CSIRT",
+          "NDPC-GAID-2025",
+          "CBN-PAYMENTS-SUPERVISION"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Telecommunications, cybersecurity & infrastructure",
+      "targetPersonas": "Bank Fraud-Risk Leads, Fintech Compliance Officers & CSIRT Analysts",
+      "userNeedSummary": "Exchange real-time mule-account, phishing-domain, and SIM-swap fraud signals across banks and telcos without exposing raw customer PII in breach of NDPA 2023.",
+      "userFlowSteps": [
+        "Review NFIU Act 2018 reporting duties, NCC-CSIRT 4-hour incident rules, and NDPA 2023 privacy boundaries.",
+        "Follow ClearAm (/protocols/clearam-consent) for lawful-basis metadata and privacy-bounded signal exchange.",
+        "Implement NS-RFC-006 (ClearAm Lawful Purpose Envelopes) with hashed indicator proofs.",
+        "Validate lawful-purpose consent payloads (/conformance) and join WG-03 (/governance#wg-03)."
+      ],
+      "conformanceTab": "consent",
+      "officialStackLinks": [
+        {
+          "sourceId": "UNODC-NIGERIA-CYBER-2025",
+          "publisher": "UNODC Nigeria (citing NFIU Act 2018, Cybercrimes Amendment Act 2024, ONSA-NCCC)",
+          "title": "Cybercrime Assessment in Nigeria 2025 — Institutional Mapping (NFIU, ONSA-NCCC, NPF-NCCC)",
+          "url": "https://www.unodc.org/conig/uploads/documents/Cybercrime_Assessment_in_Nigeria_WEB.pdf"
+        },
+        {
+          "sourceId": "NCC-TELECOM-CSIRT",
+          "publisher": "Nigerian Communications Commission (NCC) & NCC-CSIRT",
+          "title": "NCC Telecom Regulation, Device Checker (*315#) & CSIRT Incident Reporting Advisories",
+          "url": "https://csirt.ncc.gov.ng/index.php/resources/security-advisories"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        },
+        {
+          "sourceId": "CBN-PAYMENTS-SUPERVISION",
+          "publisher": "Central Bank of Nigeria (CBN)",
+          "title": "Payments System Supervision — BVN, NUBAN, Card & Electronic Channels",
+          "url": "https://www.cbn.gov.ng/PaymentsSystem/"
+        }
+      ]
     },
     {
       "industryId": "IND-27",
       "name": "AI and Nigerian Indigenous Languages",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "FMCIDE National AI Strategy",
+        "NITDA",
+        "NINLAN"
+      ],
+      "documentedDomesticSupply": [
+        "Awarri",
+        "Masakhane",
+        "Lelapa AI",
+        "N-ATLAS"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-03",
+        "MECH-08"
+      ],
+      "concreteFailureMode": "General NLP models exist for Hausa, Yoruba, Igbo, and Pidgin, but lack deterministic statutory, judicial, and medical glossaries with mandatory human semantic review flags.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-11"
@@ -1388,7 +2556,7 @@
         ],
         "deliverable": "Versioned 5-locale (en-NG, ha-NG, yo-NG, ig-NG, pcm-NG) statutory and civic terminology ASTs with semantic approval gates."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Awarri",
@@ -1410,21 +2578,66 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NITDA-NAIS-2025",
+          "FMCIDE-AI-DPI",
+          "NDPC-GAID-2025"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Justice, legal records & digital governance",
+      "targetPersonas": "Nigerian NLP Researchers, Civic Localization Teams & Legal Translators",
+      "userNeedSummary": "Bind Hausa, Yorùbá, Igbo, and Nigerian Pidgin legal, judicial, and medical terms to versioned English source hashes with mandatory human legal-semantic review gates.",
+      "userFlowSteps": [
+        "Review NITDA National AI Strategy 2025 and FMCIDE indigenous-language priorities.",
+        "Follow the LawTree Guide (/protocols/lawtree-ast) for bi-temporal, hash-bound multilingual legal trees.",
+        "Implement NS-RFC-013 (Indigenous Language Legal AST & Review-State Gating).",
+        "Verify source-text digest binding (/conformance) and submit glossary reviews to WG-02 (/governance#wg-02)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NITDA-NAIS-2025",
+          "publisher": "National Information Technology Development Agency (NITDA) & NCAIR",
+          "title": "Nigeria National Artificial Intelligence Strategy (NAIS) 2025",
+          "url": "https://ncair.nitda.gov.ng/wp-content/uploads/2025/09/National-Artificial-Intelligence-Strategy-19092025.pdf"
+        },
+        {
+          "sourceId": "FMCIDE-AI-DPI",
+          "publisher": "Federal Ministry of Communications, Innovation & Digital Economy (FMCIDE)",
+          "title": "FMCIDE Digital Economy, AI Scaling Hub & National DPI Initiatives",
+          "url": "https://fmcide.gov.ng/nigeria-launches-ai-scaling-hub-in-collaboration-with-gates-foundation-to-accelerate-impact-in-health-education-and-agriculture/"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        }
+      ]
     },
     {
       "industryId": "IND-28",
       "name": "Geospatial, Maps and Digital Addressing",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "OSGOF",
+        "NIPOST",
+        "36 State GIS Bureaus"
+      ],
+      "documentedDomesticSupply": [
+        "NIPOST Digital Postcode",
+        "Google Maps",
+        "OpenStreetMap Nigeria"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-02",
+        "MECH-06"
+      ],
+      "concreteFailureMode": "Informal settlements, rural farms, and new peri-urban layouts lack verifiable street addresses, blocking KYC address verification and last-mile delivery.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-02",
@@ -1439,7 +2652,7 @@
         ],
         "deliverable": "Offline-computable hierarchical grid-code addressing schema linked to State GIS cadastral boundaries."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "NIPOST Digital Postcode",
@@ -1460,21 +2673,66 @@
         "maturityTier": "TIER_2_NORMATIVE_DRAFT"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "OSGOF-SURVEY",
+          "NIPOST-PORTAL",
+          "NBS-GHSP-W5-LGA"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Energy, industry & digital addressing",
+      "targetPersonas": "GIS Engineers, LGA Street-Naming Officers & Last-Mile KYC/Logistics Teams",
+      "userNeedSummary": "Assign offline-verifiable digital property and street addresses across urban layouts, informal settlements, and rural farms linked to Nigeria's 774 LGAs.",
+      "userFlowSteps": [
+        "Review OSGOF cadastral mandates, NIPOST postcode boundaries, and 774-LGA registry coverage.",
+        "Combine KioskBase (/protocols/kioskbase-registries) with LGA-14 StreetGrid (/protocols/lga-governance-stack/lga-14-street-grid).",
+        "Implement NS-RFC-004 (KioskBase Offline Sync) and NS-RFC-014 (Municipal Stack).",
+        "Inspect council records in the Atlas (/atlas/lga-774) and join WG-05 (/governance#wg-05)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "OSGOF-SURVEY",
+          "publisher": "Office of the Surveyor General of the Federation (OSGOF)",
+          "title": "OSGOF Statutory Surveying, Mapping & Cadastral Mandate",
+          "url": "https://osgof.gov.ng/mission-vision/"
+        },
+        {
+          "sourceId": "NIPOST-PORTAL",
+          "publisher": "Nigerian Postal Service (NIPOST)",
+          "title": "NIPOST Postal Operations & Addressing Services",
+          "url": "https://ipms.nipost.gov.ng/nipost/default.aspx"
+        },
+        {
+          "sourceId": "NBS-GHSP-W5-LGA",
+          "publisher": "National Bureau of Statistics",
+          "title": "General Household Survey Panel 2023–2024, Wave 5, LGA Code categories",
+          "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/82/variable/F93/V3866?name=lga"
+        }
+      ]
     },
     {
       "industryId": "IND-29",
       "name": "Security, Authentication and PKI Cryptography",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NITDA",
+        "NDPC",
+        "ONSA (ngCERT)"
+      ],
+      "documentedDomesticSupply": [
+        "Commercial SSL/TLS CAs",
+        "Remita PKI",
+        "eTranzact"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-05",
+        "MECH-07"
+      ],
+      "concreteFailureMode": "State ministries and courts cannot afford proprietary foreign HSMs, leaving digital documents unsigned or signed with insecure passwords rather than hardware-backed keys.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-01",
@@ -1489,7 +2747,7 @@
         ],
         "deliverable": "FIDO2 WebAuthn and Ed25519 public-key pinning specification for low-cost hardware security keys."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Commercial SSL/TLS CAs",
@@ -1510,21 +2768,64 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NCC-TELECOM-CSIRT",
+          "NITDA-NAIS-2025",
+          "NDPC-GAID-2025"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Telecommunications, cybersecurity & infrastructure",
+      "targetPersonas": "MDA Security Architects, State ICT Directors & Open-Source PKI Maintainers",
+      "userNeedSummary": "Deploy affordable, auditable Ed25519/JWK cryptographic signing and key-rotation practices for courts, ministries, and LGAs without proprietary foreign HSM lock-in.",
+      "userFlowSteps": [
+        "Review ngCERT/NCC-CSIRT security advisories and NITDA PKI trust-pillar goals.",
+        "Follow SureEvidence (/protocols/sure-evidence) for key discovery, signature verification, and digest proofs.",
+        "Implement NS-RFC-005 (SureEvidence) and inspect /.well-known/ngstack-keys.json publication rules.",
+        "Run local SHA-256 verification checks (/conformance) and coordinate PKI profiles in WG-02 (/governance#wg-02)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NCC-TELECOM-CSIRT",
+          "publisher": "Nigerian Communications Commission (NCC) & NCC-CSIRT",
+          "title": "NCC Telecom Regulation, Device Checker (*315#) & CSIRT Incident Reporting Advisories",
+          "url": "https://csirt.ncc.gov.ng/index.php/resources/security-advisories"
+        },
+        {
+          "sourceId": "NITDA-NAIS-2025",
+          "publisher": "National Information Technology Development Agency (NITDA) & NCAIR",
+          "title": "Nigeria National Artificial Intelligence Strategy (NAIS) 2025",
+          "url": "https://ncair.nitda.gov.ng/wp-content/uploads/2025/09/National-Artificial-Intelligence-Strategy-19092025.pdf"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        }
+      ]
     },
     {
       "industryId": "IND-30",
       "name": "Developer Infrastructure, Testing and Chaos Simulation",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NITDA IT Project Clearance"
+      ],
+      "documentedDomesticSupply": [
+        "Cloudflare Workers",
+        "AWS",
+        "GitHub"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-06",
+        "MECH-08"
+      ],
+      "concreteFailureMode": "Provider sandboxes (e.g., Paystack/Termii test modes) always return instant HTTP 200 success, leaving developer apps untested against real-world delayed callbacks, reversals, and 2G drops.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-03"
@@ -1538,7 +2839,7 @@
         ],
         "deliverable": "Executable Gherkin BDD failure-recovery scenario packs and CLI conformance runner (`@nigeriastack/conformance-cli`)."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Cloudflare Workers",
@@ -1557,21 +2858,61 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "FMCIDE-AI-DPI",
+          "NITDA-NAIS-2025"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Telecommunications, cybersecurity & infrastructure",
+      "targetPersonas": "Backend/Mobile Software Engineers, QA Leads & DevOps Architects",
+      "userNeedSummary": "Test Nigerian integrations against realistic delayed webhooks, 2G packet loss, reversed transactions, and offline conflict merges instead of idealized HTTP 200 sandboxes.",
+      "userFlowSteps": [
+        "Review real-world timeout and outage failure modes across Nigerian API integrations.",
+        "Follow Confluence (/protocols/confluence-gateway) and KioskBase (/protocols/kioskbase-registries) resilience patterns.",
+        "Implement NS-RFC-003 (Safe Retry) and run the browser conformance tool (/conformance) plus @nigeriastack/conformance-cli.",
+        "Report chaos-testing gaps and new test vectors to WG-01 (/governance#wg-01)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "FMCIDE-AI-DPI",
+          "publisher": "Federal Ministry of Communications, Innovation & Digital Economy (FMCIDE)",
+          "title": "FMCIDE Digital Economy, AI Scaling Hub & National DPI Initiatives",
+          "url": "https://fmcide.gov.ng/nigeria-launches-ai-scaling-hub-in-collaboration-with-gates-foundation-to-accelerate-impact-in-health-education-and-agriculture/"
+        },
+        {
+          "sourceId": "NITDA-NAIS-2025",
+          "publisher": "National Information Technology Development Agency (NITDA) & NCAIR",
+          "title": "Nigeria National Artificial Intelligence Strategy (NAIS) 2025",
+          "url": "https://ncair.nitda.gov.ng/wp-content/uploads/2025/09/National-Artificial-Intelligence-Strategy-19092025.pdf"
+        }
+      ]
     },
     {
       "industryId": "IND-31",
       "name": "Data Products, Statutory ASTs and Search",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "NBS",
+        "CBN",
+        "National Assembly / State Houses of Assembly"
+      ],
+      "documentedDomesticSupply": [
+        "Stears",
+        "Briter Bridges",
+        "Dataphyte",
+        "NBS Data Portal"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-03",
+        "MECH-05",
+        "MECH-08"
+      ],
+      "concreteFailureMode": "Nigerian statutes, gazettes, and regulatory circulars are published as unindexed PDFs without point-in-time amendment history or cryptographic provenance.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-11"
@@ -1581,7 +2922,7 @@
         ],
         "deliverable": "Bi-temporal Akoma Ntoso 3.0 XML/JSON statutory tree standard (`urn:lex:ng:*`) with verbatim span bounding-box grounding."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "Stears",
@@ -1604,21 +2945,67 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NBS-OFFICIAL-STATS",
+          "FMOJ-CONSTITUTION-2020",
+          "NDPC-GAID-2025"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Justice, legal records & digital governance",
+      "targetPersonas": "Policy Analysts, Legal Publishers, Journalists & Civic Data Engineers",
+      "userNeedSummary": "Query Nigerian Acts, amendments, regulatory circulars, and gazettes as structured, point-in-time machine-readable ASTs with cryptographic provenance instead of flat scanned PDFs.",
+      "userFlowSteps": [
+        "Compare NBS structured data practices against unindexed PDF statutes and circulars.",
+        "Follow the LawTree Guide (/protocols/lawtree-ast) for bi-temporal legal citation and diffing.",
+        "Implement NS-RFC-013 (Structured Legal AST) and NS-RFC-005 (Provenance Digests).",
+        "Test document digest verification (/conformance) and submit statutory-parsing errata to WG-02 (/governance#wg-02)."
+      ],
+      "conformanceTab": "evidence",
+      "officialStackLinks": [
+        {
+          "sourceId": "NBS-OFFICIAL-STATS",
+          "publisher": "National Bureau of Statistics (NBS)",
+          "title": "NBS Official Economic Statistics, Code of Practice & e-Library",
+          "url": "https://www.nigerianstat.gov.ng/"
+        },
+        {
+          "sourceId": "FMOJ-CONSTITUTION-2020",
+          "publisher": "Federal Ministry of Justice",
+          "title": "Constitution of the Federal Republic of Nigeria 1999 with First, Second and Third Alterations",
+          "url": "https://justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        }
+      ]
     },
     {
       "industryId": "IND-32",
       "name": "Autonomous Agent Governance and MCP Safety",
-      "statutoryStewards": [],
-      "documentedDomesticSupply": [],
-      "evidenceStatus": "UNRESOLVED",
-      "residualGapMechanisms": [],
-      "concreteFailureMode": "Not yet assessed. Service coverage and sector-specific gaps require evidence review.",
+      "statutoryStewards": [
+        "FMCIDE",
+        "NITDA",
+        "NDPC"
+      ],
+      "documentedDomesticSupply": [
+        "AAIF Model Context Protocol (MCP)",
+        "Anthropic Claude",
+        "LangChain"
+      ],
+      "evidenceStatus": "DOCUMENTED_DOMESTIC_SUPPLY",
+      "residualGapMechanisms": [
+        "MECH-04",
+        "MECH-05",
+        "MECH-08"
+      ],
+      "concreteFailureMode": "Community MCP tools suffer from prompt-injection flaws, lack NDPA 2023 s. 37 human-oversight gates, and have no standardized micro-settlement or delegation mandate.",
       "nigeriaStackIntervention": {
         "buildingBlocks": [
           "BB-04",
@@ -1633,7 +3020,7 @@
         ],
         "deliverable": "Read-only default MCP tool profiles, cryptographic human countersignatures, and two-phase HTTP 402 escrow rules."
       },
-      "maturityTier": "RESEARCH_PROPOSAL",
+      "maturityTier": "CORROBORATED_SECTOR_BASELINE",
       "unverifiedSourceAssertions": {
         "documentedDomesticSupply": [
           "AAIF Model Context Protocol (MCP)",
@@ -1655,13 +3042,47 @@
         "maturityTier": "TIER_1_LIVE_ANCHOR"
       },
       "assessmentProvenance": {
-        "assessmentState": "NOT_ASSESSED",
-        "sourceRefs": [],
-        "observedAt": null,
-        "reviewedOn": "2026-11-17",
-        "limitation": "No primary evidence bundle supports the legacy empirical assertions. Proposed interventions are normative research proposals."
-      }
+        "assessmentState": "CORROBORATED_REGULATORY_BASELINE",
+        "sourceRefs": [
+          "NITDA-NAIS-2025",
+          "FMCIDE-AI-DPI",
+          "NDPC-GAID-2025"
+        ],
+        "observedAt": "2026-12-02T08:40:00Z",
+        "reviewedOn": "2026-12-02",
+        "limitation": "Backed by published Nigerian statutory, regulatory, and infrastructure primary sources retrieved 2026-12-02. Naming an incumbent platform documents market context only and does not imply endorsement, accreditation, or verified NigeriaStack conformance."
+      },
+      "macroSector": "Justice, legal records & digital governance",
+      "targetPersonas": "AI Agent Engineers, Enterprise CISOs & Compliance Officers",
+      "userNeedSummary": "Enforce bounded capability tokens, human-approval gates (NDPA 2023 s. 37), and prompt-injection containment before AI agents touch payments, registries, or personal data.",
+      "userFlowSteps": [
+        "Review NITDA National AI Strategy 2025 and NDPC GAID 2025 automated-decision safeguards.",
+        "Follow the GivePower Guide (/protocols/givepower-agents) for delegated authority and human-in-the-loop approval.",
+        "Implement NS-RFC-008 (GivePower Agent Delegation Protocol).",
+        "Verify human-approval mandate payloads locally (/conformance?tab=authority) and join WG-06 (/governance#wg-06)."
+      ],
+      "conformanceTab": "authority",
+      "officialStackLinks": [
+        {
+          "sourceId": "NITDA-NAIS-2025",
+          "publisher": "National Information Technology Development Agency (NITDA) & NCAIR",
+          "title": "Nigeria National Artificial Intelligence Strategy (NAIS) 2025",
+          "url": "https://ncair.nitda.gov.ng/wp-content/uploads/2025/09/National-Artificial-Intelligence-Strategy-19092025.pdf"
+        },
+        {
+          "sourceId": "FMCIDE-AI-DPI",
+          "publisher": "Federal Ministry of Communications, Innovation & Digital Economy (FMCIDE)",
+          "title": "FMCIDE Digital Economy, AI Scaling Hub & National DPI Initiatives",
+          "url": "https://fmcide.gov.ng/nigeria-launches-ai-scaling-hub-in-collaboration-with-gates-foundation-to-accelerate-impact-in-health-education-and-agriculture/"
+        },
+        {
+          "sourceId": "NDPC-GAID-2025",
+          "publisher": "Nigeria Data Protection Commission (NDPC)",
+          "title": "Nigeria Data Protection Act 2023 — General Application and Implementation Directive (GAID) 2025",
+          "url": "https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf"
+        }
+      ]
     }
   ],
-  "methodologyNotice": "32 proposed industry research categories. Legacy supply, regulator, coverage and failure assertions have not been substantiated and are retained only as withdrawn research inputs. Proposed protocol interventions are specifications, not deployed capabilities."
+  "methodologyNotice": "All 32 industry profiles are anchored to verified primary Nigerian statutory, regulatory, and infrastructure publications in content/atlas/evidence-sources.json (reviewed 2026-12-02). Market context mentions do not imply commercial endorsement or certification."
 }

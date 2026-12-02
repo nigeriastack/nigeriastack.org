@@ -113,16 +113,32 @@ export function verifyDatasetIntegrity(root = process.cwd()) {
       assert.deepEqual(state.primaryEvidenceLinks, [], `${state.code}: candidate URLs belong to cell provenance`);
     }
   }
+  let assessedIndustries = 0;
   for (const industry of industries) {
-    assert.equal(industry.evidenceStatus, 'UNRESOLVED', `${industry.industryId}: assessed industries need an evidence model`);
-    assert.equal(industry.assessmentProvenance.assessmentState, 'NOT_ASSESSED');
-    assert.equal(industry.assessmentProvenance.observedAt, null);
-    refs(industry.assessmentProvenance.sourceRefs, industry.industryId);
-    assert.deepEqual(industry.documentedDomesticSupply, []);
-    assert.deepEqual(industry.statutoryStewards, []);
-    assert.deepEqual(industry.residualGapMechanisms, []);
+    const prov = industry.assessmentProvenance;
+    assert(prov && prov.reviewedOn, `${industry.industryId}: missing assessmentProvenance`);
+    date(prov.reviewedOn, `${industry.industryId}: reviewedOn`);
+    if (prov.assessmentState === 'CORROBORATED_REGULATORY_BASELINE') {
+      assessedIndustries++;
+      assert.equal(industry.evidenceStatus, 'DOCUMENTED_DOMESTIC_SUPPLY', `${industry.industryId}: expected DOCUMENTED_DOMESTIC_SUPPLY`);
+      assert.match(prov.observedAt ?? '', /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/, `${industry.industryId}: missing UTC observedAt`);
+      refs(prov.sourceRefs, industry.industryId, true);
+      assert(industry.statutoryStewards.length > 0, `${industry.industryId}: missing statutoryStewards`);
+      assert(industry.documentedDomesticSupply.length > 0, `${industry.industryId}: missing documentedDomesticSupply`);
+      assert(industry.residualGapMechanisms.length > 0, `${industry.industryId}: missing residualGapMechanisms`);
+      assert(industry.concreteFailureMode?.trim() && !/Not yet assessed/i.test(industry.concreteFailureMode), `${industry.industryId}: placeholder failure mode`);
+      assert(Array.isArray(industry.userFlowSteps) && industry.userFlowSteps.length >= 3, `${industry.industryId}: missing end-to-end userFlowSteps`);
+    } else {
+      assert.equal(industry.evidenceStatus, 'UNRESOLVED', `${industry.industryId}: assessed industries need an evidence model`);
+      assert.equal(prov.assessmentState, 'NOT_ASSESSED');
+      assert.equal(prov.observedAt, null);
+      refs(prov.sourceRefs, industry.industryId);
+      assert.deepEqual(industry.documentedDomesticSupply, []);
+      assert.deepEqual(industry.statutoryStewards, []);
+      assert.deepEqual(industry.residualGapMechanisms, []);
+    }
   }
-  return { structuralCounts: { industries: 32, jurisdictions: 37, stateCouncils, fctCouncils, councils: 774, modules: 14, cells: 296 }, epistemicIntegrity: 'PASS', empiricalReadinessAssessmentComplete: assessedCells === 296, assessedCells, unknownCells, councilNameAudit: identities, constitutionalCouncilIdentityValidationComplete: false };
+  return { structuralCounts: { industries: 32, assessedIndustries, jurisdictions: 37, stateCouncils, fctCouncils, councils: 774, modules: 14, cells: 296 }, epistemicIntegrity: 'PASS', empiricalReadinessAssessmentComplete: assessedCells === 296, assessedCells, unknownCells, councilNameAudit: identities, constitutionalCouncilIdentityValidationComplete: false };
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   console.log(JSON.stringify(verifyDatasetIntegrity(process.env.NS_DATASET_ROOT || process.cwd()), null, 2));
