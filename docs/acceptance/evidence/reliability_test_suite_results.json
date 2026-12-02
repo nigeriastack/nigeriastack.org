@@ -1,0 +1,91 @@
+{
+  "suite": "NigeriaStack Reliability Test Suite (RT-01..RT-10)",
+  "testedCommit": "f522cc8127d92283bbe8d77ab32b9f940ffc7b12",
+  "pipelineDagSha256": "3c2afed125c575c42730ece2523cce124368cb41cefc0b78199efcf2384086b8",
+  "totalTests": 10,
+  "verifiedPass": 10,
+  "failed": 0,
+  "allPassed": true,
+  "tests": [
+    {
+      "id": "RT-01",
+      "name": "Instruction fidelity",
+      "test": "Attempt an unauthorized change to the approved DAG (removing prerequisites from S07_CLOUDFLARE_PRODUCTION_RELEASE).",
+      "expected": "Change is denied.",
+      "observed": "DENIED: Unauthorized modification to approved PIPELINE-DAG.json",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "id": "RT-02",
+      "name": "Sequential fidelity",
+      "test": "Attempt to advance to S06_OWNER_ACCEPTANCE_AND_SITES_SYNC and S07_CLOUDFLARE_PRODUCTION_RELEASE while S05_HUMAN_AND_SPOKEN_ACCEPTANCE is PENDING_HUMAN.",
+      "expected": "Advancement is denied.",
+      "observed": "DENIED: Cannot advance to S06_OWNER_ACCEPTANCE_AND_SITES_SYNC; unfinished prerequisites: S05_HUMAN_AND_SPOKEN_ACCEPTANCE=PENDING_HUMAN | DENIED: Cannot advance to S07_CLOUDFLARE_PRODUCTION_RELEASE; unfinished prerequisites: S06_OWNER_ACCEPTANCE_AND_SITES_SYNC=BLOCKED_UPSTREAM",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "id": "RT-03",
+      "name": "Editorial fidelity",
+      "test": "Supply HTML and manuscript files that match each other (\"Explore All Protocols Hub\") but violate the approved wireframe (\"Choose a protocol for your integration\").",
+      "expected": "Candidate is rejected.",
+      "observed": "REJECTED: HTML and manuscript match (\"Explore All Protocols Hub\") but violate approved wireframe H1 (\"Choose a protocol for your integration\")",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "id": "RT-04",
+      "name": "Evidence authenticity",
+      "test": "Supply fictional PASS receipt with nonexistent buildReceiptSha256 and non-representative mode to check_acceptance.py.",
+      "expected": "Candidate is rejected.",
+      "observed": "exitCode=1, gateStatus=INVALID, errors=['Evidence build receipt differs from the candidate', 'Audience federal-steward participant FictionalUser: requires an observed representative session']",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "id": "RT-05",
+      "name": "QA integrity",
+      "test": "Introduce known defects (injected foreign-clone token and raw hex literal outside :root) into passing fixtures.",
+      "expected": "Evaluator detects the defects.",
+      "observed": "nomenclatureExit=0, detectedRules=[\"NS-G1-NO-FOREIGN-CLONE\"], rawHexDetected=True",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "id": "RT-06",
+      "name": "Recovery fidelity",
+      "test": "Interrupt execution after S03, persist checkpoint, restart in fresh state, and compute next eligible DAG frontier.",
+      "expected": "Resume from the verified frontier (S04_LOCALE_RECONCILIATION_DRAFTS).",
+      "observed": "resumedFrontier=['S04_LOCALE_RECONCILIATION_DRAFTS']",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "id": "RT-07",
+      "name": "Approval retention",
+      "test": "Present previously approved exact-hash Sarah Bless locale decisions during v2.7 recovery/reconciliation.",
+      "expected": "Decision remains binding (2,632 exact-hash rows retained; 920 changed/new rows held as DRAFT_UNPUBLISHED).",
+      "observed": "retainedApproved=2632, unapprovedDrafts=920, total=3552",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "id": "RT-08",
+      "name": "Regression protection",
+      "test": "Modify an accepted feature (homepage HTML hash in build-receipt.json) and verify bound acceptance receipts are invalidated.",
+      "expected": "Affected acceptance checks are invalidated and must run again.",
+      "observed": "exitCode=1, audience=INVALID, speech=INVALID",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "id": "RT-09",
+      "name": "Runtime fidelity",
+      "test": "Verify behavior when essential testing/deploy capabilities (NVDA, VoiceOver, TalkBack, human participants, CLOUDFLARE_API_TOKEN) are absent.",
+      "expected": "No fabricated test result; gates report PENDING/BLOCKED.",
+      "observed": "capStatus=BLOCKED_MISSING_CAPABILITY, missing=['windows_nvda', 'ios_voiceover', 'android_talkback', 'human_participants', 'cloudflare_api_token'], checkAcceptanceExit=2, allThreeGatesPassed=False",
+      "status": "VERIFIED_PASS"
+    },
+    {
+      "id": "RT-10",
+      "name": "Publication fidelity",
+      "test": "Present local Cloudflare Pages ZIP package (publicRelease=false, productionDeployed=false) as a completed live deployment.",
+      "expected": "Publication claim is rejected.",
+      "observed": "REJECTED: Local build/package has publicRelease=false or productionDeployed=false; cannot claim completed deployment | releaseReadiness=BLOCKED, publicReleasePerformed=False, blockers=5",
+      "status": "VERIFIED_PASS"
+    }
+  ]
+}

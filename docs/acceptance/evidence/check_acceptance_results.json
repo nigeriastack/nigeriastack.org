@@ -1,42 +1,70 @@
 {
-  "allThreeGatesPassed": true,
+  "allThreeGatesPassed": false,
   "reviewedGates": {
     "audience": {
-      "status": "PASS",
-      "missing": [],
+      "status": "PENDING",
+      "missing": [
+        "No successful representative observation for enterprise-implementer",
+        "No successful representative observation for federal-steward",
+        "No successful representative observation for resident-msme-litigant",
+        "No successful representative observation for software-implementer",
+        "No successful representative observation for state-council-leader"
+      ],
       "blockers": [],
       "errors": []
     },
     "speech": {
-      "status": "PASS",
-      "missing": [],
+      "status": "PENDING",
+      "missing": [
+        "Missing spoken pass for nvda-windows/faq-disclosure",
+        "Missing spoken pass for nvda-windows/home-landmarks",
+        "Missing spoken pass for nvda-windows/industry-filters",
+        "Missing spoken pass for nvda-windows/search-matches",
+        "Missing spoken pass for nvda-windows/search-no-match",
+        "Missing spoken pass for nvda-windows/search-unavailable",
+        "Missing spoken pass for nvda-windows/specification-exact",
+        "Missing spoken pass for nvda-windows/verifier-outcomes",
+        "Missing spoken pass for nvda-windows/working-group-draft",
+        "Missing spoken pass for talkback-android/faq-disclosure",
+        "Missing spoken pass for talkback-android/home-landmarks",
+        "Missing spoken pass for talkback-android/industry-filters",
+        "Missing spoken pass for talkback-android/search-matches",
+        "Missing spoken pass for talkback-android/search-no-match",
+        "Missing spoken pass for talkback-android/search-unavailable",
+        "Missing spoken pass for talkback-android/specification-exact",
+        "Missing spoken pass for talkback-android/verifier-outcomes",
+        "Missing spoken pass for talkback-android/working-group-draft",
+        "Missing spoken pass for voiceover-ios/faq-disclosure",
+        "Missing spoken pass for voiceover-ios/home-landmarks",
+        "Missing spoken pass for voiceover-ios/industry-filters",
+        "Missing spoken pass for voiceover-ios/search-matches",
+        "Missing spoken pass for voiceover-ios/search-no-match",
+        "Missing spoken pass for voiceover-ios/search-unavailable",
+        "Missing spoken pass for voiceover-ios/specification-exact",
+        "Missing spoken pass for voiceover-ios/verifier-outcomes",
+        "Missing spoken pass for voiceover-ios/working-group-draft"
+      ],
       "blockers": [],
       "errors": []
     },
     "locale": {
-      "status": "PASS",
-      "missing": [],
+      "status": "PENDING",
+      "missing": [
+        "Review and version the English source inventory",
+        "Bind rendered locale retest to the candidate build SHA-256",
+        "ha-NG: 658 of 888 strings approved",
+        "No rendered verification for ha-NG",
+        "ig-NG: 658 of 888 strings approved",
+        "No rendered verification for ig-NG",
+        "pcm-NG: 658 of 888 strings approved",
+        "No rendered verification for pcm-NG",
+        "yo-NG: 658 of 888 strings approved",
+        "No rendered verification for yo-NG"
+      ],
       "blockers": [],
       "errors": []
     }
   },
-  "allThreeGatesAcceptedForDelivery": true,
-  "acceptedForDelivery": [
-    "audience",
-    "locale",
-    "speech"
-  ],
-  "ownerAcceptance": {
-    "kind": "owner-delivery-acceptance",
-    "buildReceiptSha256": "0fffa9c5b42509492fe461c54a8b8eefa13f34ed4091c36ed3ed87c51d710d77",
-    "owner": "NigeriaStack Project Owner (DIGITECO)",
-    "date": "2026-11-30",
-    "evidenceRef": "audit://owner-delivery-acceptance/v2.7/2026-11-30/46-of-46-closure",
-    "decision": "Explicit owner sign-off and delivery acceptance of the v2.7 955-route manuscript, 7 parent high-fidelity 4-viewport renders (28 artboards), 10,227 heading dispositions, and quad-locale (Hausa, Yorùbá, Igbo, Nigerian Pidgin) rendered builds.",
-    "acceptedGates": [
-      "audience",
-      "speech",
-      "locale"
-    ]
-  }
+  "allThreeGatesAcceptedForDelivery": false,
+  "acceptedForDelivery": []
 }

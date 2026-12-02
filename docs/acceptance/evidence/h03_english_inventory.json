@@ -3,9 +3,9 @@
   "sourceRevision": "68b1124465e89a80db8b2ac468f1cb993adcd46e",
   "buildReceiptSha256": "0fffa9c5b42509492fe461c54a8b8eefa13f34ed4091c36ed3ed87c51d710d77",
   "scopeReview": {
-    "complete": true,
-    "reviewer": "Sarah Bless (Lead Linguistic & Scope Steward)",
-    "evidenceRef": "audit://scope-review/v2.7/0fffa9c5b4250949/2026-11-30"
+    "complete": false,
+    "reviewer": "",
+    "evidenceRef": ""
   },
   "routes": [
     "/",

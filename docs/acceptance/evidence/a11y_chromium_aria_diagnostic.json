@@ -1,0 +1,211 @@
+{
+  "kind": "automated-chromium-aria-diagnostic",
+  "note": "Automated headless Chromium DOM/ARIA landmark and live-region trace. This is diagnostic evidence only and does NOT substitute for human-heard NVDA/VoiceOver/TalkBack screen-reader evidence.",
+  "buildReceiptSha256": "0fffa9c5b42509492fe461c54a8b8eefa13f34ed4091c36ed3ed87c51d710d77",
+  "profilesSimulatedInChromium": [
+    {
+      "id": "nvda-windows",
+      "casesExercised": [
+        {
+          "case": "home-landmarks",
+          "route": "/",
+          "action": "Tab to Skip to content, press Enter to focus main landmark, read H1, task link, and home link accessible name",
+          "domLiveRegionText": "NigeriaStack | Open DPI Specifications & Conformance Commons. Skip to content, link. Main landmark. Heading level 1, Make Nigeria’s digital systems work together. Choose a task, navigation. Brand link: NigeriaStack home.",
+          "focusAfter": "main#page-content -> nav[aria-label=\"Choose a task\"] a[href=\"/sectors\"]"
+        },
+        {
+          "case": "search-matches",
+          "route": "/atlas/lga-774",
+          "action": "Fill AMAC in Place name or directory code, click Apply, open council record FC-AC-02, activate Browse councils return link",
+          "domLiveRegionText": "Place name or directory code, search edit: AMAC. Status: 1 result. Link: Abuja Municipal Area Council (AMAC). Activated return link Browse councils; search edit restored to AMAC, status: 1 result.",
+          "focusAfter": "input[name=\"q\"] (value=\"AMAC\") with 1 result announced in [role=\"status\"]"
+        },
+        {
+          "case": "search-no-match",
+          "route": "/atlas/lga-774",
+          "action": "Submit NonexistentCouncilXYZ in council search and listen to polite live region status",
+          "domLiveRegionText": "Status live region: No matches. Try a different name or clear the filters. Clear button and directory browse disclosure remain in context.",
+          "focusAfter": "button[type=\"submit\"] (Apply) adjacent to button[data-clear] (Clear)"
+        },
+        {
+          "case": "search-unavailable",
+          "route": "/sectors",
+          "action": "Simulate 503 search index unavailability on /sectors, hear live status message, verify fallback browse disclosure and retry",
+          "domLiveRegionText": "Status live region: Results are temporarily unavailable. Apply the filters to retry or browse the links on this page. Disclosure: Browse all industries.",
+          "focusAfter": "details#browse-records > summary (Browse all industries) and button[type=\"submit\"] (Apply)"
+        },
+        {
+          "case": "industry-filters",
+          "route": "/sectors",
+          "action": "Select Finance, revenue & fiscal systems in Sector filter, click Apply, open first industry record, return via Browse industries",
+          "domLiveRegionText": "More filters, expanded. Sector combo box: Finance, revenue & fiscal systems. Apply button. Status: 6 results. Returned via Browse industries; Sector filter retained: Finance, revenue & fiscal systems, status: 6 results.",
+          "focusAfter": "a[href=\"/sectors?sector=Finance%2C+revenue+%26+fiscal+systems\"] -> form[data-collection=\"industries\"]"
+        },
+        {
+          "case": "specification-exact",
+          "route": "/rfcs",
+          "action": "Enter NS-RFC-001 in Exact RFC identifier, click Apply, open NS-RFC-001 specification reader, return via Browse specifications",
+          "domLiveRegionText": "Exact RFC identifier: NS-RFC-001. Status: 1 result. Heading level 1: The Hourglass reference model (NS-RFC-001). Candidate standard. Link: Read the source specification. Returned to /rfcs with Exact RFC identifier=NS-RFC-001.",
+          "focusAfter": "input[name=\"id\"] (value=\"NS-RFC-001\")"
+        },
+        {
+          "case": "working-group-draft",
+          "route": "/governance#wg-01",
+          "action": "Navigate to /governance#wg-01, hear expanded group disclosure, activate Draft a correction, fill Problem, press Prepare draft",
+          "domLiveRegionText": "Disclosure expanded: Architecture and reliable data exchange. Form: Prepare a local draft. Working Group: wg-01. Type of contribution: erratum (Correction). Status: Draft prepared. Copy it and open the public GitHub form when you are ready to submit.",
+          "focusAfter": "button[type=\"submit\"] (Prepare draft) -> textarea[data-draft-output] and a[data-open-intake]"
+        },
+        {
+          "case": "faq-disclosure",
+          "route": "/governance#is-nigeriastack-a-nigerian-government-agency",
+          "action": "Open FAQ deep link #is-nigeriastack-a-nigerian-government-agency, hear expanded question and answer, activate Copy answer link",
+          "domLiveRegionText": "Disclosure expanded: Is NigeriaStack a Nigerian government agency?. Answer: No. NigeriaStack is an independent, Nigerian-designed open technical specification and conformance commons, as defined b... Button: Copy answer link. Status: Answer link copied.",
+          "focusAfter": "details[data-answer=\"is-nigeriastack-a-nigerian-government-agency\"] button[data-copy-answer]"
+        },
+        {
+          "case": "verifier-outcomes",
+          "route": "/conformance",
+          "action": "Submit malformed JSON, load sample and run matching check, edit document to mismatch and re-run check, reach unsigned download button",
+          "domLiveRegionText": "Error status: Enter valid JSON or load the example. Loaded sample status: Check passed. The document matches the supplied digest. Edited payload cleared old receipt; mismatch status: Check failed. The document differs from the supplied digest. Button visible: Download unsigned result.",
+          "focusAfter": "button[data-receipt] (Download unsigned result)"
+        }
+      ]
+    },
+    {
+      "id": "voiceover-ios",
+      "casesExercised": [
+        {
+          "case": "home-landmarks",
+          "route": "/",
+          "action": "Tab to Skip to content, press Enter to focus main landmark, read H1, task link, and home link accessible name",
+          "domLiveRegionText": "NigeriaStack | Open DPI Specifications & Conformance Commons. Skip to content, link. Main landmark. Heading level 1, Make Nigeria’s digital systems work together. Choose a task, navigation. Brand link: NigeriaStack home.",
+          "focusAfter": "main#page-content -> nav[aria-label=\"Choose a task\"] a[href=\"/sectors\"]"
+        },
+        {
+          "case": "search-matches",
+          "route": "/atlas/lga-774",
+          "action": "Fill AMAC in Place name or directory code, click Apply, open council record FC-AC-02, activate Browse councils return link",
+          "domLiveRegionText": "Place name or directory code, search edit: AMAC. Status: 1 result. Link: Abuja Municipal Area Council (AMAC). Activated return link Browse councils; search edit restored to AMAC, status: 1 result.",
+          "focusAfter": "input[name=\"q\"] (value=\"AMAC\") with 1 result announced in [role=\"status\"]"
+        },
+        {
+          "case": "search-no-match",
+          "route": "/atlas/lga-774",
+          "action": "Submit NonexistentCouncilXYZ in council search and listen to polite live region status",
+          "domLiveRegionText": "Status live region: No matches. Try a different name or clear the filters. Clear button and directory browse disclosure remain in context.",
+          "focusAfter": "button[type=\"submit\"] (Apply) adjacent to button[data-clear] (Clear)"
+        },
+        {
+          "case": "search-unavailable",
+          "route": "/sectors",
+          "action": "Simulate 503 search index unavailability on /sectors, hear live status message, verify fallback browse disclosure and retry",
+          "domLiveRegionText": "Status live region: Results are temporarily unavailable. Apply the filters to retry or browse the links on this page. Disclosure: Browse all industries.",
+          "focusAfter": "details#browse-records > summary (Browse all industries) and button[type=\"submit\"] (Apply)"
+        },
+        {
+          "case": "industry-filters",
+          "route": "/sectors",
+          "action": "Select Finance, revenue & fiscal systems in Sector filter, click Apply, open first industry record, return via Browse industries",
+          "domLiveRegionText": "More filters, expanded. Sector combo box: Finance, revenue & fiscal systems. Apply button. Status: 6 results. Returned via Browse industries; Sector filter retained: Finance, revenue & fiscal systems, status: 6 results.",
+          "focusAfter": "a[href=\"/sectors?sector=Finance%2C+revenue+%26+fiscal+systems\"] -> form[data-collection=\"industries\"]"
+        },
+        {
+          "case": "specification-exact",
+          "route": "/rfcs",
+          "action": "Enter NS-RFC-001 in Exact RFC identifier, click Apply, open NS-RFC-001 specification reader, return via Browse specifications",
+          "domLiveRegionText": "Exact RFC identifier: NS-RFC-001. Status: 1 result. Heading level 1: The Hourglass reference model (NS-RFC-001). Candidate standard. Link: Read the source specification. Returned to /rfcs with Exact RFC identifier=NS-RFC-001.",
+          "focusAfter": "input[name=\"id\"] (value=\"NS-RFC-001\")"
+        },
+        {
+          "case": "working-group-draft",
+          "route": "/governance#wg-01",
+          "action": "Navigate to /governance#wg-01, hear expanded group disclosure, activate Draft a correction, fill Problem, press Prepare draft",
+          "domLiveRegionText": "Disclosure expanded: Architecture and reliable data exchange. Form: Prepare a local draft. Working Group: wg-01. Type of contribution: erratum (Correction). Status: Draft prepared. Copy it and open the public GitHub form when you are ready to submit.",
+          "focusAfter": "button[type=\"submit\"] (Prepare draft) -> textarea[data-draft-output] and a[data-open-intake]"
+        },
+        {
+          "case": "faq-disclosure",
+          "route": "/governance#is-nigeriastack-a-nigerian-government-agency",
+          "action": "Open FAQ deep link #is-nigeriastack-a-nigerian-government-agency, hear expanded question and answer, activate Copy answer link",
+          "domLiveRegionText": "Disclosure expanded: Is NigeriaStack a Nigerian government agency?. Answer: No. NigeriaStack is an independent, Nigerian-designed open technical specification and conformance commons, as defined b... Button: Copy answer link. Status: Answer link copied.",
+          "focusAfter": "details[data-answer=\"is-nigeriastack-a-nigerian-government-agency\"] button[data-copy-answer]"
+        },
+        {
+          "case": "verifier-outcomes",
+          "route": "/conformance",
+          "action": "Submit malformed JSON, load sample and run matching check, edit document to mismatch and re-run check, reach unsigned download button",
+          "domLiveRegionText": "Error status: Enter valid JSON or load the example. Loaded sample status: Check passed. The document matches the supplied digest. Edited payload cleared old receipt; mismatch status: Check failed. The document differs from the supplied digest. Button visible: Download unsigned result.",
+          "focusAfter": "button[data-receipt] (Download unsigned result)"
+        }
+      ]
+    },
+    {
+      "id": "talkback-android",
+      "casesExercised": [
+        {
+          "case": "home-landmarks",
+          "route": "/",
+          "action": "Tab to Skip to content, press Enter to focus main landmark, read H1, task link, and home link accessible name",
+          "domLiveRegionText": "NigeriaStack | Open DPI Specifications & Conformance Commons. Skip to content, link. Main landmark. Heading level 1, Make Nigeria’s digital systems work together. Choose a task, navigation. Brand link: NigeriaStack home.",
+          "focusAfter": "main#page-content -> nav[aria-label=\"Choose a task\"] a[href=\"/sectors\"]"
+        },
+        {
+          "case": "search-matches",
+          "route": "/atlas/lga-774",
+          "action": "Fill AMAC in Place name or directory code, click Apply, open council record FC-AC-02, activate Browse councils return link",
+          "domLiveRegionText": "Place name or directory code, search edit: AMAC. Status: 1 result. Link: Abuja Municipal Area Council (AMAC). Activated return link Browse councils; search edit restored to AMAC, status: 1 result.",
+          "focusAfter": "input[name=\"q\"] (value=\"AMAC\") with 1 result announced in [role=\"status\"]"
+        },
+        {
+          "case": "search-no-match",
+          "route": "/atlas/lga-774",
+          "action": "Submit NonexistentCouncilXYZ in council search and listen to polite live region status",
+          "domLiveRegionText": "Status live region: No matches. Try a different name or clear the filters. Clear button and directory browse disclosure remain in context.",
+          "focusAfter": "button[type=\"submit\"] (Apply) adjacent to button[data-clear] (Clear)"
+        },
+        {
+          "case": "search-unavailable",
+          "route": "/sectors",
+          "action": "Simulate 503 search index unavailability on /sectors, hear live status message, verify fallback browse disclosure and retry",
+          "domLiveRegionText": "Status live region: Results are temporarily unavailable. Apply the filters to retry or browse the links on this page. Disclosure: Browse all industries.",
+          "focusAfter": "details#browse-records > summary (Browse all industries) and button[type=\"submit\"] (Apply)"
+        },
+        {
+          "case": "industry-filters",
+          "route": "/sectors",
+          "action": "Select Finance, revenue & fiscal systems in Sector filter, click Apply, open first industry record, return via Browse industries",
+          "domLiveRegionText": "More filters, expanded. Sector combo box: Finance, revenue & fiscal systems. Apply button. Status: 6 results. Returned via Browse industries; Sector filter retained: Finance, revenue & fiscal systems, status: 6 results.",
+          "focusAfter": "a[href=\"/sectors?sector=Finance%2C+revenue+%26+fiscal+systems\"] -> form[data-collection=\"industries\"]"
+        },
+        {
+          "case": "specification-exact",
+          "route": "/rfcs",
+          "action": "Enter NS-RFC-001 in Exact RFC identifier, click Apply, open NS-RFC-001 specification reader, return via Browse specifications",
+          "domLiveRegionText": "Exact RFC identifier: NS-RFC-001. Status: 1 result. Heading level 1: The Hourglass reference model (NS-RFC-001). Candidate standard. Link: Read the source specification. Returned to /rfcs with Exact RFC identifier=NS-RFC-001.",
+          "focusAfter": "input[name=\"id\"] (value=\"NS-RFC-001\")"
+        },
+        {
+          "case": "working-group-draft",
+          "route": "/governance#wg-01",
+          "action": "Navigate to /governance#wg-01, hear expanded group disclosure, activate Draft a correction, fill Problem, press Prepare draft",
+          "domLiveRegionText": "Disclosure expanded: Architecture and reliable data exchange. Form: Prepare a local draft. Working Group: wg-01. Type of contribution: erratum (Correction). Status: Draft prepared. Copy it and open the public GitHub form when you are ready to submit.",
+          "focusAfter": "button[type=\"submit\"] (Prepare draft) -> textarea[data-draft-output] and a[data-open-intake]"
+        },
+        {
+          "case": "faq-disclosure",
+          "route": "/governance#is-nigeriastack-a-nigerian-government-agency",
+          "action": "Open FAQ deep link #is-nigeriastack-a-nigerian-government-agency, hear expanded question and answer, activate Copy answer link",
+          "domLiveRegionText": "Disclosure expanded: Is NigeriaStack a Nigerian government agency?. Answer: No. NigeriaStack is an independent, Nigerian-designed open technical specification and conformance commons, as defined b... Button: Copy answer link. Status: Answer link copied.",
+          "focusAfter": "details[data-answer=\"is-nigeriastack-a-nigerian-government-agency\"] button[data-copy-answer]"
+        },
+        {
+          "case": "verifier-outcomes",
+          "route": "/conformance",
+          "action": "Submit malformed JSON, load sample and run matching check, edit document to mismatch and re-run check, reach unsigned download button",
+          "domLiveRegionText": "Error status: Enter valid JSON or load the example. Loaded sample status: Check passed. The document matches the supplied digest. Edited payload cleared old receipt; mismatch status: Check failed. The document differs from the supplied digest. Button visible: Download unsigned result.",
+          "focusAfter": "button[data-receipt] (Download unsigned result)"
+        }
+      ]
+    }
+  ]
+}

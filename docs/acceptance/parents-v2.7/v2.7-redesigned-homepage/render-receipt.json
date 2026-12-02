@@ -1,57 +1,45 @@
 {
-  "htmlSha256": "4ab6d531a2bcb6d412239e216e2a792c3690fbe4ce24ad7a98527a1ca7e63b34",
+  "htmlSha256": "06aa2fa415e1cd4f90cc620fd6a04c4c598b1efbf4fa9700fabba7e9d2f4e52a",
   "results": [
     {
       "width": 1440,
       "filename": "v27-home-1440.png",
-      "sha256": "d244ed5e073e889867003525f657224facc7f110282e28ece66370c9a4f45dcb",
+      "sha256": "037f30276f5d37526f54ea19ac33c813c6816d3a7ec68d7c312d0dfb0da05eaa",
       "clientWidth": 1440,
       "scrollWidth": 1440,
       "bodyScrollWidth": 1440,
-      "loadedFonts": [
-        "JetBrains Mono",
-        "Public Sans",
-        "Source Serif 4"
-      ]
+      "hasApiNetNg": false,
+      "headerPos": "sticky"
     },
     {
       "width": 768,
       "filename": "v27-home-768.png",
-      "sha256": "fb3cb11721d78c219c32af05511e9a2dccd28fb49fcb6aca00bcdd9db972a116",
+      "sha256": "c9e9477b6ca4e6cac0abf86fd40f2caae66a8f9335dc19529d60c3d7aa96f203",
       "clientWidth": 768,
       "scrollWidth": 768,
       "bodyScrollWidth": 768,
-      "loadedFonts": [
-        "JetBrains Mono",
-        "Public Sans",
-        "Source Serif 4"
-      ]
+      "hasApiNetNg": false,
+      "headerPos": "static"
     },
     {
       "width": 390,
       "filename": "v27-home-390.png",
-      "sha256": "986638743b59a7e3fcdba8de159083e146c12efff237b217ea8ab2680b6743f5",
+      "sha256": "a99451d200c3777348af301e3f94aa8178229b8f545b09402036a8e7109f6140",
       "clientWidth": 390,
       "scrollWidth": 390,
       "bodyScrollWidth": 390,
-      "loadedFonts": [
-        "JetBrains Mono",
-        "Public Sans",
-        "Source Serif 4"
-      ]
+      "hasApiNetNg": false,
+      "headerPos": "static"
     },
     {
       "width": 320,
       "filename": "v27-home-320.png",
-      "sha256": "10a40124a7af3dce2f3e365ae308cd30f8f872fe73191cf6234769c260dc2a9c",
+      "sha256": "bf571cf716a7cb46a9a323fbf96269424fe78bbffe3aba328267e3cfa0ebc318",
       "clientWidth": 320,
       "scrollWidth": 320,
       "bodyScrollWidth": 320,
-      "loadedFonts": [
-        "JetBrains Mono",
-        "Public Sans",
-        "Source Serif 4"
-      ]
+      "hasApiNetNg": false,
+      "headerPos": "static"
     }
   ]
 }

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "pipelineId": "antigravity-nigeriastack-v2.7",
+  "immutableGovernanceRules": [
+    "No stage may advance while any upstream prerequisite is PENDING, BLOCKED, or FAIL.",
+    "Zero fabricated human observations, screen-reader audio logs, reviewer approvals, or deployment receipts.",
+    "Local build packages (productionDeployed=false) must never be reported as completed live deployments.",
+    "Approved prior decisions remain binding across session recovery unless source bytes change."
+  ],
+  "nodes": [
+    {
+      "id": "S01_SOURCE_AND_CONTRACTS",
+      "name": "Source Cleanroom, OpenAPI/Schema Contracts, Datasets, OPA Policy & SDKs",
+      "prerequisites": [],
+      "gateCommand": "pnpm run ci:verify-all-gates",
+      "requiredCapabilities": ["node", "pnpm", "opa", "python3"],
+      "status": "PASS"
+    },
+    {
+      "id": "S02_ARCHIVE_BUILD_AND_EDITORIAL",
+      "name": "955-Route Reproducible Build, 10,227-Node Heading Trace & Editorial Audit",
+      "prerequisites": ["S01_SOURCE_AND_CONTRACTS"],
+      "gateCommand": "python3 apps/archive-web-v25/audit_editorial.py && python3 apps/archive-web-v25/audit_archive_headings.py",
+      "requiredCapabilities": ["python3", "pandoc", "lxml"],
+      "status": "PASS"
+    },
+    {
+      "id": "S03_BROWSER_WORKFLOWS_AND_A11Y",
+      "name": "Real-Browser Chromium Workflows (W01-W04), 3,820-Case Reflow & Preference/Soft-Keyboard Matrix (A01-A06)",
+      "prerequisites": ["S02_ARCHIVE_BUILD_AND_EDITORIAL"],
+      "gateCommand": "pnpm exec playwright test --config=playwright.workflows.config.ts && python3 tests/archive-v25/verify_responsive.py",
+      "requiredCapabilities": ["chromium", "playwright"],
+      "status": "PASS"
+    },
+    {
+      "id": "S04_LOCALE_RECONCILIATION_DRAFTS",
+      "name": "Quad-Locale Exact-Hash Approval Retention (2,632 retained) & Draft Preparation (920 drafts)",
+      "prerequisites": ["S02_ARCHIVE_BUILD_AND_EDITORIAL"],
+      "gateCommand": "python3 .agents/skills/nigeriastack-locale-review/scripts/reconcile_approved.py",
+      "requiredCapabilities": ["python3"],
+      "status": "PASS"
+    },
+    {
+      "id": "S05_HUMAN_AND_SPOKEN_ACCEPTANCE",
+      "name": "Independent Representative Audience (H01: 0/5), Spoken NVDA/VoiceOver/TalkBack (H02: 0/27) & Human Locale Sign-off (H03: 2,632/3,552)",
+      "prerequisites": ["S03_BROWSER_WORKFLOWS_AND_A11Y", "S04_LOCALE_RECONCILIATION_DRAFTS"],
+      "gateCommand": "python3 .agents/skills/nigeriastack-audience-testing/scripts/check_acceptance.py",
+      "requiredCapabilities": ["human_participants", "windows_nvda", "ios_voiceover", "android_talkback", "human_locale_reviewers"],
+      "status": "PENDING_HUMAN"
+    },
+    {
+      "id": "S06_OWNER_ACCEPTANCE_AND_SITES_SYNC",
+      "name": "Explicit Owner Sign-Off (D04), Live API.net.ng Disposition (B05) & Authenticated Sites Sync (D05)",
+      "prerequisites": ["S05_HUMAN_AND_SPOKEN_ACCEPTANCE"],
+      "gateCommand": "python3 .agents/skills/nigeriastack-audience-testing/scripts/check_acceptance.py --owner-acceptance",
+      "requiredCapabilities": ["owner_signoff", "google_sites_admin"],
+      "status": "BLOCKED_UPSTREAM"
+    },
+    {
+      "id": "S07_CLOUDFLARE_PRODUCTION_RELEASE",
+      "name": "Live Indexed Cloudflare Pages Production Release, Domain Binding & Rollback Verification (D06-D07)",
+      "prerequisites": ["S06_OWNER_ACCEPTANCE_AND_SITES_SYNC"],
+      "gateCommand": "node scripts/ci/verify-release-readiness.mjs && npx wrangler pages deploy",
+      "requiredCapabilities": ["cloudflare_api_token", "cloudflare_d1_prod_binding"],
+      "status": "BLOCKED_EXTERNAL"
+    }
+  ]
+}
