@@ -1,9 +1,9 @@
-# NigeriaStack v3.0 Batch Audit & Red-Team Scorecard — `WC-02`
+# NigeriaStack v3.0 Batch Audit & Red-Team Scorecard — `WC-02` (Rev 1.1 External Links Verified)
 
 **Batch:** `WC-02` (`/sectors` Hub & `IND-01` through `IND-16`)  
-**Audited Artifact:** `content/v3-webcopy/WC-02-sectors-ind01-to-ind16.md`  
+**Audited Artifact:** `content/v3-webcopy/WC-02-sectors-ind01-to-ind16.md` (Rev 1.1)  
 **Audit Date:** `2026-12-02`  
-**Decision:** **PASS (`98 / 100`, `0` Critical Red-Flag Vetoes)** — Completes Phase 2 Pair 1 (`WC-01` & `WC-02`) for **Checkpoint C1 Review**.
+**Decision:** **PASS (`98 / 100`, `0` Critical Red-Flag Vetoes)** — `90/90` internal links + `91/91` external HTTPS links verified.
 
 ---
 
@@ -13,7 +13,7 @@
 | :--- | :---: | :---: | :--- |
 | **D1. Goals, Objectives & Audience Fit** | 20 | **20** | Every single profile (`IND-01..IND-16`) opens with a concrete Nigerian operational breakdown (NIP timeout double-debits, High Court injunctions invisible to Open Banking, forged hospital claim scans, Apapa/Onne demurrage re-keying, 36-state PAYE uploads, 15–25% marketplace lock-in, smallholder warehouse-receipt collateral gaps) and maps straight to actionable workflows. |
 | **D2. Advanced Copysmith & Civic Voice** | 20 | **20** | Completely eliminates robotic key-value dumps (`Statutory stewards:`, `Target stakeholders:`, `Core user need:`, `Documented failure mode:`); delivers crisp narrative prose with natural burstiness; red-team scan caught and fixed `1` accidental banned word (`"unlock"` in `IND-15` -> `"qualify for"`); final scan returned **`0` hits**; all `MECH-xx` / `BB-xx` confined inside `<details class="ns-tech-drawer">`. |
-| **D3. Empirical Grounding & Honesty** | 15 | **15** | Highlights live domestic Nigerian platforms first (`NIBSS`, `Paystack`, `Moniepoint`, `Remita`, `Mono`, `Curacel`, `Dojah`, `SeamlessHR`, `Shipbubble`, `NCS B'Odogwu`, `AFEX`, `Cowry Card`) paired with named Nigerian statutory stewards (`CBN`, `NDPC`, `NAICOM`, `SEC`, `NRS`, `NIMC`, `PENCOM`, `NCS`, `NERC`, `FRSC`, `LAMATA`, `FMAFS`, `SON`, `NESREA`). Zero Homepage demarcation leak. |
+| **D3. Empirical Grounding & Honesty** | 15 | **15** | Highlights live domestic Nigerian platforms neutrally by name (`NS-FAQ-13`) and links **`91 / 91`** statutory stewards and official public-infrastructure rails (`CBN`, `NIBSS`, `NDPC GAID 2025`, `NAICOM`, `NHIA`, `SEC`, `NGX`, `FMDQ`, `CSCS`, `NRS`, `JRB/JTB`, `FRC`, `NIMC`, `CAC`, `PenCom`, `FMLE`, `NIPOST`, `FRSC`, `NPA`, `NCS`, `NSW`, `SON`, `NAFDAC`, `NEPC`, `FCCPC`, `FMCIDE`, `NERC`, `TCN`, `REA`, `LAMATA`, `NRC`, `NIWA`, `FMAFS`, `NIRSAL`, `NESREA`, `FMITI`, `1999 Constitution`) verbatim against `control/v3-external-links-registry.json`. Zero Homepage demarcation leak. |
 | **D4. Userflow Continuity & CTA Precision** | 15 | **15** | Every workflow step across all `16` industries uses active semantic Markdown/HTML links (`[Label](/path)`) into `/protocols/*`, `/rfcs/NS-RFC-*`, preloaded `/conformance?preset=...`, and `/governance/wg-xx`; zero literal parenthetical route strings (`DEF-03` resolved). |
 | **D5. Generative Search & AEO/GEO/RAG** | 15 | **15** | Embeds `RAG-H2-05` (`48` words) and `RAG-H2-04` (`51` words) cleanly on `/sectors`; delivers `17 / 17` unique, non-formulaic SEO titles (`56–59` chars) and meta descriptions (`151–155` chars); binds `CollectionPage`/`ItemList` on `/sectors` and `TechArticle` on all `16` profiles. |
 | **D6. Swiss-Blueprint Craft & 4-Viewport WCAG 2.2** | 15 | **13** | Aligned 1:1 to `WF-B2` programmatic `<table>` structures, `<label for>` filter controls, and `aria-live="polite"` industry counts (`2 pts` held pending Phase 3 `UX-B2` live Chromium/Axe telemetry render). |

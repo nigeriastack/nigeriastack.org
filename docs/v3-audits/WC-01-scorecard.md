@@ -1,9 +1,9 @@
-# NigeriaStack v3.0 Batch Audit & Red-Team Scorecard — `WC-01`
+# NigeriaStack v3.0 Batch Audit & Red-Team Scorecard — `WC-01` (Rev 1.1 External Links Verified)
 
 **Batch:** `WC-01` (Global Chrome, Balanced 4-Column Footer, Homepage `/` & Global Search `/search`)  
-**Audited Artifact:** `content/v3-webcopy/WC-01-chrome-home-search.md`  
+**Audited Artifact:** `content/v3-webcopy/WC-01-chrome-home-search.md` (Rev 1.1)  
 **Audit Date:** `2026-12-02`  
-**Decision:** **PASS (`98 / 100`, `0` Critical Red-Flag Vetoes)** — Unlocks `WC-02`.
+**Decision:** **PASS (`98 / 100`, `0` Critical Red-Flag Vetoes)** — `48/48` internal links + `28/28` external HTTPS links verified.
 
 ---
 
@@ -13,7 +13,7 @@
 | :--- | :---: | :---: | :--- |
 | **D1. Goals, Objectives & Audience Fit** | 20 | **20** | Opens `/` directly on real Nigerian coordination breakdowns (double-debited transfers on weak mobile links, offline court orders, conflicting market levies) rather than generic abstract slogans; cleanly divides Operational Execution (*Implementers & Engineers*) from Evaluation & Civic Oversight (*Architects, Regulators & Citizens*) plus `?intent=` filtering on `/search`. |
 | **D2. Advanced Copysmith & Civic Voice** | 20 | **20** | Meets every Ultra-Humanization prose standard: natural sentence-length burstiness (`6` to `22` words), zero AI transition crutches, active human verbs, Podmajersky 4-step cadence, plain-language civic terminology ready for `+35%` quad-locale translation (English, Hausa, Yorùbá, Igbo, Pidgin). |
-| **D3. Empirical Grounding & Honesty** | 15 | **15** | Strictly enforces Homepage-Footer-Only demarcation (`"Independent open specification & conformance commons (CC0-1.0) · Not a federal regulator or payment switch [Charter]"` appears ONLY in `/` footer and is absent from header and `/search`); grounds all Scope Ledger numbers (`32`, `14`, `36+FCT`, `774`, `6`) in `v3-route-manifest-895.json`. |
+| **D3. Empirical Grounding & Honesty** | 15 | **15** | Strictly enforces Homepage-Footer-Only demarcation (`/` footer only, absent from header and `/search`); grounds all Scope Ledger numbers in `v3-route-manifest-895.json`; maps **`28 / 28`** external HTTPS links (`DIGITECO`, `CC0-1.0`, `Apache-2.0`, all `7` official `github.com/nigeriastack/*` repos, `NIMC`, `CAC`, `NIBSS`, `NRS`, `CBN`, `NDPC`, `NJC`) verbatim against `control/v3-external-links-registry.json`. |
 | **D4. Userflow Continuity & CTA Precision** | 15 | **15** | Every primary CTA uses active semantic Markdown/HTML links (`[Label](/path)`); zero raw inline paths (`(/...)`), zero double-escaped `&amp;`; `/search` persists `?q=&scope=&intent=` for Browser Back and provides a constructive zero-result reset + 6 collection links. |
 | **D5. Generative Search & AEO/GEO/RAG** | 15 | **15** | Embeds `RAG-H2-01` (`49` words), `RAG-H2-02` (`54` words), and `RAG-H2-03` (`54` words) strictly under the `65`-word cap; defines distinct non-formulaic SEO titles/descriptions (`58`/`52` chars), `WebSite` + `Organization` + `SearchAction` + `SearchResultsPage` JSON-LD, and programmatic `<table>` equivalent for the 5-Layer Hourglass. |
 | **D6. Swiss-Blueprint Craft & 4-Viewport WCAG 2.2** | 15 | **13** | All copy slots include explicit `<label for>`, `aria-live="polite"`, skip link, balanced 4-column footer links, and `+35%` quad-locale wrap-safe navigation (`2 pts` held pending Phase 3 `UX-B1` live Chromium/Axe telemetry render). |
