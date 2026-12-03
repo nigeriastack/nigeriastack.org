@@ -1,6 +1,6 @@
-# NigeriaStack v3.0 ASCII Wireframes — Batch `WF-B4` (Sub-National Atlas, Governance & 6 Autonomous Working Group Sub-Portals)
+# NigeriaStack v3.0 ASCII Wireframes — Batch `WF-B4` (Rev 1.1: Sub-National Atlas, Governance & 6 Autonomous WG Sub-Portals)
 
-**Batch ID:** `WF-B4` (Phase 1 of 4 — Phase 1 Closing Batch)  
+**Batch ID:** `WF-B4` (Phase 1 of 4 · Rev 1.1 Re-Audit)  
 **Covered Routes (`821` routes):**
 - `/atlas`, `/atlas/states`, `/atlas/lga-774` — Sub-National Atlas Discovery Hubs (`3`)
 - `/atlas/states/{37 codes}` — 36 States + Federal Capital Territory Jurisdiction Profiles (`37`)
@@ -9,27 +9,31 @@
 - `/governance/{wg-01..wg-06}` — 6 Autonomous D1-Backed Working Group Sub-Portals (`6`, exemplified by `WG-03`)
 
 **Replaces Obsolete Artifact:** `wireframes/atlas/*` and `wireframes/governance/index.md` from `NigeriaStack-v2.6-955-Route-ASCII-Wireframes.zip` (which had **0** Working Group sub-portal wireframes and thin `"Not yet assessed"` LGA stubs)  
-**Defects Remediated:** `DEF-04` (restores original 15 FAQs `NS-FAQ-01..15`, eliminating India Stack Q&A), `DEF-05` (adds first-ever 4-viewport wireframes for `/governance/wg-01..06`), `DEF-06` (rebuilds `FC-AC-02` and all 774 LGA nodes with verified constitutional provenance, Fourth Schedule module links, and honest unassessed-telemetry boundaries).
+**Defects & Unmet Gaps Remediated (Rev 1.1):**
+- **Homepage-Footer-Only Demarcation Compliance:** Removes the top demarcation strip from header and footer across all `821` `/atlas*` and `/governance*` routes (institutional stewardship on `/governance` lives naturally inside the page's own Charter section, never as a repeated chrome strip).
+- **Practitioner Rubric Enhancements (`D1`, `D2`, `D5`, `D6`):** Adds Intent-Driven Pathing (Jurisdiction Lookup vs Council Evidence / WG Proposal Filing), Quad-Locale Plain-Language Civic Badge Parity, `AdministrativeArea` / `GovernmentService` / `FAQPage` Schema.org JSON-LD + DOM Accessibility Tree Alignment, and Automated WCAG 2.2 AA CI/CD Gating (`scope="col"`, `aria-sort`, `>=48px` mobile form controls at `16px` font preventing iOS auto-zoom, explicit `<label for>`, `aria-describedby` PII warning, post-submission `tabindex="-1"` focus handoff).
 
 ---
 
-## 1. Structural & Accessibility Contract (`WF-B4`)
+## 1. Structural, Semantic, GEO & Accessibility Contract (`WF-B4` Rev 1.1)
 
-- **Zero Fabricated State Rankings (`RAG-H2-15` & `NS-FAQ-13`):** Every Atlas view presents verifiable evidence categories (`[✓ Live Digital Service]`, `[? Active Pilot Program]`, `[0 Paper-Only Registry]`, `[.. Not Yet Assessed]`) inside sortable, keyboard-accessible HTML tables (`<thead>`, `scope="col"`, `aria-sort`).
-- **Two-Layer Honesty on All 774 LGA Nodes (`DEF-06`):** Clearly separates **Verified Constitutional Identity & Mandate** (official NBS/INEC name, parent state, council type, Fourth Schedule statutory responsibilities, `SC/CV/343/2024` treasury rule, applicable `LGA-01..14` modules) from **Live Deployment Telemetry** (honestly showing `[.. Not Yet Assessed]` where live field verification has not yet been submitted, paired with a direct submission handoff to `WG-05`).
-- **Privacy-Safe Working Group Intake (`WG-01..WG-06`):** Submissions execute exclusively via `HTTP POST /api/governance/wg/:slug/submissions` with mandatory Conflict-of-Interest (COI) declaration and a client+server privacy notice warning against personal phone/NIN/email PII in public comment bodies — zero query-string draft leakage.
-- **Restored 15 Original FAQs (`audited-faq-nigeriastack-15.json`):** Organized into 3 clear thematic clusters (`01 Governance & Registries`, `02 Evidence, Privacy, Resilience & AI`, `03 774 LGAs, Grassroots Inclusion & Land`) with deep-linkable `#ns-faq-01..15` anchors and valid `FAQPage` JSON-LD.
+- **Clean Secondary Chrome (`VETO-05`):** Uses the clean Global Header and Balanced 4-Column Footer with ZERO Homepage demarcation banner.
+- **Zero Fabricated State Rankings (`D3` / `RAG-H2-15` / `NS-FAQ-13`):** Every Atlas view presents verifiable plain-language civic status categories (`[✓ Live Digital Service]`, `[? Active Pilot Program]`, `[0 Paper-Only Registry]`, `[.. Not Yet Assessed]`) inside sortable, keyboard-accessible HTML tables (`<table>`, `<thead>`, `<tbody>`, `<th scope="col" aria-sort="...">`).
+- **Two-Layer Honesty on All 774 LGA Nodes (`D1` / `DEF-06`):** Clearly separates **Verified Constitutional Identity & Mandate** (official NBS/INEC name, parent state, council type, Fourth Schedule statutory duties, `SC/CV/343/2024` treasury rule, applicable `LGA-01..14` modules) from **Live Deployment Telemetry** (honestly showing `[.. Not Yet Assessed]` where field verification has not yet been submitted, paired with a direct submission handoff to `WG-05`).
+- **Privacy-Preserving Working Group Intake (`D4` / `WG-01..WG-06`):** Submissions execute exclusively via `HTTP POST /api/governance/wg/:slug/submissions` with mandatory Conflict-of-Interest (COI) disclosure and an `aria-describedby` PII warning prohibiting personal phone/NIN/email strings in public comments — zero query-string PII leakage.
+- **Restored 15 Original FAQs & Schema.org JSON-LD (`D5`):** Maps `NS-FAQ-01..15` (`audited-faq-nigeriastack-15.json`) into 3 anchored clusters (`#ns-faq-01..15`) on `/governance` emitting valid `FAQPage` JSON-LD, while `/atlas*` emits `AdministrativeArea` + `GovernmentService` JSON-LD and anchors `RAG-H2-15` `<65`-word H2 lead.
+- **Automated WCAG 2.2 AA CI/CD Gating (`D6`):** Gated via Playwright + `axe-core` across `1440/768/390/320px`: `>= 48x48px` form controls with `16px` minimum font (preventing iOS auto-zoom), `3px` `:focus-visible` outlines, programmatic `<label for>`, `aria-live="polite"` intake confirmation moving focus cleanly via `tabindex="-1"`, and `+35%` quad-locale badge wrapping with zero horizontal overflow at `320px`.
 
 ---
 
 ## 2. Entry, Onward Paths & Return/Recovery Map
 
-| Route Family | Entry Path | Primary Onward CTAs (Active Semantic Links) | Return & Recovery Rule |
+| Route Family | Intent Split | Primary Onward CTAs (Active Semantic `<a>` Links) | Return & Recovery Rule |
 | :--- | :--- | :--- | :--- |
-| `/atlas`, `/atlas/states/*` (`39`) | Nav `Atlas`, Homepage Track B, Search | Filter by Geopolitical Zone -> Open State Profile -> Inspect 8-dimension readiness table & jump to any constituent LGA (`/atlas/lga-774/{state}/{lga}`) or submit verified evidence via `/governance/wg-05` | URL-persisted zone/status filters (`?zone=...&status=...`); CSV/JSON-LD provenance export link on `/atlas/states`. |
-| `/atlas/lga-774/{state}/{lga}` (`774`) | State Profile roster, `/atlas/lga-774`, Search | Click any of the 14 applicable Fourth Schedule modules (`/protocols/lga-governance-stack/lga-01..14`), inspect `NS-RFC-014`, or file council deployment evidence via `/governance/wg-05` | Breadcrumb `Home > Atlas > {Parent State} > {Council Name}` + direct return to Parent State roster. |
-| `/governance` (`1`) | Nav `Governance`, Non-Impersonation Strip, Footer | Open any of the 6 Working Group Sub-Portals (`/governance/wg-01..06`), read full Charter, inspect Five Safeguards, jump directly to any of `NS-FAQ-01..15` | Clean in-page sticky jump nav (`Charter | Safeguards | 6 Working Groups | 15 Original FAQs`). |
-| `/governance/wg-01..06` (`6`) | `/governance` WG cards, RFC readers, Sector profiles | Inspect bound Core RFCs (`/rfcs/NS-RFC-*`), read published Decision Minutes (with SHA-256 digest), submit a COI-declared `Proposal / Correction / Concern` (returns persistent D1 receipt ID), browse public intake ledger | Breadcrumb `Home > Governance > {WG-XX}`; post-submission confirmation banner stays on page with accessible focus management (`tabindex="-1"`). |
+| `/atlas`, `/atlas/states/*` (`39`) | **Informational:** Inspect 8-dimension state readiness · **Operational:** Submit council evidence | Filter by Geopolitical Zone (`?zone=`) or Status (`?status=`) -> Open State Profile -> Jump to any constituent LGA (`/atlas/lga-774/{state}/{lga}`) or submit verified evidence via `/governance/wg-05` | URL-persisted `?zone=&status=&sort=` preserves Browser Back; `aria-live="polite"` announces filtered counts; CSV/JSON-LD provenance export link on `/atlas/states`. |
+| `/atlas/lga-774/{state}/{lga}` (`774`) | **Informational:** NBS/INEC identity & status · **Operational:** Launch applicable `LGA-01..14` modules or submit evidence | Click any of the 14 applicable Fourth Schedule modules (`/protocols/lga-governance-stack/lga-01..14`), read `/rfcs/NS-RFC-014`, or file council deployment evidence via `/governance/wg-05` | `<nav aria-label="Breadcrumb"> Home > Atlas > {Parent State} > {Council Name}` + direct return to Parent State roster. |
+| `/governance` (`1`) | **Informational:** Charter, Firewall, Five Safeguards & 15 FAQs · **Operational:** Enter 6 WG portals | Open any of the 6 Working Group Sub-Portals (`/governance/wg-01..06`), read full Charter, inspect Five Safeguards, jump directly to any of `#ns-faq-01..15` | Clean in-page sticky jump nav (`Charter | Safeguards | 6 Working Groups | 15 Original FAQs`). |
+| `/governance/wg-01..06` (`6`) | **Informational:** Charter remit & SHA-256 minutes · **Operational:** File COI-declared public submission (`HTTP POST`) | Inspect bound Core RFCs (`/rfcs/NS-RFC-*`), expand published Decision Minutes (SHA-256 verified), submit `Proposal / Correction / Concern` (returns persistent D1 receipt ID `wg_sub_...`), filter public ledger | Breadcrumb `Home > Governance > {WG-XX}`; post-submission confirmation banner receives keyboard focus (`tabindex="-1"`, `aria-live="polite"`). |
 
 ---
 
@@ -39,40 +43,39 @@
 
 ```text
 +======================================================================================================================+
-| [GLOBAL CHROME: Sovereign Demarcation Strip + Primary Header (Atlas Active)]                                         |
+| [<header> CLEAN GLOBAL HEADER — Atlas Active · ZERO Demarcation Strip]                                               |
 +======================================================================================================================+
-| Breadcrumb: Home > Atlas > 774 LGAs & Area Councils > Federal Capital Territory > Bwari Area Council                 |
+| <nav aria-label="Breadcrumb"> Home > Atlas > 774 LGAs & Area Councils > Federal Capital Territory > Bwari            |
 | H1: Bwari Area Council — Federal Capital Territory                                                                   |
 | Sub-label: Constitutional Area Council (6 of 6 FCT Area Councils) · Live Service Telemetry: [.. Not Yet Assessed]    |
 +----------------------------------------------------------------------+-----------------------------------------------+
-| [LEFT COLUMN — 8 cols: Verified Mandate & Applicable Modules]        | [RIGHT RAIL — 4 cols: Provenance & Actions]   |
+| [<article> VERIFIED MANDATE & MODULES — 8 cols, 68ch prose]          | [<aside> PROVENANCE & ACTIONS — 4 cols]       |
 |                                                                      |                                               |
 | H2: Verified Constitutional Identity & Fiscal Scope                  | OFFICIAL IDENTITY PROVENANCE                  |
-| Narrative brief: Bwari is one of the six Area Councils of the        | Council Code:    FC-AC-02                     |
-| Federal Capital Territory recognized under the 1999 Constitution.    | Parent Entity:   Federal Capital Territory    |
-| Under Supreme Court judgment SC/CV/343/2024, local council revenue   | Geopolitical:    North-Central (FCT)          |
-| collected across markets, shops, tenements, and civil registries     | Source Registry: NBS / INEC Constitutional    |
-| must settle directly into official council accounts with zero        |                  774-Council Audit            |
-| intermediary escrow.                                                 |                                               |
-|                                                                      | LIVE DEPLOYMENT TELEMETRY                     |
-| H2: Live Service Evidence Status (Honest Boundary)                   | Status: [.. Not Yet Assessed]                 |
-| NigeriaStack has not yet received primary field verification of      | No synthetic readiness score is assigned.     |
-| live digital service deployments inside Bwari Area Council. Rather   |                                               |
-| than inventing a score, this node lists the 14 open municipal        | [ Submit Council Evidence via WG-05 -> ]      |
-| service specifications ready for zero-license adoption.              |   (/governance/wg-05?council=FC-AC-02)        |
-|                                                                      | [ Return to FCT Profile (6 Councils) -> ]     |
-| H2: 14 Open Municipal Service Modules Ready for Council Adoption     |   (/atlas/states/FC)                          |
-| +-------------------------------+----------------------------------+ |                                               |
-| | Municipal Service Module      | Citizen & Council Capability     | | CITIZEN NON-EXCLUSION STANDARD              |
-| +-------------------------------+----------------------------------+ | Feature-phone USSD (*347*LGA#) + 5 Nigerian   |
-| | [CouncilComplain ->]          | Drain, road & facility tracking  | | languages + paper counter equal standing.   |
-| | [IndigeneProof ->]            | 72-hr verifiable residency cert  | |                                               |
-| | [MarketCollect ->]            | Direct treasury QR market levies | |                                               |
-| | [LandGuard ->]                | Customary plot dispute checks    | |                                               |
-| | ... (+10 additional modules)  | [ View All 14 LGA Modules -> ]   | |                                               |
-| +-------------------------------+----------------------------------+ |                                               |
+| Answer-first 40-60 word brief: Bwari is one of six constitutional    | Council Code:    FC-AC-02                     |
+| Area Councils in the Federal Capital Territory verified against      | Parent Entity:   Federal Capital Territory    |
+| NBS/INEC registries. Under Supreme Court judgment SC/CV/343/2024,    | Geopolitical:    North-Central (FCT)          |
+| local revenue across markets, shops, tenements, and civil registries | Source Registry: NBS / INEC Constitutional    |
+| settles directly into official council accounts with zero escrow.    |                  774-Council Audit            |
+|                                                                      |                                               |
+| H2: Live Service Evidence Status (Honest Boundary)                   | LIVE DEPLOYMENT TELEMETRY                     |
+| NigeriaStack has not yet received primary field verification of      | Status: [.. Not Yet Assessed]                 |
+| live digital service deployments inside Bwari Area Council. Rather   | No synthetic readiness score is assigned.     |
+| than inventing a score, this node lists the 14 open municipal        |                                               |
+| service specifications ready for zero-license council adoption.      | [ Submit Council Evidence via WG-05 -> ]      |
+|                                                                      |   (/governance/wg-05)                         |
+| H2: 14 Open Municipal Service Modules Ready for Council Adoption     | [ Return to FCT Profile (6 Councils) -> ]     |
+| <table aria-label="Applicable LGA municipal service modules">        |   (/atlas/states/FC)                          |
+| | <th scope="col">Module</th>     | <th scope="col">Capability</th>  |                                               |
+| +---------------------------------+--------------------------------+ | CITIZEN NON-EXCLUSION STANDARD                |
+| | [CouncilComplain ->]            | Drain, road & facility tracking| | Feature-phone USSD (*347*LGA#) + 5 Nigerian   |
+| | [IndigeneProof ->]              | 72-hr verifiable residency cert| | languages + paper counter equal standing.     |
+| | [MarketCollect ->]              | Direct treasury QR levies      | |                                               |
+| | [LandGuard ->]                  | Customary plot dispute checks  | |                                               |
+| | ... (+10 additional modules)    | [ View All 14 LGA Modules -> ] | |                                               |
+| +---------------------------------+--------------------------------+ |                                               |
 +----------------------------------------------------------------------+-----------------------------------------------+
-| [BALANCED 4-COLUMN ARCHITECTURAL FOOTER]                                                                             |
+| [<footer> BALANCED 4-COLUMN ARCHITECTURAL FOOTER — ZERO HOMEPAGE DEMARCATION STRIP]                                  |
 +======================================================================================================================+
 ```
 
@@ -86,9 +89,9 @@
 | Badge: [.. Not Yet Assessed]       |   | [.. Not Yet Assessed]        |
 | Provenance Card (2-col summary)    |   |------------------------------|
 |------------------------------------|   | H2: Constitutional Identity  |
-| H2: Verified Identity & Fiscal Rule|   | Crisp narrative (0 overflow) |
+| H2: Verified Identity & Fiscal Rule|   | Answer-first prose (0 scroll)|
 | H2: Honest Evidence Boundary       |   | H2: Live Evidence Status     |
-| H2: 14 Applicable LGA Modules      |   | [ Submit Evidence (WG-05) ]  |
+| H2: 14 Applicable LGA Modules      |   | [ Submit Evidence (48px) ]   |
 | (Clean 2-col module link grid)     |   | H2: 14 Municipal Modules     |
 | [ Submit Evidence via WG-05 -> ]   |   | Stacked 48px module links    |
 +------------------------------------+   +------------------------------+
@@ -102,9 +105,9 @@
 
 ```text
 +======================================================================================================================+
-| [GLOBAL CHROME: Sovereign Demarcation Strip + Primary Header (Governance Active)]                                    |
+| [<header> CLEAN GLOBAL HEADER — Governance Active · ZERO Demarcation Strip]                                          |
 +======================================================================================================================+
-| Breadcrumb: Home > Governance, Safeguards & 15 FAQs                                                                  |
+| <nav aria-label="Breadcrumb"> Home > Governance, Safeguards & 15 FAQs                                                |
 | H1: Independent Stewardship, Anti-Capture Firewall & 15 Whole-of-Society FAQs                                        |
 | Jump Nav: [ Charter & Firewall ] [ Five Safeguards ] [ 6 Working Group Portals ] [ 15 Original FAQs ]                |
 +----------------------------------------------------------------------------------------------------------------------+
@@ -123,11 +126,13 @@
 | | [ Open WG-04 Portal -> ]       | | [ Open WG-05 Portal -> ]       | | [ Open WG-06 Portal -> ]       |             |
 | +--------------------------------+ +--------------------------------+ +--------------------------------+             |
 +----------------------------------------------------------------------------------------------------------------------+
-| [BAND 3: RESTORED ORIGINAL 15 WHOLE-OF-SOCIETY FAQs (audited-faq-nigeriastack-15.json — ZERO India Stack Q&A)]       |
+| [BAND 3: RESTORED ORIGINAL 15 WHOLE-OF-SOCIETY FAQs (FAQPage JSON-LD · ZERO India Stack Q&A)]                        |
 | Group A: Governance, Registry Custody & Safeguards (NS-FAQ-01, 02, 13, 14)                                           |
 | Group B: Digital Evidence, Privacy, Retries, Legal Ethics & AI Safety (NS-FAQ-03, 05, 09, 10, 11, 12)                |
 | Group C: 774 LGA Fiscal Autonomy, Ending Roadside Extortion, Non-Exclusion & Land (NS-FAQ-04, 06, 07, 08, 15)        |
-| (Each FAQ renders full Podmajersky 4-step answer + bound RFC/protocol links + deep-link anchor #ns-faq-XX)           |
+| (Each FAQ renders Podmajersky 4-step answer + active RFC/protocol links + deep-link anchor #ns-faq-XX)               |
++======================================================================================================================+
+| [<footer> BALANCED 4-COLUMN ARCHITECTURAL FOOTER — ZERO HOMEPAGE DEMARCATION STRIP]                                  |
 +======================================================================================================================+
 ```
 
@@ -135,9 +140,9 @@
 
 ```text
 +======================================================================================================================+
-| [GLOBAL CHROME: Sovereign Demarcation Strip + Primary Header (Governance Active)]                                    |
+| [<header> CLEAN GLOBAL HEADER — Governance Active · ZERO Demarcation Strip]                                          |
 +======================================================================================================================+
-| Breadcrumb: Home > Governance > WG-03: Consent, Privacy and Public Revenue                                           |
+| <nav aria-label="Breadcrumb"> Home > Governance > WG-03: Consent, Privacy and Public Revenue                         |
 | H1: WG-03 — Consent, Privacy and Public Revenue                                                                      |
 | Sub-label: Status: [✓ Active Public Intake] · Cadence: Bi-weekly open review · Stewardship: DIGITECO Commons         |
 +----------------------------------------------------------------------+-----------------------------------------------+
@@ -146,30 +151,34 @@
 | H2: Charter Remit & Owned Normative RFCs                             | H2: Submit a Public Proposal or Concern       |
 | Governs NDPA 2023 / NDPC GAID 2025 revocable consent envelopes and   | (HTTP POST to D1 backend · Zero query PII)    |
 | zero-escrow direct treasury pass-through routing (SC/CV/343/2024).   |                                               |
-| Owned Specs: [NS-RFC-006 ->]  [NS-RFC-009 ->]  [NS-RFC-014 ->]       | Submission Type (Radio — 44px rows):          |
-|                                                                      | (o) Specification Proposal                    |
+| Owned Specs: [NS-RFC-006 ->]  [NS-RFC-009 ->]  [NS-RFC-014 ->]       | <fieldset><legend>Submission Type</legend>    |
+|                                                                      | (o) Specification Proposal       (48px row)   |
 | H2: Published Meeting Decision Minutes (SHA-256 Verified)            | ( ) Technical / Statutory Correction          |
 | +------------------------------------------------------------------+ | ( ) Public Safeguard or Privacy Concern       |
 | | 2026-11-18 · Session #04 · Quorum: 11 participants               | |                                               |
-| | Decision: Confirmed <60s ClearAm revocation webhook timeout.     | | Target RFC & Clause: [ NS-RFC-006 v ]       |
-| | Digest: sha256:4a9c...e21b  [ Expand Full Minutes ]              | | Clause Ref (opt):    [ e.g. Section 4.2  ]  |
-| +------------------------------------------------------------------+ |                                               |
-|                                                                      | Contributor Name & Affiliation:               |
-| H2: Live Community Submissions Ledger (D1 Persisted)                 | [ Name / Organization                       ] |
-| Filter: [ All ] [ Proposals ] [ Corrections ] [ Public Concerns ]    |                                               |
-| +------------------------------------------------------------------+ | Mandatory Conflict-of-Interest Disclosure:    |
-| | ID: wg_sub_01JD... · [CORRECTION] · NS-RFC-009 s.3.1             | | [ Declare commercial/agency ties or "None"] |
-| | Summary: Clarify remitter sub-account routing tag for state IRS. | |                                               |
-| | COI Declared: None · Status: Logged for Next Session             | | Technical Summary (Do NOT enter NIN/phone): |
-| +------------------------------------------------------------------+ | [ Multi-line accessible textarea            ] |
+| | Decision: Confirmed <60s ClearAm revocation webhook timeout.     | | <label for="wg-rfc">Target RFC</label>      |
+| | Digest: sha256:4a9c...e21b  [ Expand Full Minutes ]              | | [ NS-RFC-006 v (48px, 16px font) ]          |
+| +------------------------------------------------------------------+ | <label for="wg-clause">Clause Ref</label>     |
+|                                                                      | [ e.g. Section 4.2 (48px, 16px font) ]        |
+| H2: Live Community Submissions Ledger (D1 Persisted)                 |                                               |
+| Filter (?type=): [ All ] [ Proposals ] [ Corrections ] [ Concerns ]  | <label for="wg-coi">Mandatory COI</label>     |
+| +------------------------------------------------------------------+ | [ Declare ties or "None" (48px, 16px) ]       |
+| | ID: wg_sub_01JD... · [CORRECTION] · NS-RFC-009 s.3.1             | |                                               |
+| | Summary: Clarify remitter sub-account routing tag for state IRS. | | <label for="wg-body">Technical Summary</label>|
+| | COI Declared: None · Status: Logged for Next Session             | | <p id="wg-pii-warn">Do NOT enter NIN, BVN,  |
+| +------------------------------------------------------------------+ |  phone, or private citizen data.</p>          |
+|                                                                      | [ textarea aria-describedby="wg-pii-warn" ]   |
 |                                                                      |                                               |
 |                                                                      | [ Submit Public Record (HTTP POST)   (48px) ] |
-|                                                                      | Confirmation: Returns persistent receipt ID   |
+|                                                                      | <div tabindex="-1" aria-live="polite">        |
+|                                                                      | Receipt ID: wg_sub_... (focus moved on submit)|
 +----------------------------------------------------------------------+-----------------------------------------------+
 | [WG NAV RAIL] <- WG-02 (Digital Evidence) | [ All 6 Working Groups (/governance) ] | WG-04 (Commerce & Agri) ->      |
 +======================================================================================================================+
+| [<footer> BALANCED 4-COLUMN ARCHITECTURAL FOOTER — ZERO HOMEPAGE DEMARCATION STRIP]                                  |
++======================================================================================================================+
 
 [768px / 390px / 320px Reflow]: Charter & Owned RFCs render first, followed by Published Decision Minutes, then the
-full-width Public Submission Composer (every radio, select, input, and button >= 48px height, 16px font to prevent iOS
-zoom, zero horizontal scroll at 320px), followed by the stacked Community Submissions Ledger.
+full-width Public Submission Composer (every radio, select, input, and button >= 48px height, 16px font preventing iOS
+auto-zoom, zero horizontal scroll at 320px @ 400% zoom), followed by the stacked Community Submissions Ledger.
 ```

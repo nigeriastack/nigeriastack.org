@@ -1,6 +1,6 @@
-# NigeriaStack v3.0 ASCII Wireframes — Batch `WF-B3` (Protocols, 14 LGA Modules, 14 Core RFCs & Conformance)
+# NigeriaStack v3.0 ASCII Wireframes — Batch `WF-B3` (Rev 1.1: Protocols, 14 LGA Modules, 14 Core RFCs & Conformance)
 
-**Batch ID:** `WF-B3` (Phase 1 of 4)  
+**Batch ID:** `WF-B3` (Phase 1 of 4 · Rev 1.1 Re-Audit)  
 **Covered Routes (`39` routes):**
 - `/protocols` — Protocol Integration Hub (`1`)
 - `/protocols/{7 core protocol slugs}` — 7 Core Protocol Developer Integration Guides (`7`)
@@ -9,27 +9,31 @@
 - `/conformance` — Interactive Browser Conformance & Interoperability Testbed (`1`)
 
 **Replaces Obsolete Artifact:** `wireframes/protocols/*`, `wireframes/rfcs/*`, and `wireframes/conformance/*` from `NigeriaStack-v2.6-955-Route-ASCII-Wireframes.zip` (permanently dropping all 66 unauthorized `NS-RFC-015..080` wireframes)  
-**Defects Remediated:** `DEF-02`, `DEF-05`, `DEF-06` (adds full dual-channel citizen USSD `*347*LGA#` + offline PWA council workflows on `LGA-01..14`, true split-pane RFC + JSON Schema/OpenAPI/Gherkin readers, and full 6-scenario browser testbench on `/conformance`).
+**Defects & Unmet Gaps Remediated (Rev 1.1):**
+- **Homepage-Footer-Only Demarcation Compliance:** Removes the top demarcation strip from header and footer across all `39` routes in `WF-B3`.
+- **Practitioner Rubric Enhancements (`D1`, `D2`, `D5`, `D6`):** Adds Intent-Driven Pathing (Learning/Spec Inspection vs Direct `?preset=` Execution), Multi-Lingual USSD (`*347*LGA#`) + Quad-Locale Plain-Language Validation, 40–60 Word Answer-First Leads (`RAG-H2-06..14`), Programmatic DOM & Schema.org (`TechArticle`, `SoftwareApplication`) Semantics, and Automated WCAG 2.2 AA CI/CD Gating (`role="tablist"`, `aria-selected`, `aria-controls`, isolated `<pre>` scroll, `aria-live="polite"` testbed output).
 
 ---
 
-## 1. Structural & Accessibility Contract (`WF-B3`)
+## 1. Structural, Semantic, GEO & Accessibility Contract (`WF-B3` Rev 1.1)
 
-- **Split-Pane RFC Reader (`NS-KB-12` Alignment):** On `1440px`, every RFC reader pairs left-hand RFC 2119 normative prose (`7 cols`) with a sticky right-hand dark technical inspector (`5 cols`, `--ns-surface-terminal #0D1512`) holding `[ JSON Schema ]`, `[ OpenAPI 3.1.1 ]`, `[ Sequence ]`, and `[ Gherkin ITB ]` tabs. At `<= 768px`, the right pane converts to an inline tabbed panel above/below sections so code never clips or forces horizontal scroll at `320px`.
-- **Dual-Channel Grassroots Inclusion on LGA Modules (`NS-FAQ-08`):** Every `LGA-01..14` page explicitly wires a side-by-side (or stacked on mobile) comparison of **Citizen Feature-Phone USSD (`*347*LGA#`, 5 languages)** and **Council Officer Offline PWA (`<35 KB`, local SQLite sync)** alongside the Fourth Schedule constitutional authority and `SC/CV/343/2024` zero-escrow treasury rule.
-- **Zero Server Storage Notice on `/conformance`:** Interactive browser verification runs 100% client-side (WebCrypto / WASM) and explicitly labels downloaded JSON results as *unsigned local verification receipts* alongside the CLI attestation command (`npx @nigeriastack/conformance-cli`).
-- **Bound RAG/AEO H2 Targets:** `RAG-H2-06..12` (7 Protocol Guides), `RAG-H2-13` (LGA Governance Stack), `RAG-H2-14` (Conformance Testbed).
+- **Clean Secondary Chrome (`VETO-05`):** Uses the clean Global Header and Balanced 4-Column Footer with ZERO Homepage demarcation strip.
+- **Intent-Driven Workbench Pathing (`D1`):** Every Protocol Guide, LGA Module, and RFC Reader pairs **Informational Comprehension** (problem solved, custody boundary, statutory anchors) with **Immediate Operational Execution** (one-click `?preset=` launch into `/conformance`, copyable SDK snippets, and RFC clause submission in `/governance/wg-xx`).
+- **Split-Pane RFC Reader (`D6` / `NS-KB-12`):** On `1440px`, every RFC reader pairs left-hand RFC 2119 normative prose (`7 cols`) with a sticky right-hand dark inspector (`5 cols`, `--ns-surface-terminal #0D1512`) using accessible ARIA tab controls (`role="tablist"`, `aria-selected`, `aria-controls`) for `[ JSON Schema ]`, `[ OpenAPI 3.1.1 ]`, `[ Sequence ]`, and `[ Gherkin ITB ]`. At `<= 768px`, the right pane converts to an inline tabbed drawer; code blocks wrap/scroll strictly inside `<pre tabindex="0">` without ever causing viewport horizontal overflow at `320px`.
+- **Dual-Channel Grassroots Inclusion & Multi-Lingual USSD (`D2` / `NS-FAQ-08`):** Every `LGA-01..14` page validates plain-language readability for both **Citizen Feature-Phone USSD (`*347*LGA#` in English, Hausa, Yorùbá, Igbo, and Nigerian Pidgin)** and **Council Officer Offline PWA (`<35 KB`, local SQLite sync)** alongside the Fourth Schedule constitutional mandate and `SC/CV/343/2024` zero-escrow treasury rule.
+- **DOM Semantic Hierarchy & Schema.org JSON-LD (`D5`):** Logical `H1 -> H2 -> H3` progression inside `<main>` and `<article>`, programmatic `<table>`/`<thead>`/`<tbody>`/`<th scope="col">` role matrices, `<65`-word H2 leads (`RAG-H2-06..14`), and validated `TechArticle` (Guides & RFCs) + `SoftwareApplication` (`/conformance`) JSON-LD.
+- **Automated WCAG 2.2 AA CI/CD Gating (`D6`):** Verified via Playwright + `axe-core` across `1440/768/390/320px`: `>= 44x44px` tap targets (`>= 48x48px` on `/conformance` controls and mobile inputs with `16px` font), explicit `3px` `:focus-visible` states, explicit `<label for>` bindings, and `aria-live="polite"` status updates when browser conformance checks run.
 
 ---
 
 ## 2. Entry, Onward Paths & Return/Recovery Map
 
-| Route Family | Entry Path | Primary Onward CTAs (Active Semantic Links) | Return & Recovery Rule |
+| Route Family | Intent Split | Primary Onward CTAs (Active Semantic `<a>` Links) | Return & Recovery Rule |
 | :--- | :--- | :--- | :--- |
-| `/protocols` & 7 Guides | Nav `Protocols`, Homepage Track A, Sector Profile workflows | Each guide links to its normative RFC (`/rfcs/NS-RFC-*`), preloaded browser test (`/conformance?preset=...`), open SDK package (`github.com/nigeriastack/joinbody-reference-sdks`), and owning Working Group (`/governance/wg-xx`) | Breadcrumb `Home > Protocols > {Guide}`; tab switches update URL hash (`#lifecycle`, `#sdk`, `#errors`). |
-| `/protocols/lga-governance-stack/*` (`15`) | `/protocols`, `/atlas/lga-774/*`, Search | Links to `NS-RFC-014` (`/rfcs/NS-RFC-014`), `NS-RFC-009` treasury rule (`/rfcs/NS-RFC-009`), 774 LGA Directory (`/atlas/lga-774`), Conformance preset (`/conformance?preset=splitdirect`), and `WG-05` (`/governance/wg-05`) | Breadcrumb `Home > Protocols > LGA Governance Stack > {LGA-XX}`; bottom Previous/Next module rail (`LGA-01..LGA-14`). |
-| `/rfcs` & `NS-RFC-001..014` (`15`) | Nav `RFCs`, Homepage Track A, Protocol Guides | Download raw Markdown / JSON Schema / OpenAPI; run bound Gherkin scenario in `/conformance`; submit formal clause proposal or correction in owning `/governance/wg-xx?rfc=NS-RFC-XXX` | Sticky section TOC + `Back to 14 Core RFCs` breadcrumb; RFC 2119 keyword filter (`All / MUST / SHALL / MUST NOT`) resets cleanly. |
-| `/conformance` | Nav `Conformance`, Homepage Track A, all Guides/RFCs/Sectors | Deep-linkable `?preset=` query selects matching test suite immediately; outputs link straight to failing RFC clause and `WG` intake if an ambiguity is found | Sample valid & tamper/expired fixtures included for one-click testing; `[Reset Payload]` restores clean sample state without reload. |
+| `/protocols` & 7 Guides | **Informational:** Integration pattern & roles · **Operational:** SDK + `/conformance?preset=` | Each guide links to its Git-verified RFC (`/rfcs/NS-RFC-*`), preloaded browser test (`/conformance?preset=...`), Apache-2.0 SDK (`@nigeriastack/*`), and owning WG (`/governance/wg-xx`) | `<nav aria-label="Breadcrumb"> Home > Protocols > {Guide}`; URL hash/query persists active code tab across Browser Back. |
+| `/protocols/lga-governance-stack/*` (`15`) | **Citizen/Officer Execution:** USSD `*347*LGA#` & `<35 KB` PWA · **Policy:** Fourth Schedule & `SC/CV/343/2024` | Links to `/rfcs/NS-RFC-014`, `/rfcs/NS-RFC-009`, `/atlas/lga-774`, `/conformance?preset=splitdirect`, and `/governance/wg-05` | Breadcrumb `Home > Protocols > LGA Governance Stack > {LGA-XX}` + Previous/Next module rail (`LGA-01..LGA-14`). |
+| `/rfcs` & `NS-RFC-001..014` (`15`) | **Normative Inspection:** RFC 2119 clauses + Schemas · **Governance:** Clause feedback | Download raw Markdown / JSON Schema / OpenAPI; run bound Gherkin scenario in `/conformance?preset=...`; file proposal/correction in `/governance/wg-xx?rfc=NS-RFC-XXX` | Sticky section TOC + `Back to 14 Core RFCs`; URL-persisted `?clause=MUST` filter resets cleanly with `[All Clauses]`. |
+| `/conformance` | **Operational Verification:** 6 browser test suites (0 bytes uploaded) | URL-bound `?preset=` selects matching suite immediately; diagnostic outputs link straight to failing RFC clause and owning WG portal | Valid + tamper/expired sample fixtures included; `[Reset Sample]` restores clean payload; downloaded JSON explicitly marked *unsigned local receipt* alongside `npx @nigeriastack/conformance-cli`. |
 
 ---
 
@@ -39,36 +43,38 @@
 
 ```text
 +======================================================================================================================+
-| [GLOBAL CHROME: Sovereign Demarcation Strip + Primary Header (Protocols Active)]                                     |
+| [<header> CLEAN GLOBAL HEADER — Protocols Active · ZERO Demarcation Strip]                                           |
 +======================================================================================================================+
-| Breadcrumb: Home > Protocols > SureEvidence (Digital Evidence Seals)                                                 |
+| <nav aria-label="Breadcrumb"> Home > Protocols > SureEvidence (Digital Evidence Seals)                               |
 | H1: SureEvidence — Tamper-Evident Official Records Under Evidence Act Section 84                                     |
-| RAG-H2-06 Lead (<65 words): Package court orders, land searches, academic diplomas, and LGA certificates into        |
-| verifiable credentials carrying a SHA-256 hash, hardware signature, Section 84(2)/(4) declaration, and offline QR.   |
-| Primary Actions: [ Test a Sample Seal in Browser -> (/conformance?preset=sure-evidence) ]  [ Read NS-RFC-005 -> ]    |
+| RAG-H2-06 Answer-First Lead (<65 words): Package court orders, land searches, academic diplomas, and LGA             |
+| certificates into verifiable credentials carrying a SHA-256 hash, Ed25519 signature, Section 84(2)/(4) declaration,  |
+| and offline-scannable QR seal.                                                                                       |
+| Operational Actions: [ Test a Sample Seal Offline -> (/conformance?preset=sure-evidence) ]  [ Read NS-RFC-005 -> ]   |
 +----------------------------------------------------------------------+-----------------------------------------------+
-| [MAIN INTEGRATION HANDBOOK — 8 cols, 68ch prose]                     | [QUICK REFERENCE RAIL — 4 cols, sticky]       |
+| [<article> INTEGRATION HANDBOOK — 8 cols, 68ch prose]                | [<aside> QUICK REFERENCE RAIL — 4 cols]       |
 |                                                                      |                                               |
 | H2: Real-World Problem Solved                                        | NORMATIVE SPEC:  NS-RFC-005 (Ratified Core)   |
 | Courts, banks, and employers face forged paper letters and altered   | WORKING GROUP:   WG-02 (Digital Evidence)     |
 | PDFs with no low-cost way to verify authenticity offline.            | OPEN SDK:        @nigeriastack/sure-evidence  |
 |                                                                      | LICENSE:         CC0-1.0 Spec / Apache-2.0 SDK|
 | H2: Participant Roles & Custody Boundary                             |                                               |
-| | Role | Responsibility | Custody Limit |                            | STATUTORY ANCHOR                              |
-| | Issuing Registry | Signs record hash & s.84 attestation | Keeps DB | Evidence Act 2011 s. 84(2) & s. 84(4)         |
-| | Relying Verifier | Scans QR offline against public key  | No lock  |                                               |
-|                                                                      | RELATED SECTORS                               |
-| H2: Four-Step Integration Lifecycle                                  | -> Judiciary & Legal Records (IND-21)         |
-| 1. Canonicalize record payload & compute SHA-256 digest.             | -> Construction, Land & Titles (IND-17)       |
-| 2. Sign with registry Ed25519 key + attach s. 84 regularity fields.  | -> Education & Credentials (IND-20)           |
-| 3. Render high-contrast offline QR seal on PDF or printed form.      |                                               |
-| 4. Verify anywhere offline — any 1-byte edit triggers TAMPER_ALERT.  | [ File a Spec Correction in WG-02 -> ]        |
+| <table aria-label="SureEvidence participant roles">                  | STATUTORY ANCHOR                              |
+| | <th scope="col">Role</th> | <th scope="col">Duty</th> | <th scope="col">Custody</th> | Evidence Act 2011 s. 84(2) & (4) |
+| | Issuing Registry | Signs hash & s.84 attestation | Keeps master DB |                                               |
+| | Relying Verifier | Scans QR offline via pubkey   | Zero lock-in    | RELATED SECTORS                               |
+|                                                                      | -> Judiciary & Legal Records (IND-21)         |
+| H2: Four-Step Integration Lifecycle                                  | -> Construction, Land & Titles (IND-17)       |
+| 1. Canonicalize record payload & compute SHA-256 digest.             | -> Education & Credentials (IND-20)           |
+| 2. Sign with registry Ed25519 key + attach s. 84 regularity fields.  |                                               |
+| 3. Render high-contrast offline QR seal on PDF or printed form.      | [ File a Spec Correction in WG-02 -> ]        |
+| 4. Verify anywhere offline — any 1-byte edit triggers TAMPER_ALERT.  |                                               |
 |                                                                      |                                               |
-| H2: Reference Code & Failure Recovery                                |                                               |
+| H2: Reference Code & Failure Recovery (role="tablist")               |                                               |
 | [ Tab: TypeScript SDK ] [ Tab: Verification Flow ] [ Tab: Error Codes]|                                              |
-| (Dark terminal #0D1512 snippet with Copy button)                     |                                               |
+| (<pre tabindex="0"> Dark terminal #0D1512 snippet with Copy button)  |                                               |
 +----------------------------------------------------------------------+-----------------------------------------------+
-| [BALANCED 4-COLUMN ARCHITECTURAL FOOTER]                                                                             |
+| [<footer> BALANCED 4-COLUMN ARCHITECTURAL FOOTER — ZERO HOMEPAGE DEMARCATION STRIP]                                  |
 +======================================================================================================================+
 ```
 
@@ -80,16 +86,19 @@
 
 ```text
 +======================================================================================================================+
-| Breadcrumb: Home > Protocols > LGA Governance Stack > LGA-01: CouncilComplain                                        |
+| [<header> CLEAN GLOBAL HEADER — Protocols Active · ZERO Demarcation Strip]                                           |
++======================================================================================================================+
+| <nav aria-label="Breadcrumb"> Home > Protocols > LGA Governance Stack > LGA-01: CouncilComplain                      |
 | H1: CouncilComplain — Civic Works, Drainage & Public Facility Issue Tracking                                         |
 | Constitutional Anchor: 1999 CFRN Fourth Schedule Para 1(b), (e), (h) · Direct Treasury Mandate: SC/CV/343/2024       |
 +----------------------------------------------------------------------------------------------------------------------+
 | [DUAL-CHANNEL INCLUSION SPLIT — 6 cols Grassroots Citizen | 6 cols Local Council Officer (stacks cleanly <=768px)]   |
 | CHANNEL A: CITIZEN WITHOUT A SMARTPHONE (NON-EXCLUSION)     | CHANNEL B: COUNCIL WORKS DESK (OFFLINE-FIRST PWA)      |
 | 1. Dial *347*LGA# from any basic GSM phone (no data plan).  | 1. Runs in <35 KB browser shell during grid/4G outages.|
-| 2. Choose language: English, Hausa, Yoruba, Igbo, Pidgin.   | 2. Logs ticket locally in SQLite WASM with HLC clock.  |
-| 3. Report blocked drain, broken bore-hole, or refuse pile.  | 3. Auto-syncs when network returns; flags >300s drift. |
-| 4. Receive SMS ticket ID + SLA deadline & ward dispatch.    | 4. Publishes tamper-evident completion proof (s.84 QR).|
+| 2. Choose language: English, Hausa, Yoruba, Igbo, Pidgin    | 2. Logs ticket locally in SQLite WASM with HLC clock.  |
+|    (quad-locale plain-language USSD prompts validated).     | 3. Auto-syncs when network returns; flags >300s drift. |
+| 3. Report blocked drain, broken bore-hole, or refuse pile.  | 4. Publishes tamper-evident completion proof (s.84 QR).|
+| 4. Receive SMS ticket ID + SLA deadline & ward dispatch.    |                                                        |
 +-------------------------------------------------------------+--------------------------------------------------------+
 | [STATUTORY & REVENUE BOUNDARY BAND]                                                                                  |
 | - Zero smartphone exclusion: Paper counter & USSD channels carry equal legal standing to web submissions.            |
@@ -98,35 +107,37 @@
 +----------------------------------------------------------------------------------------------------------------------+
 | [MODULE RAIL] <- Parent: LGA Governance Stack (14 Modules) | Next Module: LGA-02 BuildClear ->                       |
 +======================================================================================================================+
+| [<footer> BALANCED 4-COLUMN ARCHITECTURAL FOOTER — ZERO HOMEPAGE DEMARCATION STRIP]                                  |
++======================================================================================================================+
 
 [390px / 320px Reflow]: Channel A (USSD *347*LGA#) appears FIRST above Channel B (Council PWA), full width, zero
-overflow, 48px touch targets on USSD info box and navigation buttons.
+overflow, >=48px touch targets on USSD info box and navigation buttons, +35% quad-locale label headroom.
 ```
 
 ---
 
 ## 5. Normative Core RFC Split-Pane Reader (`/rfcs/NS-RFC-001..014`) — 4-Viewport Wireframe
 
-### 5.1 Desktop (`1440 CSS px` — True Split-Pane Workbench)
+### 5.1 Desktop (`1440 CSS px` — True 7/5 Split-Pane Workbench)
 
 ```text
 +======================================================================================================================+
-| [GLOBAL CHROME: Sovereign Demarcation Strip + Primary Header (RFCs Active)]                                          |
+| [<header> CLEAN GLOBAL HEADER — RFCs Active · ZERO Demarcation Strip]                                                |
 +======================================================================================================================+
-| Breadcrumb: Home > Normative RFCs > NS-RFC-005                                                                       |
+| <nav aria-label="Breadcrumb"> Home > Normative RFCs > NS-RFC-005                                                     |
 | H1: NS-RFC-005 — SureEvidence: Evidence Act Section 84 Cryptographic Credentials                                     |
 | Metadata Bar: Status: [✓ Ratified Core] · License: CC0-1.0 · Working Group: [WG-02 ->] · Git Blob: Verified          |
-| RFC 2119 Filter: [ All Clauses ] [ MUST / SHALL ] [ MUST NOT ] [ SHOULD ]   [ Download Raw .md ] [ Test in ITB -> ]  |
+| RFC 2119 Filter (?clause=): [ All Clauses ] [ MUST / SHALL ] [ MUST NOT ] [ SHOULD ] [ Raw .md ] [ Test in ITB -> ]  |
 +----------------------------------------------------------------------+-----------------------------------------------+
-| [LEFT PANE — 7 cols: Normative Specification Prose]                  | [RIGHT PANE — 5 cols: Sticky Dark Inspector]  |
-|                                                                      | [ JSON Schema ] [ OpenAPI ] [ Sequence ] [ITB]|
-| Section 1. Purpose & Statutory Scope                                 | +-------------------------------------------+ |
-| Section 2. Normative Terminology (RFC 2119)                          | | {                                         | |
-| Section 3. Cryptographic Envelope & Hash Canonicalization            | |   "$schema": "https://json-schema.org/..."| |
-|   [MUST] Issuing nodes MUST canonicalize payload JSON before         | |   "title": "Section84VerifiableCredential"| |
-|          computing the SHA-256 digest and Ed25519 signature.         | |   "required": ["recordHash", "ed25519Sig",| |
-|   [MUST NOT] Intermediaries MUST NOT store master registry tables.   | |                "s84Declaration", "hlcTs"] | |
-| Section 4. Section 84(2) & 84(4) Regularity Attestation Fields       | | }                                         | |
+| [LEFT PANE — 7 cols: Normative Specification Prose (<article>)]      | [RIGHT PANE — 5 cols: Sticky Dark Inspector]  |
+|                                                                      | role="tablist":                               |
+| Section 1. Purpose & Statutory Scope                                 | [ JSON Schema ] [ OpenAPI ] [ Sequence ] [ITB]|
+| Section 2. Normative Terminology (RFC 2119)                          | +-------------------------------------------+ |
+| Section 3. Cryptographic Envelope & Hash Canonicalization            | | <pre tabindex="0" style="overflow-x:auto">| |
+|   [MUST] Issuing nodes MUST canonicalize payload JSON before         | | { "$schema": "https://json-schema.org/..."| |
+|          computing the SHA-256 digest and Ed25519 signature.         | |   "title": "Section84VerifiableCredential"| |
+|   [MUST NOT] Intermediaries MUST NOT store master registry tables.   | |   "required": ["recordHash", "ed25519Sig",| |
+| Section 4. Section 84(2) & 84(4) Regularity Attestation Fields       | |                "s84Declaration", "hlcTs"]}| |
 | Section 5. Offline QR Rendering & Tamper Rejection Rules             | +-------------------------------------------+ |
 | Section 6. Conformance Verification Vectors                          | [ Copy Schema ]   [ Open in /conformance -> ] |
 |                                                                      |                                               |
@@ -135,6 +146,8 @@ overflow, 48px touch targets on USSD info box and navigation buttons.
 |                                                                      | - Scenario: 1-byte tamper raises REJECT_HASH  |
 +----------------------------------------------------------------------+-----------------------------------------------+
 | [RFC NAV RAIL] <- NS-RFC-004 (KioskBase Sync) | [ All 14 Core RFCs (/rfcs) ] | NS-RFC-006 (ClearAm Consent) ->       |
++======================================================================================================================+
+| [<footer> BALANCED 4-COLUMN ARCHITECTURAL FOOTER — ZERO HOMEPAGE DEMARCATION STRIP]                                  |
 +======================================================================================================================+
 ```
 
@@ -148,17 +161,15 @@ overflow, 48px touch targets on USSD info box and navigation buttons.
 | [✓ Ratified] [WG-02] [Test ITB ->] |   | [✓ Ratified] [WG-02 Portal]  |
 |------------------------------------|   |------------------------------|
 | [v] Jump to Section TOC            |   | [v] Section Jump Menu        |
-| Mode Switch:                       |   | RFC 2119: [ All Clauses v ]  |
+| Mode Switch (role="tablist"):      |   | RFC 2119: [ All Clauses v ]  |
 | [ Normative Prose ] [ Code/Schema ]|   |------------------------------|
 |------------------------------------|   | Linear Normative Prose       |
 | Active Pane Renders Full Width     |   | (68ch max, wraps cleanly)    |
 | (zero crushed split columns)       |   |------------------------------|
-|                                    |   | [v] JSON Schema / OpenAPI /  |
-|                                    |   |     Gherkin Inspector Drawer |
-|                                    |   |     (pre-wrap + horizontal   |
-|                                    |   |      scroll isolated INSIDE  |
-|                                    |   |      code box only, never    |
-|                                    |   |      the viewport)           |
+|                                    |   | [<details> JSON Schema /     |
+|                                    |   |  OpenAPI / Gherkin Inspector]|
+|                                    |   | (<pre tabindex="0"> isolated |
+|                                    |   |  horizontal scroll only)     |
 +------------------------------------+   +------------------------------+
 ```
 
@@ -170,38 +181,39 @@ overflow, 48px touch targets on USSD info box and navigation buttons.
 
 ```text
 +======================================================================================================================+
-| [GLOBAL CHROME: Sovereign Demarcation Strip + Primary Header (Conformance Active)]                                   |
+| [<header> CLEAN GLOBAL HEADER — Conformance Active · ZERO Demarcation Strip]                                         |
 +======================================================================================================================+
-| Breadcrumb: Home > Conformance Testbed                                                                               |
+| <nav aria-label="Breadcrumb"> Home > Conformance Testbed                                                             |
 | H1: Test & Verify NigeriaStack Integration Rules in Your Browser                                                     |
-| RAG-H2-14 Lead (<65 words): Run client-side compliance checks without sending private records to a central server,   |
-| inspect exact pass/fail reasons, and download unsigned verification receipts or run the open CLI verifier.           |
+| RAG-H2-14 Answer-First Lead (<65 words): Run client-side compliance checks without sending private records to any    |
+| central server, inspect exact pass/fail reasons, and download unsigned verification receipts or run the open CLI.    |
 +----------------------------------------------------------------------------------------------------------------------+
-| [SCENARIO PRESET BAR — 6 Executable Conformance Suites (URL-bound via ?preset=...)]                                  |
+| [SCENARIO PRESET BAR — 6 Executable Conformance Suites (URL-bound via ?preset=..., role="tablist")]                   |
 | [1. SureEvidence s.84 Seal] [2. ClearAm NDPA Consent] [3. Confluence Safe Retry]                                     |
 | [4. SplitDirect Zero Escrow] [5. KioskBase Clock Drift] [6. GivePower AI Approval]                                   |
 +------------------------------------------------------------------+---------------------------------------------------+
 | [LEFT WORKBENCH — 7 cols: Payload & Interactive Controls]        | [RIGHT RESULT CONSOLE — 5 cols: Live Diagnostics] |
-| Active Suite: 1. SureEvidence — Evidence Act s. 84 Hash & Seal   | STATUS: [✓ PASS — VERIFIED LOCALLY]               |
-| Quick Fixtures: [ Load Valid Sample ] [ Load Tampered Sample ]   |                                                   |
-|                                                                  | CHECKLIST (DETERMINISTIC ASSERTIONS):             |
-| Document Payload (JSON — editable, stays 100% in browser RAM):   | [✓] SHA-256 canonical digest matches declared hash|
-| +--------------------------------------------------------------+ | [✓] Section 84(2) device regularity fields present|
+| Active Suite: 1. SureEvidence — Evidence Act s. 84 Hash & Seal   | <div aria-live="polite" role="status">            |
+| Quick Fixtures: [ Load Valid Sample ] [ Load Tampered Sample ]   | STATUS: [✓ PASS — VERIFIED LOCALLY]               |
+|                                                                  |                                                   |
+| <label for="ns-payload">Document Payload (JSON — 100% local)</label> CHECKLIST (DETERMINISTIC ASSERTIONS):           |
+| +--------------------------------------------------------------+ | [✓] SHA-256 canonical digest matches declared hash|
+| | id="ns-payload" (16px font, >=48px controls, zero upload)     | | [✓] Section 84(2) device regularity fields present|
 | | { "documentType": "LGA_INDIGENE_CERT", "issuer": "FC-AC-02", | | [✓] Signing key matches issuer public registry  |
 | |   "declaredSha256": "9f86d0...", "s84Regularity": true }     | | [✓] Offline QR payload fits <= 2,953 byte cap   |
-| +--------------------------------------------------------------+ |                                                   |
-|                                                                  | LOCAL PRIVACY & RECEIPT BOUNDARY                  |
-| [ Run Browser Conformance Check ]   [ Reset Sample ]             | Executed offline via WebCrypto (0 bytes uploaded).|
+| +--------------------------------------------------------------+ | </div>                                            |
+|                                                                  | LOCAL PRIVACY & UNSIGNED RECEIPT BOUNDARY         |
+| [ Run Browser Conformance Check (48px) ]   [ Reset Sample ]      | Executed offline via WebCrypto (0 bytes uploaded).|
 |                                                                  | [ Download Unsigned JSON Receipt ]                |
 |                                                                  |                                                   |
 |                                                                  | AUTOMATED CI / CLI VERIFICATION                   |
 |                                                                  | $ npx @nigeriastack/conformance-cli verify        |
 |                                                                  | [ Copy CLI Command ]  [ Read NS-RFC-005 -> ]      |
 +------------------------------------------------------------------+---------------------------------------------------+
-| [BALANCED 4-COLUMN ARCHITECTURAL FOOTER]                                                                             |
+| [<footer> BALANCED 4-COLUMN ARCHITECTURAL FOOTER — ZERO HOMEPAGE DEMARCATION STRIP]                                  |
 +======================================================================================================================+
 
-[768px / 390px / 320px Reflow]: Scenario presets convert to a native <select> dropdown at <=390px; Payload Editor sits
-above Live Result Console with aria-live="polite" status announcement when "Run Browser Conformance Check" is clicked;
-all buttons >= 48px height, zero horizontal viewport scroll at 320px.
+[768px / 390px / 320px Reflow]: Scenario presets convert to a native <select> (<label for="ns-preset-select">, 48px
+height, 16px font) at <=390px; Payload Editor sits above Live Result Console with aria-live="polite" announcement on
+check completion; zero horizontal viewport overflow at 320px @ 400% zoom.
 ```
