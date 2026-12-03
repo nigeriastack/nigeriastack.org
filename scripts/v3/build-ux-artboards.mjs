@@ -270,6 +270,7 @@ function buildUxB1() {
   <div class="ns-band">
     <div class="ns-frame ns-grid-editorial">
       <div>
+        <h2>Verified Registry Matches</h2>
         <div id="ns-search-status" class="ns-callout" role="status" aria-live="polite"></div>
         <div id="ns-search-results"></div>
       </div>
@@ -363,6 +364,13 @@ function buildUxB1() {
     bodyHtml,
     includeHomepageDemarcation: true,
     footerDemarcationId: "ns-home-only-demarcation",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "Organization", "name": "NigeriaStack", "url": "https://nigeriastack.org/", "sameAs": ["https://github.com/nigeriastack", "https://digiteco.org"] },
+        { "@type": "WebSite", "name": "NigeriaStack", "url": "https://nigeriastack.org/", "potentialAction": { "@type": "SearchAction", "target": "https://nigeriastack.org/search?q={search_term_string}", "query-input": "required name=search_term_string" } }
+      ]
+    },
     extraCss,
     extraScript,
     rootBlock,
@@ -582,6 +590,13 @@ function buildUxB2() {
     activeNav: "sectors",
     bodyHtml,
     includeHomepageDemarcation: false,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "32 Nigerian Industries: Domestic Rails & Open Standards",
+      "url": "https://nigeriastack.org/sectors",
+      "mainEntity": { "@type": "ItemList", "numberOfItems": 32 }
+    },
     extraScript,
     rootBlock,
   });
@@ -914,6 +929,13 @@ Dial *347*LGA*9# to check progress.</code></pre>
     activeNav: "conformance",
     bodyHtml,
     includeHomepageDemarcation: false,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "TechArticle", "name": "NS-RFC-005 SureEvidence Cryptographic Provenance", "url": "https://nigeriastack.org/rfcs/NS-RFC-005" },
+        { "@type": "SoftwareApplication", "name": "NigeriaStack Browser Conformance Testbed", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web Browser", "isAccessibleForFree": true, "license": "https://www.apache.org/licenses/LICENSE-2.0" }
+      ]
+    },
     extraScript,
     rootBlock,
   });
@@ -1078,6 +1100,12 @@ function buildUxB4() {
             <textarea id="wg-body" class="ns-textarea" aria-describedby="wg-pii-warn" placeholder="Describe the specification change, statutory clause, or safeguard concern without personal citizen data."></textarea>
           </div>
 
+          <div class="ns-field">
+            <label for="wg-poc">Reproduction Steps or Test Vector Reference (optional)</label>
+            <input id="wg-poc" class="ns-input" type="text" placeholder="e.g. Gherkin Scenario 2 or Conformance JSON payload hash">
+            <p class="ns-helper">Recommended for bug or erratum filings to distinguish verified technical reports from unverified automated noise.</p>
+          </div>
+
           <div class="ns-turnstile-box" id="wg-turnstile-slot">
             <label class="ns-radio-row" style="margin:0">
               <input type="checkbox" id="wg-turnstile-check" checked style="width:20px;height:20px;min-height:20px">
@@ -1238,9 +1266,16 @@ function buildUxB4() {
 
   let submitTimestamps = [];
 
+  function stripInvisibleAndNormalize(text) {
+    return String(text || "")
+      .normalize("NFKC")
+      .replace(/[\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u206F\\uFEFF\\u00AD]/g, "");
+  }
+
   function detectPii(text) {
-    const normalized = text.replace(/(\\d)[-\\s]+(?=\\d)/g, "$1");
-    if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i.test(text)) return "email address";
+    const clean = stripInvisibleAndNormalize(text);
+    const normalized = clean.replace(/(\\d)[-\\s]+(?=\\d)/g, "$1");
+    if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i.test(clean)) return "email address";
     if (/\\b2\\d{10}\\b/.test(normalized)) return "11-digit BVN";
     if (/\\b(?:\\+?234|0)[789][01]\\d{8}\\b/.test(normalized)) return "Nigerian phone number";
     if (/\\b[13-9]\\d{10}\\b/.test(normalized)) return "11-digit NIN";
@@ -1249,10 +1284,12 @@ function buildUxB4() {
   }
 
   function sanitizeInjection(text) {
-    return text
+    return stripInvisibleAndNormalize(text)
       .replace(/<script[\\s\\S]*?>[\\s\\S]*?<\\/script>/gi, "[STRIPPED_SCRIPT]")
+      .replace(/<iframe[\\s\\S]*?>[\\s\\S]*?<\\/iframe>/gi, "[STRIPPED_SCRIPT]")
       .replace(/ignore previous instructions/gi, "[STRIPPED_INJECTION]")
-      .replace(/system prompt/gi, "[STRIPPED_INJECTION]");
+      .replace(/system prompt/gi, "[STRIPPED_INJECTION]")
+      .replace(/you are now an? /gi, "[STRIPPED_INJECTION]");
   }
 
   async function sha256Hex(str) {
@@ -1366,6 +1403,13 @@ function buildUxB4() {
     activeNav: "governance",
     bodyHtml,
     includeHomepageDemarcation: false,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "GovernmentService", "name": "NigeriaStack Sub-National Atlas & Working Group Portals", "url": "https://nigeriastack.org/governance/wg-03" },
+        { "@type": "FAQPage", "name": "NigeriaStack Frequently Asked Questions", "url": "https://nigeriastack.org/governance#faqs" }
+      ]
+    },
     extraCss,
     extraScript,
     rootBlock,

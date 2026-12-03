@@ -840,11 +840,15 @@ export function wrapDocument({
   bodyHtml,
   includeHomepageDemarcation = false,
   footerDemarcationId = "",
+  jsonLd = null,
   extraCss = "",
   extraScript = "",
   rootBlock,
 }) {
   const sharedCss = buildSharedCss(rootBlock);
+  const jsonLdTag = jsonLd
+    ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n`
+    : "";
   const switcherBtns = views
     .map(
       (v, idx) =>
@@ -859,7 +863,7 @@ export function wrapDocument({
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escHtml(title)}</title>
 <meta name="description" content="${escHtml(description)}">
-<style>
+${jsonLdTag}<style>
 ${sharedCss}
 ${extraCss}
 </style>

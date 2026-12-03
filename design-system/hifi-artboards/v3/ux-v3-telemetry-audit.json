@@ -1,5 +1,14 @@
 {
-  "auditedAtUtc": "2026-12-03T12:57:08.005Z",
+  "schemaVersion": "3.1.0",
+  "auditedAtUtc": "2026-12-03T16:24:45.493Z",
+  "accessibilityEngine": "Chromium Native DOM + Keyboard Traversal + Computed Contrast + JSON-LD + Pseudo-Loc (axe-core not installed offline)",
+  "humanVerificationGate": {
+    "automatedChecksOnly": true,
+    "ownerSignOffStatus": "PENDING_HUMAN_REVIEW",
+    "signedBy": null,
+    "signedAtUtc": null,
+    "note": "Automated headless Chromium passes do NOT substitute for human architectural, native linguistic, or owner design sign-off."
+  },
   "batches": {
     "UX-B1": {
       "views": {
@@ -7,6 +16,13 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "Organization",
+              "WebSite"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": true,
             "demarcationRulePass": true,
@@ -34,6 +50,13 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "Organization",
+              "WebSite"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": true,
             "demarcationRulePass": true,
@@ -61,6 +84,13 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "Organization",
+              "WebSite"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": true,
             "demarcationRulePass": true,
@@ -88,6 +118,13 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "Organization",
+              "WebSite"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": true,
             "demarcationRulePass": true,
@@ -117,6 +154,13 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "Organization",
+              "WebSite"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -148,6 +192,13 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "Organization",
+              "WebSite"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -179,6 +230,13 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "Organization",
+              "WebSite"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -210,6 +268,13 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "Organization",
+              "WebSite"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -247,6 +312,12 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "CollectionPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -274,6 +345,12 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "CollectionPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -301,6 +378,12 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "CollectionPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -328,6 +411,12 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "CollectionPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -357,6 +446,12 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "CollectionPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -388,6 +483,12 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "CollectionPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -419,6 +520,12 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "CollectionPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -450,6 +557,12 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "CollectionPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -487,6 +600,13 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -522,6 +642,13 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -557,6 +684,13 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -592,6 +726,13 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -629,6 +770,13 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -664,6 +812,13 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -699,6 +854,13 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -734,6 +896,13 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -771,6 +940,13 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -802,6 +978,13 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -833,6 +1016,13 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -864,6 +1054,13 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "TechArticle",
+              "SoftwareApplication"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -901,6 +1098,13 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -932,6 +1136,13 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -963,6 +1174,13 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -994,6 +1212,13 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -1027,6 +1252,13 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -1054,6 +1286,13 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -1081,6 +1320,13 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -1108,6 +1354,13 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -1137,6 +1390,13 @@
           "1440px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -1164,6 +1424,13 @@
           "768px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -1191,6 +1458,13 @@
           "390px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -1218,6 +1492,13 @@
           "320px": {
             "overflowPx": 0,
             "visibleH1Count": 1,
+            "skippedHeadingJumps": [],
+            "jsonLdValid": true,
+            "jsonLdTypes": [
+              "GovernmentService",
+              "FAQPage"
+            ],
+            "hasLandmarks": true,
             "headerDemarc": false,
             "footerDemarcVisible": false,
             "demarcationRulePass": true,
@@ -1246,6 +1527,74 @@
       }
     }
   },
+  "keyboardFocusChecks": {
+    "UX-B1": {
+      "skipLinkFocused": true,
+      "uniqueFocused": 12,
+      "minOutlinePx": 3,
+      "pass": true
+    },
+    "UX-B2": {
+      "skipLinkFocused": true,
+      "uniqueFocused": 12,
+      "minOutlinePx": 3,
+      "pass": true
+    },
+    "UX-B3": {
+      "skipLinkFocused": true,
+      "uniqueFocused": 12,
+      "minOutlinePx": 3,
+      "pass": true
+    },
+    "UX-B4": {
+      "skipLinkFocused": true,
+      "uniqueFocused": 12,
+      "minOutlinePx": 3,
+      "pass": true
+    }
+  },
+  "pseudoLocChecks": {
+    "UX-B1": {
+      "390px": {
+        "overflowPx": 0,
+        "pass": true
+      },
+      "320px": {
+        "overflowPx": 0,
+        "pass": true
+      }
+    },
+    "UX-B2": {
+      "390px": {
+        "overflowPx": 0,
+        "pass": true
+      },
+      "320px": {
+        "overflowPx": 0,
+        "pass": true
+      }
+    },
+    "UX-B3": {
+      "390px": {
+        "overflowPx": 0,
+        "pass": true
+      },
+      "320px": {
+        "overflowPx": 0,
+        "pass": true
+      }
+    },
+    "UX-B4": {
+      "390px": {
+        "overflowPx": 0,
+        "pass": true
+      },
+      "320px": {
+        "overflowPx": 0,
+        "pass": true
+      }
+    }
+  },
   "interactiveChecks": {
     "uxB3Conformance": {
       "tamperDetected": true,
@@ -1253,9 +1602,11 @@
     },
     "uxB4HardenedWg03": {
       "piiBlocked422": true,
+      "zeroWidthBvnBlocked422": true,
+      "fullwidthNinBlocked422": true,
       "turnstileBlocked403": true,
       "receiptWithSha256": true,
-      "injectionStrippedAndEscaped": true
+      "zeroWidthInjectionStrippedAndEscaped": true
     }
   },
   "failures": []

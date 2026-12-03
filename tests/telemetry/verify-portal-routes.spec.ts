@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 // Set NS_APP_BASE_URL to the running portal. These are real HTTP route requests,
 // not the static artboard's tab panels.
 const baseURL = process.env.NS_APP_BASE_URL;
-const routes = ['/', '/sectors', '/protocols', '/rfcs', '/conformance', '/atlas/states', '/atlas/lga-774', '/governance'];
+const routes = ['/', '/sectors', '/protocols', '/rfcs', '/conformance', '/atlas/states', '/atlas/lga-774', '/governance', '/governance/wg-03'];
 const widths = [1440, 768, 390, 320];
 
 test.describe('portal routes', () => {

@@ -28,6 +28,7 @@ if(records.length!==886)throw Error(`Source inventory ${records.length} != 886`)
 for(const g of groups)add('/sectors/'+slug(g),'intermediate-sector');
 for(const route of ['/atlas/states','/atlas/lga-774'])add(route,'intermediate-atlas');
 for(const s of councils)add('/atlas/lga-774/'+s.stateCode,'intermediate-councils');
+for(const wg of ['wg-01','wg-02','wg-03','wg-04','wg-05','wg-06'])add('/governance/'+wg,'working-group-portal');
 add('/search','utility');
 const attrs=(html,tag,name)=>[...html.matchAll(new RegExp(`<${tag}\\b[^>]*${name}="([^"]*)"`,'g'))].map(m=>m[1]);
 const titles=new Set(),descriptions=new Set(),rendered=[];
@@ -54,6 +55,11 @@ for(const r of records){
    const visibleH1=headingTree[0]?.text?.replace(/&amp;/g,'&').replace(/&#x27;|&#39;/g,"'").trim();
    if (visibleH1!==rootCopy.h1)throw Error(`${r.pathname} disapproved source H1 still visible: ${visibleH1}`);
  }
+ // v3.0 VETO-05: Homepage-Footer-Only Demarcation enforcement across all compiled SSR pages
+ const hasDemarc = html.includes('data-slot-id="home-footer-demarcation"');
+ if (r.pathname === '/' && !hasDemarc) throw Error('/ missing Homepage-only footer demarcation');
+ if (r.pathname !== '/' && hasDemarc) throw Error(`${r.pathname} illegally renders Homepage-only footer demarcation`);
+ if (html.includes('ns-non-impersonation-bar')) throw Error(`${r.pathname} still renders legacy header demarcation bar`);
  if(!html.includes(`rel="canonical" href="https://nigeriastack.org${r.pathname}"`))throw Error(`${r.pathname} canonical`);
  if(!html.includes('name="robots" content="noindex, follow"'))throw Error(`${r.pathname} release hold missing`);
  const breadcrumb=html.match(/<nav aria-label="Breadcrumb">([\s\S]*?)<\/nav>/)?.[1];if(!breadcrumb)throw Error(`${r.pathname} breadcrumb missing`);
@@ -66,9 +72,9 @@ for(const r of records){
  if(criticalGzipBytes>35840)throw Error(`${r.pathname} ${criticalGzipBytes} > 35840 gzip`);
  rendered.push({...r,status:response.status,title,description,h1Count:1,headingCount:headings.length,headingTree,canonical:`https://nigeriastack.org${r.pathname}`,indexStatus:'HELD_PENDING_RELEASE_EVIDENCE',criticalGzipBytes});
 }
-const unknown=['/sectors/not-a-sector/IND-01','/sectors/finance-revenue-and-fiscal-systems/IND-99','/protocols/sure-evidence/unknown','/protocols/no-such-protocol','/protocols/lga-governance-stack/unknown','/rfcs/NS-RFC-999','/rfcs/NS-RFC-001/unknown','/atlas/states/ZZ','/atlas/states/AB/AB-LGA-01','/atlas/lga-774/AB/no-such-council','/atlas/lga-774/AB/AB-LGA-01/extra','/not-found'];
+const unknown=['/sectors/not-a-sector/IND-01','/sectors/finance-revenue-and-fiscal-systems/IND-99','/protocols/sure-evidence/unknown','/protocols/no-such-protocol','/protocols/lga-governance-stack/unknown','/rfcs/NS-RFC-999','/rfcs/NS-RFC-001/unknown','/atlas/states/ZZ','/atlas/states/AB/AB-LGA-01','/atlas/lga-774/AB/no-such-council','/atlas/lga-774/AB/AB-LGA-01/extra','/governance/wg-99','/not-found'];
 for(const route of unknown){const response=await requestPage(route);if(response.status!==404)throw Error(`${route} expected 404, received ${response.status}`);}
 const sitemap=httpBase?await (await fetch(new URL('/sitemap.xml',httpBase))).text():fs.readFileSync('dist/client/sitemap.xml','utf8');if(/<loc>/.test(sitemap))throw Error('Release-held sitemap advertises a public URL');
 fs.mkdirSync('dist/reports',{recursive:true});
-fs.writeFileSync('dist/reports/route-inventory.json',JSON.stringify({transport,sourceRecordPotential:886,intermediateCount:47,utilityCount:1,totalRendered:rendered.length,liveDeployedVerified:0,indexablePublicURLs:[],releaseHold:true,unknown404:unknown,maximumCriticalGzipBytes:Math.max(...rendered.map(r=>r.criticalGzipBytes)),routes:rendered},null,2));
-console.log(`Verified ${rendered.length} actual compiled SSR responses: 886 source-record potential + 47 intermediate + 1 search utility. ${unknown.length} unknown paths returned 404. Maximum critical gzip ${Math.max(...rendered.map(r=>r.criticalGzipBytes))}/35840 bytes. ${transport}; no live deployment claim.`);
+fs.writeFileSync('dist/reports/route-inventory.json',JSON.stringify({transport,sourceRecordPotential:886,intermediateCount:47,workingGroupPortalsCount:6,utilityCount:1,totalRendered:rendered.length,liveDeployedVerified:0,indexablePublicURLs:[],releaseHold:true,unknown404:unknown,maximumCriticalGzipBytes:Math.max(...rendered.map(r=>r.criticalGzipBytes)),routes:rendered},null,2));
+console.log(`Verified ${rendered.length} actual compiled SSR responses: 886 source-record potential + 47 intermediate + 6 WG portals + 1 search utility. ${unknown.length} unknown paths returned 404. Maximum critical gzip ${Math.max(...rendered.map(r=>r.criticalGzipBytes))}/35840 bytes. VETO-05 Homepage-Footer-Only Demarcation verified 100%. ${transport}; no live deployment claim.`);

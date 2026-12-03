@@ -63,6 +63,10 @@ export function resolveV23Metadata(p:any,path:string,seo:RootSeo[]):Resolved {
   if (path==='/atlas/states')
     return verified('36 States & FCT Service Readiness Directory | NigeriaStack',
       'Browse the 36 state and FCT public-service evidence register: eight assessment dimensions per jurisdiction, provenance requirements and current unknown readiness.','V23_STATE_INDEX');
+  if (p.kind==='governance'&&p.wg)
+    return verified(`${p.wg.wgId}: ${p.wg.title} | NigeriaStack`,
+      `Inspect ${p.wg.wgId} charter remit (${p.wg.ownedRfcs.join(', ')}), hash-chained baseline minutes, and submit COI-declared proposals via HTTP POST.`,
+      'V30_WORKING_GROUP:'+p.wg.wgId);
   if (path==='/atlas/lga-774')
     return verified('774 Councils & Area Councils Directory | NigeriaStack',
       'Browse NigeriaStack municipality records for 768 state local government areas and six FCT area councils, with documented source-name uncertainty and no invented deployment status.','V23_NATIONAL_COUNCIL_INDEX');

@@ -14,6 +14,7 @@ const checks = [
  ['v23-metadata',['node','--import','tsx','scripts/ci/verify-v23-metadata.mjs']],
  ['tokens',['bash','scripts/ci/validate-tokens.sh']],
  ['edge-trust',['node','--import','tsx','--test','tests/edge/publication-trust.test.ts']],
+ ['edge-wg-security',['node','--import','tsx','--test','tests/edge/working-groups-portal.test.ts']],
  ['policy',[process.env.OPA_BIN??'opa','test','tests/conformance-itb/validation','-v']],
  ['sdk-build',['pnpm','--filter','@nigeriastack/*','build']],
  ['sdk-test',['pnpm','--filter','@nigeriastack/*','test']],

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas, Governance Living FAQs &amp; Hardened WG-03 Portal (UX-B4)</title>
 <meta name="description" content="Sub-national 36-state and 774-LGA readiness atlas, independent governance charter with living public FAQs, and security-hardened WG-03 public submission portal.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"GovernmentService","name":"NigeriaStack Sub-National Atlas & Working Group Portals","url":"https://nigeriastack.org/governance/wg-03"},{"@type":"FAQPage","name":"NigeriaStack Frequently Asked Questions","url":"https://nigeriastack.org/governance#faqs"}]}</script>
 <style>
 :root {
   /* LAYER 1: PRIMITIVE TOKENS (Resolved ONLY inside :root) */
@@ -986,6 +987,12 @@ table.ns-table thead th {
             <textarea id="wg-body" class="ns-textarea" aria-describedby="wg-pii-warn" placeholder="Describe the specification change, statutory clause, or safeguard concern without personal citizen data."></textarea>
           </div>
 
+          <div class="ns-field">
+            <label for="wg-poc">Reproduction Steps or Test Vector Reference (optional)</label>
+            <input id="wg-poc" class="ns-input" type="text" placeholder="e.g. Gherkin Scenario 2 or Conformance JSON payload hash">
+            <p class="ns-helper">Recommended for bug or erratum filings to distinguish verified technical reports from unverified automated noise.</p>
+          </div>
+
           <div class="ns-turnstile-box" id="wg-turnstile-slot">
             <label class="ns-radio-row" style="margin:0">
               <input type="checkbox" id="wg-turnstile-check" checked style="width:20px;height:20px;min-height:20px">
@@ -1621,9 +1628,16 @@ table.ns-table thead th {
 
   let submitTimestamps = [];
 
+  function stripInvisibleAndNormalize(text) {
+    return String(text || "")
+      .normalize("NFKC")
+      .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD]/g, "");
+  }
+
   function detectPii(text) {
-    const normalized = text.replace(/(\d)[-\s]+(?=\d)/g, "$1");
-    if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text)) return "email address";
+    const clean = stripInvisibleAndNormalize(text);
+    const normalized = clean.replace(/(\d)[-\s]+(?=\d)/g, "$1");
+    if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(clean)) return "email address";
     if (/\b2\d{10}\b/.test(normalized)) return "11-digit BVN";
     if (/\b(?:\+?234|0)[789][01]\d{8}\b/.test(normalized)) return "Nigerian phone number";
     if (/\b[13-9]\d{10}\b/.test(normalized)) return "11-digit NIN";
@@ -1632,10 +1646,12 @@ table.ns-table thead th {
   }
 
   function sanitizeInjection(text) {
-    return text
+    return stripInvisibleAndNormalize(text)
       .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "[STRIPPED_SCRIPT]")
+      .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, "[STRIPPED_SCRIPT]")
       .replace(/ignore previous instructions/gi, "[STRIPPED_INJECTION]")
-      .replace(/system prompt/gi, "[STRIPPED_INJECTION]");
+      .replace(/system prompt/gi, "[STRIPPED_INJECTION]")
+      .replace(/you are now an? /gi, "[STRIPPED_INJECTION]");
   }
 
   async function sha256Hex(str) {

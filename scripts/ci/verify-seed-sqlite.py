@@ -5,6 +5,7 @@ r=json.loads(Path('apps/web/dist/reports/route-inventory.json').read_text())
 c=sqlite3.connect(':memory:')
 c.executescript(Path('apps/web/migrations/0001_ngstack_d1_fts5_schema.sql').read_text())
 c.executescript(Path('apps/web/migrations/0002_working_groups_governance_portal.sql').read_text())
+c.executescript(Path('apps/web/migrations/0003_wg_security_hardening.sql').read_text())
 s=Path('scripts/seed-d1-from-canonical-json.sql').read_text()
 tables=['normative_rfcs','industry_capability_ledger','subnational_state_atlas','constitutional_lga_774_registry','lga_service_modules_14','daily_merkle_audit_roots','working_groups','working_group_minutes','ngstack_global_search_fts']
 def logical_rows():
