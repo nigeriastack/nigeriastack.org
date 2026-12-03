@@ -1,0 +1,1262 @@
+{
+  "auditedAtUtc": "2026-12-03T12:57:08.005Z",
+  "batches": {
+    "UX-B1": {
+      "views": {
+        "home": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": true,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": true,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": true,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": true,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          }
+        },
+        "search": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 16.51
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 16.51
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 16.51
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 16.51
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          }
+        }
+      }
+    },
+    "UX-B2": {
+      "views": {
+        "hub": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          }
+        },
+        "ind18": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          }
+        }
+      }
+    },
+    "UX-B3": {
+      "views": {
+        "rfc005": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          }
+        },
+        "conformance": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              },
+              {
+                "selector": ".ns-terminal pre code",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              },
+              {
+                "selector": ".ns-terminal pre code",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              },
+              {
+                "selector": ".ns-terminal pre code",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              },
+              {
+                "selector": ".ns-terminal pre code",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 8.09,
+            "consoleErrors": []
+          }
+        },
+        "lga01": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              },
+              {
+                "selector": ".ns-terminal pre code",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 17.67,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              },
+              {
+                "selector": ".ns-terminal pre code",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 17.67,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              },
+              {
+                "selector": ".ns-terminal pre code",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 17.67,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-terminal pre",
+                "ratio": 17.67
+              },
+              {
+                "selector": ".ns-terminal pre code",
+                "ratio": 17.67
+              }
+            ],
+            "minContrast": 17.67,
+            "consoleErrors": []
+          }
+        }
+      }
+    },
+    "UX-B4": {
+      "views": {
+        "wg03": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-btn-primary",
+                "ratio": 8.09
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          }
+        },
+        "atlas": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          }
+        },
+        "governance": {
+          "1440px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "768px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "390px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          },
+          "320px": {
+            "overflowPx": 0,
+            "visibleH1Count": 1,
+            "headerDemarc": false,
+            "footerDemarcVisible": false,
+            "demarcationRulePass": true,
+            "unlabeledInputs": 0,
+            "smallTouchTargets": [],
+            "sub16Inputs": 0,
+            "tablesMissingScope": 0,
+            "contrastSamples": [
+              {
+                "selector": "body",
+                "ratio": 17.67
+              },
+              {
+                "selector": "h1",
+                "ratio": 18.53
+              },
+              {
+                "selector": ".ns-badge",
+                "ratio": 6.91
+              }
+            ],
+            "minContrast": 6.91,
+            "consoleErrors": []
+          }
+        }
+      }
+    }
+  },
+  "interactiveChecks": {
+    "uxB3Conformance": {
+      "tamperDetected": true,
+      "escrowViolationDetected": true
+    },
+    "uxB4HardenedWg03": {
+      "piiBlocked422": true,
+      "turnstileBlocked403": true,
+      "receiptWithSha256": true,
+      "injectionStrippedAndEscaped": true
+    }
+  },
+  "failures": []
+}

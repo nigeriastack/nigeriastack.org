@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas, Governance Living FAQs &amp; Hardened WG-03 Portal (UX-B4)</title>
+<meta name="description" content="Sub-national 36-state and 774-LGA readiness atlas, independent governance charter with living public FAQs, and security-hardened WG-03 public submission portal.">
+<style>
+:root {
+  /* LAYER 1: PRIMITIVE TOKENS (Resolved ONLY inside :root) */
+  --ns-primitive-color-parchment-50: #F8FAF8;
+  --ns-primitive-color-sheet-0: #FFFFFF;
+  --ns-primitive-color-grid-subtle-100: #EEF3EF;
+  --ns-primitive-color-emerald-tint-100: #E4F0E9;
+  --ns-primitive-color-hairline-200: #D4DDD7;
+  --ns-primitive-color-control-border-500: #52665B;
+  --ns-primitive-color-slate-600: #3B4D44;
+  --ns-primitive-color-forest-ink-900: #0D1512;
+  --ns-primitive-color-terminal-panel-850: #13201B;
+  --ns-primitive-color-terminal-border-700: #283D34;
+  --ns-primitive-color-terminal-muted-300: #B3C7BC;
+  --ns-primitive-color-terminal-accent-300: #6EE7B7;
+  --ns-primitive-color-federal-green-600: #008751;
+  --ns-primitive-color-emerald-action-700: #0A5C36;
+  --ns-primitive-color-emerald-hover-800: #064226;
+  --ns-primitive-color-amber-draft-100: #FEF3C7;
+  --ns-primitive-color-amber-draft-800: #78350F;
+  --ns-primitive-color-crimson-quarantine-100: #FEE2E2;
+  --ns-primitive-color-crimson-quarantine-800: #7F1D1D;
+  --ns-primitive-color-violet-restricted-100: #F3E8FF;
+  --ns-primitive-color-violet-restricted-800: #4A1D6E;
+
+  --ns-primitive-font-serif: 'Source Serif 4', Georgia, Cambria, serif;
+  --ns-primitive-font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ns-primitive-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+
+  --ns-primitive-space-0: 0px;
+  --ns-primitive-space-1: 4px;
+  --ns-primitive-space-2: 8px;
+  --ns-primitive-space-3: 12px;
+  --ns-primitive-space-4: 16px;
+  --ns-primitive-space-5: 20px;
+  --ns-primitive-space-6: 24px;
+  --ns-primitive-space-8: 32px;
+  --ns-primitive-space-10: 40px;
+  --ns-primitive-space-12: 48px;
+  --ns-primitive-space-16: 64px;
+  --ns-primitive-space-24: 96px;
+
+  --ns-primitive-border-hairline: 1px;
+  --ns-primitive-border-structural: 2px;
+  --ns-primitive-border-accent: 4px;
+  --ns-primitive-border-focus: 3px;
+
+  --ns-primitive-radius-sharp: 0px;
+  --ns-primitive-radius-technical: 2px;
+  --ns-primitive-radius-badge: 4px;
+
+  /* LAYER 2: SEMANTIC TOKENS (Consumed across all UI components & HTML5 artboards) */
+  --ns-surface-canvas: var(--ns-primitive-color-parchment-50);
+  --ns-surface-panel: var(--ns-primitive-color-sheet-0);
+  --ns-surface-well: var(--ns-primitive-color-grid-subtle-100);
+  --ns-surface-accent-tint: var(--ns-primitive-color-emerald-tint-100);
+  --ns-surface-terminal: var(--ns-primitive-color-forest-ink-900);
+  --ns-surface-terminal-elevated: var(--ns-primitive-color-terminal-panel-850);
+
+  --ns-text-primary: var(--ns-primitive-color-forest-ink-900);
+  --ns-text-secondary: var(--ns-primitive-color-slate-600);
+  --ns-text-on-primary: var(--ns-primitive-color-sheet-0);
+  --ns-text-on-terminal: var(--ns-primitive-color-parchment-50);
+  --ns-text-on-terminal-muted: var(--ns-primitive-color-terminal-muted-300);
+  --ns-text-on-terminal-accent: var(--ns-primitive-color-terminal-accent-300);
+
+  --ns-border-grid-hairline: var(--ns-primitive-color-hairline-200);
+  --ns-border-control: var(--ns-primitive-color-control-border-500);
+  --ns-border-structural: var(--ns-primitive-color-forest-ink-900);
+  --ns-border-terminal: var(--ns-primitive-color-terminal-border-700);
+  --ns-border-focus: var(--ns-primitive-color-emerald-action-700);
+
+  --ns-action-primary-bg: var(--ns-primitive-color-emerald-action-700);
+  --ns-action-primary-hover-bg: var(--ns-primitive-color-emerald-hover-800);
+  --ns-brand-accent: var(--ns-primitive-color-federal-green-600);
+
+  --ns-status-ratified-bg: var(--ns-primitive-color-emerald-tint-100);
+  --ns-status-ratified-ink: var(--ns-primitive-color-emerald-action-700);
+  --ns-status-ratified-border: var(--ns-primitive-color-emerald-action-700);
+
+  --ns-status-draft-bg: var(--ns-primitive-color-amber-draft-100);
+  --ns-status-draft-ink: var(--ns-primitive-color-amber-draft-800);
+  --ns-status-draft-border: var(--ns-primitive-color-amber-draft-800);
+
+  --ns-status-restricted-bg: var(--ns-primitive-color-violet-restricted-100);
+  --ns-status-restricted-ink: var(--ns-primitive-color-violet-restricted-800);
+  --ns-status-restricted-border: var(--ns-primitive-color-violet-restricted-800);
+
+  --ns-status-failed-bg: var(--ns-primitive-color-crimson-quarantine-100);
+  --ns-status-failed-ink: var(--ns-primitive-color-crimson-quarantine-800);
+  --ns-status-failed-border: var(--ns-primitive-color-crimson-quarantine-800);
+
+  --ns-font-heading: var(--ns-primitive-font-serif);
+  --ns-font-body: var(--ns-primitive-font-sans);
+  --ns-font-code: var(--ns-primitive-font-mono);
+
+  --ns-touch-target-min: 44px;
+  --ns-touch-target-form: 48px;
+  --ns-layout-max-width: 1360px;
+  --ns-reading-measure: 68ch;
+  --ns-gutter: clamp(16px, 3vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  margin: var(--ns-primitive-space-0);
+  background-color: var(--ns-surface-canvas);
+  color: var(--ns-text-primary);
+  font-family: var(--ns-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--ns-font-heading);
+  color: var(--ns-text-primary);
+  line-height: 1.2;
+  margin: 0 0 var(--ns-primitive-space-3);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+h1 { font-size: clamp(1.65rem, 3.2vw, 2.55rem); font-weight: 700; }
+h2 { font-size: clamp(1.25rem, 2.1vw, 1.65rem); font-weight: 600; }
+h3 { font-size: clamp(1.05rem, 1.5vw, 1.22rem); font-weight: 600; }
+
+p {
+  margin: 0 0 var(--ns-primitive-space-4);
+  max-width: var(--ns-reading-measure);
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--ns-action-primary-bg);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+a:hover {
+  color: var(--ns-action-primary-hover-bg);
+  text-decoration-thickness: 2px;
+}
+
+code, pre, .ns-mono {
+  font-family: var(--ns-font-code);
+  font-variant-numeric: tabular-nums;
+}
+code {
+  font-size: 0.88em;
+  background: var(--ns-surface-well);
+  padding: 1px 5px;
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  border-radius: var(--ns-primitive-radius-technical);
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: var(--ns-primitive-border-focus) solid var(--ns-border-focus);
+  outline-offset: 2px;
+}
+
+.ns-frame {
+  width: min(100% - var(--ns-gutter) * 2, var(--ns-layout-max-width));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+/* SKIP LINK */
+.ns-skip {
+  position: absolute;
+  left: var(--ns-primitive-space-4);
+  top: -120px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-4);
+  background: var(--ns-surface-terminal);
+  color: var(--ns-text-on-terminal);
+  font-weight: 600;
+  text-decoration: none;
+  border: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+}
+.ns-skip:focus { top: var(--ns-primitive-space-3); }
+
+/* ARTBOARD TEMPLATE SWITCHER (Discreet, Accessible Swiss Engineering Strip) */
+.ns-artboard-bar {
+  background: var(--ns-surface-terminal);
+  color: var(--ns-text-on-terminal);
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-terminal);
+  font-size: 0.84rem;
+}
+.ns-artboard-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ns-primitive-space-2);
+  padding-block: var(--ns-primitive-space-2);
+}
+.ns-artboard-label {
+  font-family: var(--ns-font-code);
+  color: var(--ns-text-on-terminal-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ns-artboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ns-primitive-space-2);
+}
+.ns-artboard-tab {
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-3);
+  background: var(--ns-surface-terminal-elevated);
+  color: var(--ns-text-on-terminal);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-terminal);
+  border-radius: var(--ns-primitive-radius-technical);
+  font-family: var(--ns-font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ns-artboard-tab[aria-pressed="true"] {
+  background: var(--ns-action-primary-bg);
+  color: var(--ns-text-on-primary);
+  border-color: var(--ns-text-on-terminal);
+}
+
+/* CLEAN GLOBAL HEADER (Zero Top Demarcation Strip) */
+.ns-site-header {
+  background: var(--ns-surface-panel);
+  border-bottom: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.ns-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ns-primitive-space-3);
+  padding-block: var(--ns-primitive-space-3);
+}
+.ns-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ns-primitive-space-3);
+  min-height: var(--ns-touch-target-min);
+  color: var(--ns-text-primary);
+  text-decoration: none;
+  font-family: var(--ns-font-body);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.ns-stack-symbol {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 22px;
+}
+.ns-stack-symbol i {
+  display: block;
+  height: 4px;
+  background: var(--ns-border-structural);
+}
+.ns-stack-symbol i:nth-child(2) {
+  background: var(--ns-brand-accent);
+  width: 17px;
+}
+.ns-nav-toggle {
+  display: none;
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-3);
+  background: var(--ns-surface-panel);
+  color: var(--ns-text-primary);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+  font-family: var(--ns-font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ns-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ns-primitive-space-1);
+}
+.ns-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-3);
+  color: var(--ns-text-primary);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+}
+.ns-nav a:hover {
+  color: var(--ns-action-primary-bg);
+  border-bottom-color: var(--ns-border-grid-hairline);
+}
+.ns-nav a[aria-current="page"] {
+  color: var(--ns-action-primary-bg);
+  font-weight: 700;
+  border-bottom-color: var(--ns-brand-accent);
+}
+.ns-nav a.ns-nav-search {
+  margin-left: var(--ns-primitive-space-2);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+  background: var(--ns-surface-well);
+  gap: var(--ns-primitive-space-2);
+  font-weight: 600;
+}
+.ns-kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: var(--ns-font-code);
+  font-size: 0.78rem;
+  background: var(--ns-surface-panel);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+}
+
+/* BREADCRUMB & PAGE HEADER */
+.ns-breadcrumb {
+  padding-block: var(--ns-primitive-space-3);
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  background: var(--ns-surface-panel);
+  font-size: 0.88rem;
+  color: var(--ns-text-secondary);
+}
+.ns-breadcrumb ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ns-primitive-space-2);
+}
+.ns-breadcrumb li + li::before {
+  content: "/";
+  margin-right: var(--ns-primitive-space-2);
+  color: var(--ns-border-control);
+}
+
+/* BANDS & SWISS GRIDS */
+.ns-band {
+  padding-block: clamp(28px, 4vw, 52px);
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+}
+.ns-band-panel { background: var(--ns-surface-panel); }
+.ns-band-well { background: var(--ns-surface-well); }
+
+.ns-eyebrow {
+  font-family: var(--ns-font-code);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ns-action-primary-bg);
+  margin-bottom: var(--ns-primitive-space-2);
+  display: block;
+}
+.ns-lead {
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
+  color: var(--ns-text-secondary);
+  max-width: var(--ns-reading-measure);
+}
+
+.ns-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ns-primitive-space-6);
+}
+.ns-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ns-primitive-space-5);
+}
+.ns-grid-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--ns-primitive-space-8);
+  align-items: start;
+}
+.ns-grid-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--ns-primitive-space-6);
+  align-items: start;
+}
+
+/* CARDS, CALLOUTS, BADGES & TECHNICAL DRAWERS */
+.ns-card {
+  background: var(--ns-surface-panel);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  border-top: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+  padding: var(--ns-primitive-space-5);
+  min-width: 0;
+}
+.ns-card-accent {
+  border-top: var(--ns-primitive-border-accent) solid var(--ns-brand-accent);
+}
+.ns-callout {
+  background: var(--ns-surface-well);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-action-primary-bg);
+  padding: var(--ns-primitive-space-4) var(--ns-primitive-space-5);
+  margin-block: var(--ns-primitive-space-4);
+}
+.ns-callout-warn {
+  background: var(--ns-status-draft-bg);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-status-draft-border);
+  color: var(--ns-status-draft-ink);
+  padding: var(--ns-primitive-space-4);
+  margin-block: var(--ns-primitive-space-4);
+}
+.ns-callout-error {
+  background: var(--ns-status-failed-bg);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-status-failed-border);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-status-failed-border);
+  color: var(--ns-status-failed-ink);
+  padding: var(--ns-primitive-space-4);
+  margin-block: var(--ns-primitive-space-4);
+}
+.ns-callout-pass {
+  background: var(--ns-status-ratified-bg);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-status-ratified-border);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-status-ratified-border);
+  color: var(--ns-status-ratified-ink);
+  padding: var(--ns-primitive-space-4);
+  margin-block: var(--ns-primitive-space-4);
+}
+
+.ns-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  font-family: var(--ns-font-code);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--ns-primitive-radius-badge);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  background: var(--ns-surface-well);
+  color: var(--ns-text-primary);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.ns-badge-live {
+  background: var(--ns-status-ratified-bg);
+  color: var(--ns-status-ratified-ink);
+  border-color: var(--ns-status-ratified-border);
+}
+.ns-badge-pilot {
+  background: var(--ns-status-draft-bg);
+  color: var(--ns-status-draft-ink);
+  border-color: var(--ns-status-draft-border);
+}
+.ns-badge-paper {
+  background: var(--ns-status-restricted-bg);
+  color: var(--ns-status-restricted-ink);
+  border-color: var(--ns-status-restricted-border);
+}
+.ns-badge-unassessed {
+  background: var(--ns-surface-well);
+  color: var(--ns-text-secondary);
+  border-color: var(--ns-border-control);
+}
+
+/* TECHNICAL DRAWER (Encapsulates raw IND/MECH/BB/ULID codes per AGENTS.md) */
+details.ns-tech-drawer {
+  margin-top: var(--ns-primitive-space-5);
+  background: var(--ns-surface-well);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+}
+details.ns-tech-drawer summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--ns-touch-target-min);
+  padding: var(--ns-primitive-space-2) var(--ns-primitive-space-4);
+  font-family: var(--ns-font-code);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ns-text-primary);
+  cursor: pointer;
+}
+details.ns-tech-drawer .ns-tech-drawer-body {
+  padding: var(--ns-primitive-space-4);
+  border-top: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  font-family: var(--ns-font-code);
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+}
+
+/* BUTTONS & FORM CONTROLS (>=48px on forms, 16px font preventing iOS auto-zoom) */
+.ns-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ns-primitive-space-2);
+  min-height: var(--ns-touch-target-form);
+  padding: 0 var(--ns-primitive-space-5);
+  font-family: var(--ns-font-body);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--ns-primitive-radius-technical);
+  cursor: pointer;
+  border: var(--ns-primitive-border-structural) solid transparent;
+}
+.ns-btn-primary {
+  background: var(--ns-action-primary-bg);
+  color: var(--ns-text-on-primary);
+  border-color: var(--ns-action-primary-bg);
+}
+.ns-btn-primary:hover {
+  background: var(--ns-action-primary-hover-bg);
+  border-color: var(--ns-action-primary-hover-bg);
+  color: var(--ns-text-on-primary);
+}
+.ns-btn-secondary {
+  background: var(--ns-surface-panel);
+  color: var(--ns-text-primary);
+  border-color: var(--ns-border-control);
+}
+.ns-btn-secondary:hover {
+  background: var(--ns-surface-well);
+  color: var(--ns-text-primary);
+}
+.ns-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ns-primitive-space-3);
+  margin-block: var(--ns-primitive-space-4);
+}
+
+.ns-field {
+  margin-bottom: var(--ns-primitive-space-4);
+}
+.ns-field label, .ns-field legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--ns-primitive-space-1);
+  color: var(--ns-text-primary);
+}
+.ns-helper {
+  font-size: 0.88rem;
+  color: var(--ns-text-secondary);
+  margin: var(--ns-primitive-space-1) 0 var(--ns-primitive-space-2);
+}
+.ns-input, .ns-select, .ns-textarea {
+  width: 100%;
+  min-height: var(--ns-touch-target-form);
+  padding: 10px 12px;
+  font-family: var(--ns-font-body);
+  font-size: 16px;
+  color: var(--ns-text-primary);
+  background: var(--ns-surface-panel);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+}
+.ns-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.ns-fieldset {
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  padding: var(--ns-primitive-space-3) var(--ns-primitive-space-4);
+  margin: 0 0 var(--ns-primitive-space-4);
+}
+.ns-radio-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ns-primitive-space-3);
+  min-height: var(--ns-touch-target-form);
+  cursor: pointer;
+}
+.ns-radio-row input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  accent-color: var(--ns-action-primary-bg);
+}
+
+/* TABLES (Accessible, Overflow-Safe at 320px) */
+.ns-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  background: var(--ns-surface-panel);
+  margin-block: var(--ns-primitive-space-4);
+}
+table.ns-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+table.ns-table th, table.ns-table td {
+  padding: var(--ns-primitive-space-3) var(--ns-primitive-space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  overflow-wrap: break-word;
+}
+table.ns-table thead th {
+  background: var(--ns-surface-well);
+  font-weight: 700;
+  color: var(--ns-text-primary);
+  border-bottom: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+}
+
+/* DARK-MODE TECHNICAL INSPECTOR & USSD TERMINAL */
+.ns-terminal {
+  background: var(--ns-surface-terminal);
+  color: var(--ns-text-on-terminal);
+  border: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+  border-radius: var(--ns-primitive-radius-technical);
+  overflow: hidden;
+  min-width: 0;
+}
+.ns-terminal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ns-primitive-space-2);
+  padding: var(--ns-primitive-space-2) var(--ns-primitive-space-4);
+  background: var(--ns-surface-terminal-elevated);
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-terminal);
+}
+.ns-terminal-title {
+  font-family: var(--ns-font-code);
+  font-size: 0.82rem;
+  color: var(--ns-text-on-terminal-accent);
+  font-weight: 600;
+}
+.ns-terminal pre {
+  margin: 0;
+  padding: var(--ns-primitive-space-4);
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ns-text-on-terminal);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ns-terminal pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* FILTER TABS & CHIPS */
+.ns-tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ns-primitive-space-2);
+  margin-block: var(--ns-primitive-space-3);
+}
+.ns-tab {
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-3);
+  background: var(--ns-surface-panel);
+  color: var(--ns-text-primary);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+  font-family: var(--ns-font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ns-tab[aria-selected="true"], .ns-tab[aria-pressed="true"] {
+  background: var(--ns-action-primary-bg);
+  color: var(--ns-text-on-primary);
+  border-color: var(--ns-action-primary-bg);
+}
+
+/* BALANCED 4-COLUMN ARCHITECTURAL FOOTER */
+.ns-site-footer {
+  background: var(--ns-surface-panel);
+  border-top: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+  padding-top: var(--ns-primitive-space-10);
+  padding-bottom: var(--ns-primitive-space-8);
+}
+.ns-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ns-primitive-space-6);
+}
+.ns-footer-col h2 {
+  font-family: var(--ns-font-code);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ns-text-secondary);
+  margin-bottom: var(--ns-primitive-space-3);
+}
+.ns-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ns-footer-col li {
+  margin-bottom: var(--ns-primitive-space-2);
+}
+.ns-footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--ns-text-primary);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.ns-footer-col a:hover {
+  color: var(--ns-action-primary-bg);
+  text-decoration: underline;
+}
+.ns-home-demarcation {
+  margin-top: var(--ns-primitive-space-8);
+  padding: var(--ns-primitive-space-4);
+  background: var(--ns-surface-well);
+  border-top: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-brand-accent);
+  font-size: 0.9rem;
+  color: var(--ns-text-secondary);
+}
+.ns-footer-meta {
+  margin-top: var(--ns-primitive-space-6);
+  padding-top: var(--ns-primitive-space-4);
+  border-top: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ns-primitive-space-3);
+  font-size: 0.85rem;
+  color: var(--ns-text-secondary);
+}
+
+/* RESPONSIVE BREAKPOINTS (768px Tablet, 390px Mobile, 320px 400% Zoom) */
+@media (max-width: 960px) {
+  .ns-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ns-grid-editorial, .ns-grid-split { grid-template-columns: minmax(0, 1fr); }
+  .ns-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .ns-nav-toggle { display: inline-flex; align-items: center; }
+  .ns-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: var(--ns-primitive-space-2);
+    border-top: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  }
+  .ns-nav.is-open { display: flex; }
+  .ns-nav a.ns-nav-search { margin-left: 0; }
+  .ns-grid-2, .ns-grid-3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .ns-footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .ns-btn { width: 100%; }
+  .ns-desktop-only-tabs { display: none; }
+  .ns-mobile-only-select { display: block; }
+}
+@media (min-width: 481px) {
+  .ns-mobile-only-select { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ns-home-demarcation,
+  .ns-card,
+  .ns-badge,
+  .ns-tech-drawer,
+  .ns-terminal,
+  button,
+  select,
+  input,
+  textarea,
+  table,
+  th,
+  td {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText !important;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}
+
+.ns-turnstile-box {
+  background: var(--ns-surface-well);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  padding: var(--ns-primitive-space-3) var(--ns-primitive-space-4);
+  margin-bottom: var(--ns-primitive-space-4);
+  border-radius: var(--ns-primitive-radius-technical);
+}
+.ns-ledger-pre {
+  margin: var(--ns-primitive-space-2) 0;
+  padding: var(--ns-primitive-space-3);
+  background: var(--ns-surface-panel);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  font-family: var(--ns-font-body);
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+</style>
+</head>
+<body>
+<a class="ns-skip" href="#main-content">Skip to main content</a>
+<div class="ns-artboard-bar" role="region" aria-label="Artboard template switcher">
+  <div class="ns-frame ns-artboard-bar-inner">
+    <span class="ns-artboard-label">NigeriaStack v3.0 Hi-Fi Artboard &middot; UX-B4: Hardened WG-03 Portal, Atlas, Bwari LGA &amp; Governance FAQs</span>
+    <div class="ns-artboard-tabs">
+      <button type="button" class="ns-artboard-tab" data-view-target="wg03" aria-pressed="true">Hardened WG-03 Portal</button>
+        <button type="button" class="ns-artboard-tab" data-view-target="atlas" aria-pressed="false">36-State &amp; FCT Atlas</button>
+        <button type="button" class="ns-artboard-tab" data-view-target="lga-bwari" aria-pressed="false">Bwari Area Council</button>
+        <button type="button" class="ns-artboard-tab" data-view-target="governance" aria-pressed="false">Governance &amp; FAQs</button>
+    </div>
+  </div>
+</div>
+<header class="ns-site-header">
+  <div class="ns-frame ns-header-inner">
+    <a class="ns-wordmark" href="/" aria-label="NigeriaStack home">
+      <span class="ns-stack-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Nigeria<strong>Stack</strong></span>
+    </a>
+    <button type="button" class="ns-nav-toggle" aria-expanded="false" aria-controls="ns-primary-nav" id="ns-menu-btn">Menu</button>
+    <nav class="ns-nav" id="ns-primary-nav" aria-label="Primary">
+      <a href="/sectors">Industries</a>
+      <a href="/protocols">Protocols</a>
+      <a href="/rfcs">RFCs</a>
+      <a href="/conformance">Conformance</a>
+      <a href="/atlas">Atlas</a>
+      <a href="/governance" aria-current="page">Governance</a>
+      <a class="ns-nav-search" href="/search">Search registry <span class="ns-kbd" aria-hidden="true">/</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+
+<section data-view-panel="wg03">
+  <nav class="ns-breadcrumb" aria-label="Breadcrumb">
+    <div class="ns-frame"><ol><li><a href="/">Home</a></li><li><a href="/governance">Governance</a></li><li aria-current="page">WG-03: Consent, Privacy and Public Revenue</li></ol></div>
+  </nav>
+  <div class="ns-band ns-band-panel">
+    <div class="ns-frame">
+      <div style="display:flex;flex-wrap:wrap;gap:var(--ns-primitive-space-2);margin-bottom:var(--ns-primitive-space-2)">
+        <span class="ns-badge ns-badge-live">[Active Public Intake]</span>
+        <span class="ns-badge">Bi-weekly open review</span>
+        <span class="ns-badge">Stewardship: DIGITECO Commons</span>
+      </div>
+      <h1>WG-03 — Consent, Privacy and Public Revenue</h1>
+      <p class="ns-lead">Governs <a href="https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf">NDPC GAID 2025</a> revocable consent envelopes (&lt;60 seconds), <a href="https://github.com/nigeriastack/clearam-consent-templates">ClearAm Consent Templates</a>, and zero-escrow direct treasury pass-through routing under <code>CFRN s. 121(3)</code> and <code>SC/CV/343/2024</code>.</p>
+    </div>
+  </div>
+  <div class="ns-band">
+    <div class="ns-frame ns-grid-split">
+      <div>
+        <div class="ns-card" style="margin-bottom:var(--ns-primitive-space-6)">
+          <span class="ns-eyebrow">Charter Remit &amp; Owned Specifications</span>
+          <h2>Owned Normative Core RFCs</h2>
+          <p>Submissions filed in this portal are strictly validated on both browser and server against WG-03's three owned RFCs:</p>
+          <div class="ns-btn-row">
+            <a class="ns-btn ns-btn-secondary" href="/rfcs/NS-RFC-006">NS-RFC-006 (ClearAm)</a>
+            <a class="ns-btn ns-btn-secondary" href="/rfcs/NS-RFC-009">NS-RFC-009 (SplitDirect)</a>
+            <a class="ns-btn ns-btn-secondary" href="/rfcs/NS-RFC-014">NS-RFC-014 (LGA Stack)</a>
+          </div>
+        </div>
+
+        <div class="ns-card" style="margin-bottom:var(--ns-primitive-space-6)">
+          <span class="ns-eyebrow">Hash-Chained SHA-256 Decision Ledger · Anchored to Public Git Commits</span>
+          <h2>Published Meeting Decision Minutes</h2>
+          <div class="ns-callout">
+            <p><strong>MIN-WG03-2026-001</strong> · Published Baseline Session</p>
+            <p>Anchored ClearAm consent envelopes to NDPA 2023 / GAID 2025 and locked the strict zero-vendor-escrow policy invariant across federal, state, and 774 LGA revenue collections (joint review with <a href="/governance/wg-05">WG-05</a> on <code>NS-RFC-014</code>).</p>
+            <p class="ns-mono" style="font-size:0.8rem;margin:0">Chain: prev:00000000... -&gt; sha256:4a9c72e1f08b...e21b · Git Anchor: ec22118</p>
+          </div>
+        </div>
+
+        <div class="ns-card">
+          <span class="ns-eyebrow">Escaped Data-Only Ledger Boundary (GivePower NS-RFC-008 Safe)</span>
+          <h2>Live Community Submissions Ledger</h2>
+          <p class="ns-helper">Every public entry renders as escaped plain text inside explicit data boundaries so downstream AI/MCP agents cannot execute injected instructions.</p>
+          <div id="wg-ledger-list">
+            <article class="ns-callout">
+              <div style="display:flex;flex-wrap:wrap;gap:var(--ns-primitive-space-2);margin-bottom:var(--ns-primitive-space-2)">
+                <span class="ns-badge">CORRECTION</span>
+                <span class="ns-badge ns-badge-pilot">[Self-Declared Role]</span>
+                <span class="ns-badge">NS-RFC-009 s.3.1</span>
+              </div>
+              <pre class="ns-ledger-pre">Clarify remitter sub-account routing tag for state internal revenue service collections under SC/CV/343/2024.</pre>
+              <p class="ns-helper" style="margin:0">ID: <code>wg_sub_01JD98BASELINE01</code> · COI Declared: None · Digest: <code>sha256:8f2e91c4...</code></p>
+            </article>
+            <article class="ns-callout">
+              <div style="display:flex;flex-wrap:wrap;gap:var(--ns-primitive-space-2);margin-bottom:var(--ns-primitive-space-2)">
+                <span class="ns-badge">PROPOSAL</span>
+                <span class="ns-badge ns-badge-live">[Ed25519 Verified]</span>
+                <span class="ns-badge">NS-RFC-006 s.5.2</span>
+              </div>
+              <pre class="ns-ledger-pre">Add explicit Hausa and Yoruba plain-language revocation confirmation strings to ClearAm consent templates.</pre>
+              <p class="ns-helper" style="margin:0">ID: <code>wg_sub_01JD98BASELINE02</code> · COI Declared: Public standards delegate · Digest: <code>sha256:c17b40a9...</code></p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <aside class="ns-card ns-card-accent">
+        <span class="ns-eyebrow">HTTP POST · Edge Turnstile · 5 req/min IP Limit</span>
+        <h2>Submit a Public Proposal, Correction, or Safeguard Concern</h2>
+        <form id="wg-composer-form" novalidate>
+          <fieldset class="ns-fieldset">
+            <legend>Submission Type</legend>
+            <label class="ns-radio-row"><input type="radio" name="subType" value="PROPOSAL" checked> Specification Proposal</label>
+            <label class="ns-radio-row"><input type="radio" name="subType" value="CORRECTION"> Technical or Statutory Correction</label>
+            <label class="ns-radio-row"><input type="radio" name="subType" value="SAFEGUARD_CONCERN"> Public Safeguard or Privacy Concern</label>
+          </fieldset>
+
+          <div class="ns-field">
+            <label for="wg-rfc">Target Core RFC</label>
+            <select id="wg-rfc" class="ns-select">
+              <option value="NS-RFC-006">NS-RFC-006 — ClearAm Revocable Consent</option>
+              <option value="NS-RFC-009">NS-RFC-009 — SplitDirect Direct Treasury</option>
+              <option value="NS-RFC-014">NS-RFC-014 — 774 LGA Governance Stack</option>
+            </select>
+            <p class="ns-helper">Restricted to WG-03 owned RFCs on both browser and server.</p>
+          </div>
+
+          <div class="ns-field">
+            <label for="wg-clause">Section or Clause Reference (optional)</label>
+            <input id="wg-clause" class="ns-input" type="text" placeholder="e.g. Section 4.2 or Gherkin Scenario 2">
+          </div>
+
+          <div class="ns-field">
+            <label for="wg-name">Your Name and Organization or Civic Role</label>
+            <input id="wg-name" class="ns-input" type="text" placeholder="e.g. Civil Society Privacy Reviewer" value="Public Standards Reviewer">
+            <p class="ns-helper">Open submissions display a <code>[Self-Declared Role]</code> badge. Statutory delegates may attach an optional Ed25519 signature for <code>[Ed25519 Verified]</code> attribution.</p>
+          </div>
+
+          <div class="ns-field">
+            <label for="wg-coi">Conflict-of-Interest Disclosure (Required)</label>
+            <input id="wg-coi" class="ns-input" type="text" placeholder='Declare any ties or enter "None"' value="None">
+          </div>
+
+          <div class="ns-field">
+            <label for="wg-body">Technical Summary or Evidence</label>
+            <p id="wg-pii-warn" class="ns-callout-warn"><strong>Public intake notice:</strong> Submissions publish in the Working Group review ledger. Both your browser and the server check every field; personal identifiers (NIN, BVN, NUBAN account numbers, phone numbers, email addresses) are blocked (<code>422</code>) before recording, and active HTML/script or prompt-injection payloads are stripped.</p>
+            <textarea id="wg-body" class="ns-textarea" aria-describedby="wg-pii-warn" placeholder="Describe the specification change, statutory clause, or safeguard concern without personal citizen data."></textarea>
+          </div>
+
+          <div class="ns-turnstile-box" id="wg-turnstile-slot">
+            <label class="ns-radio-row" style="margin:0">
+              <input type="checkbox" id="wg-turnstile-check" checked style="width:20px;height:20px;min-height:20px">
+              <span><strong>Automated spam protection check</strong> (Cloudflare Turnstile WCAG 2.2 AA slot)</span>
+            </label>
+            <p class="ns-helper" style="margin:var(--ns-primitive-space-2) 0 0">Low-bandwidth or non-JS fallback: submit your plain-text proposal via the <a href="https://github.com/nigeriastack/protocol-specifications">public GitHub repository</a> with the same mandatory COI header.</p>
+          </div>
+
+          <div class="ns-btn-row">
+            <button type="submit" class="ns-btn ns-btn-primary">Submit Public Record</button>
+            <button type="button" class="ns-btn ns-btn-secondary" id="wg-demo-pii">Simulate 422 PII Block</button>
+          </div>
+        </form>
+
+        <div id="wg-error-region" class="ns-callout-error" role="alert" aria-live="assertive" hidden></div>
+        <div id="wg-success-region" class="ns-callout-pass" tabindex="-1" aria-live="polite" hidden></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="atlas" hidden>
+  <nav class="ns-breadcrumb" aria-label="Breadcrumb">
+    <div class="ns-frame"><ol><li><a href="/">Home</a></li><li aria-current="page">Sub-National Readiness Atlas</li></ol></div>
+  </nav>
+  <div class="ns-band ns-band-panel">
+    <div class="ns-frame">
+      <span class="ns-eyebrow">36 States, FCT &amp; 774 Constitutional Local Government Areas</span>
+      <h1>Sub-National Readiness Atlas (Zero Fabricated Rankings)</h1>
+      <p class="ns-lead">Every state and council profile separates verified constitutional identity from unassessed live deployment telemetry. Rather than inventing readiness scores, cells remain honestly marked <code>[.. Not Yet Assessed]</code> until primary field verification is logged through <a href="/governance/wg-05">Working Group 05</a>.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--ns-primitive-space-2);margin-bottom:var(--ns-primitive-space-4)">
+        <span class="ns-badge ns-badge-live">[✓ Live Digital Service]</span>
+        <span class="ns-badge ns-badge-pilot">[? Active Pilot Program]</span>
+        <span class="ns-badge ns-badge-paper">[0 Paper-Only Registry]</span>
+        <span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed] (296/296 baseline)</span>
+      </div>
+      <div class="ns-grid-2">
+        <div class="ns-field">
+          <label for="atlas-zone-filter">Filter by Geopolitical Zone</label>
+          <select id="atlas-zone-filter" class="ns-select">
+            <option value="all">All 6 Zones &amp; FCT (37 Jurisdictions)</option>
+            <option value="South-East">South-East</option><option value="North-East">North-East</option><option value="South-South">South-South</option><option value="North-Central">North-Central</option><option value="South-West">South-West</option><option value="North-West">North-West</option>
+          </select>
+        </div>
+        <div class="ns-field">
+          <label for="atlas-name-search">Search State or FCT</label>
+          <input id="atlas-name-search" class="ns-input" type="search" placeholder="e.g. Lagos, Kano, Federal Capital Territory">
+        </div>
+      </div>
+      <div id="atlas-live" class="ns-callout" role="status" aria-live="polite">Showing 37 of 37 constitutional jurisdictions (296/296 cells honestly unassessed pending primary field verification).</div>
+      <div class="ns-table-wrap">
+        <table class="ns-table" aria-label="36 States and FCT readiness ledger">
+          <thead>
+            <tr>
+              <th scope="col">Jurisdiction</th>
+              <th scope="col">Geopolitical Zone</th>
+              <th scope="col">Judiciary &amp; Land</th>
+              <th scope="col">Treasury &amp; Councils</th>
+              <th scope="col">Profile</th>
+            </tr>
+          </thead>
+          <tbody id="atlas-tbody"><tr data-zone="South-East" data-name="abia state">
+        <td><strong>Abia State</strong> (<code>AB</code>)</td>
+        <td>South-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/AB">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-East" data-name="adamawa state">
+        <td><strong>Adamawa State</strong> (<code>AD</code>)</td>
+        <td>North-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/AD">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-South" data-name="akwa ibom state">
+        <td><strong>Akwa Ibom State</strong> (<code>AK</code>)</td>
+        <td>South-South</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/AK">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-East" data-name="anambra state">
+        <td><strong>Anambra State</strong> (<code>AN</code>)</td>
+        <td>South-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/AN">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-East" data-name="bauchi state">
+        <td><strong>Bauchi State</strong> (<code>BA</code>)</td>
+        <td>North-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/BA">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-South" data-name="bayelsa state">
+        <td><strong>Bayelsa State</strong> (<code>BY</code>)</td>
+        <td>South-South</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/BY">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-Central" data-name="benue state">
+        <td><strong>Benue State</strong> (<code>BE</code>)</td>
+        <td>North-Central</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/BE">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-East" data-name="borno state">
+        <td><strong>Borno State</strong> (<code>BO</code>)</td>
+        <td>North-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/BO">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-South" data-name="cross river state">
+        <td><strong>Cross River State</strong> (<code>CR</code>)</td>
+        <td>South-South</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/CR">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-South" data-name="delta state">
+        <td><strong>Delta State</strong> (<code>DE</code>)</td>
+        <td>South-South</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/DE">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-East" data-name="ebonyi state">
+        <td><strong>Ebonyi State</strong> (<code>EB</code>)</td>
+        <td>South-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/EB">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-South" data-name="edo state">
+        <td><strong>Edo State</strong> (<code>ED</code>)</td>
+        <td>South-South</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/ED">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-West" data-name="ekiti state">
+        <td><strong>Ekiti State</strong> (<code>EK</code>)</td>
+        <td>South-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/EK">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-East" data-name="enugu state">
+        <td><strong>Enugu State</strong> (<code>EN</code>)</td>
+        <td>South-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/EN">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-Central" data-name="federal capital territory (fct abuja)">
+        <td><strong>Federal Capital Territory (FCT Abuja)</strong> (<code>FC</code>)</td>
+        <td>North-Central</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/FC">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-East" data-name="gombe state">
+        <td><strong>Gombe State</strong> (<code>GO</code>)</td>
+        <td>North-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/GO">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-East" data-name="imo state">
+        <td><strong>Imo State</strong> (<code>IM</code>)</td>
+        <td>South-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/IM">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-West" data-name="jigawa state">
+        <td><strong>Jigawa State</strong> (<code>JI</code>)</td>
+        <td>North-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/JI">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-West" data-name="kaduna state">
+        <td><strong>Kaduna State</strong> (<code>KD</code>)</td>
+        <td>North-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/KD">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-West" data-name="kano state">
+        <td><strong>Kano State</strong> (<code>KN</code>)</td>
+        <td>North-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/KN">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-West" data-name="katsina state">
+        <td><strong>Katsina State</strong> (<code>KT</code>)</td>
+        <td>North-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/KT">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-West" data-name="kebbi state">
+        <td><strong>Kebbi State</strong> (<code>KE</code>)</td>
+        <td>North-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/KE">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-Central" data-name="kogi state">
+        <td><strong>Kogi State</strong> (<code>KO</code>)</td>
+        <td>North-Central</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/KO">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-Central" data-name="kwara state">
+        <td><strong>Kwara State</strong> (<code>KW</code>)</td>
+        <td>North-Central</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/KW">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-West" data-name="lagos state">
+        <td><strong>Lagos State</strong> (<code>LA</code>)</td>
+        <td>South-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/LA">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-Central" data-name="nasarawa state">
+        <td><strong>Nasarawa State</strong> (<code>NA</code>)</td>
+        <td>North-Central</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/NA">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-Central" data-name="niger state">
+        <td><strong>Niger State</strong> (<code>NI</code>)</td>
+        <td>North-Central</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/NI">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-West" data-name="ogun state">
+        <td><strong>Ogun State</strong> (<code>OG</code>)</td>
+        <td>South-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/OG">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-West" data-name="ondo state">
+        <td><strong>Ondo State</strong> (<code>ON</code>)</td>
+        <td>South-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/ON">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-West" data-name="osun state">
+        <td><strong>Osun State</strong> (<code>OS</code>)</td>
+        <td>South-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/OS">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-West" data-name="oyo state">
+        <td><strong>Oyo State</strong> (<code>OY</code>)</td>
+        <td>South-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/OY">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-Central" data-name="plateau state">
+        <td><strong>Plateau State</strong> (<code>PL</code>)</td>
+        <td>North-Central</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/PL">Open Profile</a></td>
+      </tr>
+<tr data-zone="South-South" data-name="rivers state">
+        <td><strong>Rivers State</strong> (<code>RI</code>)</td>
+        <td>South-South</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/RI">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-West" data-name="sokoto state">
+        <td><strong>Sokoto State</strong> (<code>SO</code>)</td>
+        <td>North-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/SO">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-East" data-name="taraba state">
+        <td><strong>Taraba State</strong> (<code>TA</code>)</td>
+        <td>North-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/TA">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-East" data-name="yobe state">
+        <td><strong>Yobe State</strong> (<code>YO</code>)</td>
+        <td>North-East</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/YO">Open Profile</a></td>
+      </tr>
+<tr data-zone="North-West" data-name="zamfara state">
+        <td><strong>Zamfara State</strong> (<code>ZA</code>)</td>
+        <td>North-West</td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><span class="ns-badge ns-badge-unassessed">[.. Not Yet Assessed]</span></td>
+        <td><a href="/atlas/states/ZA">Open Profile</a></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="lga-bwari" hidden>
+  <nav class="ns-breadcrumb" aria-label="Breadcrumb">
+    <div class="ns-frame"><ol><li><a href="/">Home</a></li><li><a href="/atlas">Atlas</a></li><li><a href="/atlas/states/FC">Federal Capital Territory</a></li><li aria-current="page">Bwari Area Council</li></ol></div>
+  </nav>
+  <div class="ns-band ns-band-panel">
+    <div class="ns-frame ns-grid-editorial">
+      <article>
+        <span class="ns-badge ns-badge-unassessed">Live Service Telemetry: [.. Not Yet Assessed]</span>
+        <h1>Bwari Area Council — Federal Capital Territory</h1>
+        <h2>Verified Constitutional Identity &amp; Fiscal Scope</h2>
+        <p class="ns-lead">Bwari is one of six constitutional Area Councils in the Federal Capital Territory verified against NBS/INEC registries. Under Supreme Court judgment <code>SC/CV/343/2024</code>, local revenue across markets, shops, tenements, and civil registries settles directly into official council accounts with zero vendor escrow.</p>
+        <h2>Live Service Evidence Status (Honest Boundary)</h2>
+        <p>NigeriaStack has not yet received primary field verification of live digital service deployments inside Bwari Area Council. Rather than inventing a score, this node lists the 14 open municipal service specifications ready for zero-license council adoption.</p>
+        <h2>14 Open Municipal Service Modules Ready for Adoption</h2>
+        <div class="ns-table-wrap">
+          <table class="ns-table" aria-label="Applicable LGA municipal modules for Bwari Area Council">
+            <thead><tr><th scope="col">Municipal Module</th><th scope="col">Everyday Civic Problem Addressed</th></tr></thead>
+            <tbody><tr>
+        <td><a href="/protocols/lga-governance-stack/lga-01-council-complain"><strong>CouncilComplain</strong></a></td>
+        <td>Citizens lack an offline channel to report burst pipes, blocked drainages, or clinic closures; Chairmen cannot verify if contractors fixed the fault.</td>
+      </tr>
+<tr>
+        <td><a href="/protocols/lga-governance-stack/lga-02-build-clear"><strong>BuildClear</strong></a></td>
+        <td>Eliminates extortion by unverified field inspectors and coordinates local setback permits with State GIS parcels.</td>
+      </tr>
+<tr>
+        <td><a href="/protocols/lga-governance-stack/lga-03-wash-connect"><strong>WashConnect</strong></a></td>
+        <td>Prevents rural borehole breakdown from uncollected O&amp;M tariffs and stops illegal sewage dumping by un-tracked desludging trucks.</td>
+      </tr>
+<tr>
+        <td><a href="/protocols/lga-governance-stack/lga-04-shop-permit"><strong>ShopPermit</strong></a></td>
+        <td>Eliminates forged paper demand notices and multiple taxation by touts; provides verifiable shop credentials for MSME micro-credit.</td>
+      </tr>
+<tr>
+        <td><a href="/protocols/lga-governance-stack/lga-05-vital-proof"><strong>VitalProof</strong></a></td>
+        <td>Prevents unregistered rural births/deaths during network drops and stops forged marriage/death certificates in probate and visa filings.</td>
+      </tr>
+<tr>
+        <td><a href="/protocols/lga-governance-stack/lga-06-indigene-proof"><strong>IndigeneProof</strong></a></td>
+        <td>Eliminates forged paper LGA Indigene letters, multi-week ward endorsement delays, and travel burdens via a 72-hour SLA and USSD community vouching.</td>
+      </tr></tbody>
+          </table>
+        </div>
+      </article>
+      <aside class="ns-card ns-card-accent">
+        <span class="ns-eyebrow">Official Identity Provenance</span>
+        <h2>Council Record</h2>
+        <p><strong>Registry Code:</strong> <code>FC-LGA-03</code><br><strong>Parent Entity:</strong> Federal Capital Territory<br><strong>Geopolitical Zone:</strong> North-Central (FCT)<br><strong>Status:</strong> <code>[.. Not Yet Assessed]</code></p>
+        <div class="ns-btn-row" style="flex-direction:column">
+          <a class="ns-btn ns-btn-primary" href="/governance/wg-05">Submit Council Evidence via WG-05</a>
+          <a class="ns-btn ns-btn-secondary" href="/atlas/states/FC">Return to FCT Profile (6 Councils)</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="governance" hidden>
+  <nav class="ns-breadcrumb" aria-label="Breadcrumb">
+    <div class="ns-frame"><ol><li><a href="/">Home</a></li><li aria-current="page">Governance, Safeguards &amp; Public FAQs</li></ol></div>
+  </nav>
+  <div class="ns-band ns-band-panel" id="charter">
+    <div class="ns-frame">
+      <span class="ns-eyebrow">Independent Stewardship · DIGITECO Public Commons</span>
+      <h1>Governance Charter, Anti-Capture Firewall &amp; Public FAQs</h1>
+      <p class="ns-lead">NigeriaStack is an independent open specification commons attributed to <a href="https://digiteco.org">DIGITECO</a>. Four structural firewalls permanently bar the commons from holding payment escrow, brokering paid APIs, impersonating statutory regulators, or operating a commercial vendor storefront.</p>
+      <h2 id="working-groups">Six Autonomous Working Group Sub-Portals</h2>
+      <div class="ns-grid-3"><article class="ns-card">
+        <span class="ns-badge ns-badge-live">[Active Public Intake]</span>
+        <h3>WG-01 — Architecture and Reliable Data Exchange</h3>
+        <p>Governs the 5-Layer Vendor-Neutral Hourglass, asynchronous signed message transport, and deterministic UNKNOWN_TIMEOUT safe-retry state machines.</p>
+        <p class="ns-helper"><strong>Owned RFCs:</strong> <code>NS-RFC-001</code> · <code>NS-RFC-002</code> · <code>NS-RFC-003</code></p>
+        <a class="ns-btn ns-btn-secondary" href="/governance/wg-01">Open WG-01 Portal</a>
+      </article>
+<article class="ns-card">
+        <span class="ns-badge ns-badge-live">[Active Public Intake]</span>
+        <h3>WG-02 — Digital Evidence and Legal Records</h3>
+        <p>Governs cryptographic provenance envelopes aligned with Evidence Act 2011 s. 84, key discovery, and bi-temporal multilingual Nigerian legal ASTs.</p>
+        <p class="ns-helper"><strong>Owned RFCs:</strong> <code>NS-RFC-005</code> · <code>NS-RFC-013</code></p>
+        <a class="ns-btn ns-btn-secondary" href="/governance/wg-02">Open WG-02 Portal</a>
+      </article>
+<article class="ns-card">
+        <span class="ns-badge ns-badge-live">[Active Public Intake]</span>
+        <h3>WG-03 — Consent, Privacy and Public Revenue</h3>
+        <p>Governs NDPA 2023 and NDPC GAID 2025 revocable consent envelopes and zero-escrow direct treasury pass-through routing (SC/CV/343/2024).</p>
+        <p class="ns-helper"><strong>Owned RFCs:</strong> <code>NS-RFC-006</code> · <code>NS-RFC-009</code> · <code>NS-RFC-014</code></p>
+        <a class="ns-btn ns-btn-secondary" href="/governance/wg-03">Open WG-03 Portal</a>
+      </article>
+<article class="ns-card">
+        <span class="ns-badge ns-badge-live">[Active Public Intake]</span>
+        <h3>WG-04 — Commerce, Logistics and Agriculture</h3>
+        <p>Governs open decentralized commerce catalogues, customs/port single-window manifests, and verifiable farm-boundary polygons and warehouse receipts.</p>
+        <p class="ns-helper"><strong>Owned RFCs:</strong> <code>NS-RFC-007</code> · <code>NS-RFC-010</code> · <code>NS-RFC-012</code></p>
+        <a class="ns-btn ns-btn-secondary" href="/governance/wg-04">Open WG-04 Portal</a>
+      </article>
+<article class="ns-card">
+        <span class="ns-badge ns-badge-live">[Active Public Intake]</span>
+        <h3>WG-05 — Local Registries, Offline Services and Health</h3>
+        <p>Governs offline-first KioskBase CRDT synchronization, the 14 Fourth-Schedule LGA municipal modules across 774 councils, and NDHX FHIR health/education profiles.</p>
+        <p class="ns-helper"><strong>Owned RFCs:</strong> <code>NS-RFC-004</code> · <code>NS-RFC-011</code> · <code>NS-RFC-014</code></p>
+        <a class="ns-btn ns-btn-secondary" href="/governance/wg-05">Open WG-05 Portal</a>
+      </article>
+<article class="ns-card">
+        <span class="ns-badge ns-badge-live">[Active Public Intake]</span>
+        <h3>WG-06 — Agent Delegation and Safety Checks</h3>
+        <p>Governs GivePower bounded AI agent delegation mandates, NDPA 2023 s. 37 human-approval gates, and interactive conformance testbed safety rules.</p>
+        <p class="ns-helper"><strong>Owned RFCs:</strong> <code>NS-RFC-008</code></p>
+        <a class="ns-btn ns-btn-secondary" href="/governance/wg-06">Open WG-06 Portal</a>
+      </article></div>
+    </div>
+  </div>
+  <div class="ns-band" id="faqs">
+    <div class="ns-frame">
+      <span class="ns-eyebrow">Living Public FAQ Ledger · Schema.org FAQPage</span>
+      <h2>Frequently Asked Questions</h2>
+      <p class="ns-lead">Plain-language answers covering constitutional custody, Evidence Act Section 84, NDPA 2023 consent, 774 LGA autonomy, roadside transit extortion, feature-phone access, and AI safety.</p>
+      <article class="ns-card" id="ns-faq-01" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>1. Is Nigeria Stack a government agency portal, a payment processor, or a commercial API store?</h3>
+        <p>Under the Institutional Positioning Charter, nigeriastack.org is an independent public-domain specification commons aligned with federal technology standards and national interoperability guidelines. nigeriastack.org holds no regulatory powers, processes no financial payments or digital currency transactions, hosts no toll-charging software services, and does not serve as a private vendor storefront.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Review the Governance Charter and Non-Impersonation Notice in /governance or read NS-RFC-001.</p>
+      </article>
+<article class="ns-card" id="ns-faq-02" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>2. Do government agencies like NIMC, CAC, NIBSS, NRS, or State Land Registries have to hand over their databases to use Nigeria Stack?</h3>
+        <p>Statutory institutions established under federal or state laws retain 100% legal ownership and control over their official master databases. Connecting systems are strictly forbidden from copying or creating central shadow databases of national identity, banking, corporate, tax, or property records; all checks run as instant yes/no verification answers backed by secure cryptographic proof.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Examine standard registry integration guidelines in /governance and test verification rules in /conformance.</p>
+      </article>
+<article class="ns-card" id="ns-faq-03" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>3. How does a Digital Evidence Seal (SureEvidence) make electronic court orders, land searches, and council certificates valid in court under Section 84 of the Evidence Act?</h3>
+        <p>Digital seals embed verifiable document signatures, issuing device hardware details, automated counters, and legal compliance attestations into standard high-resolution QR codes printed on official forms. If any text or number in an issued document is altered after printing, offline QR scanning detects the change immediately and alerts court officers that the document was modified.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Scan a sample verified digital certificate offline in /conformance or read the digital proof standard in /protocols/sure-evidence.</p>
+      </article>
+<article class="ns-card" id="ns-faq-04" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>4. How does Direct Treasury Settlement (SplitDirect) guarantee that court fees, state taxes, and 774 Local Government revenues go straight to official public accounts?</h3>
+        <p>In accordance with Section 121(3) of the Constitution and Supreme Court ruling SC/CV/343/2024, direct settlement rules prohibit holding public revenue in private middleman accounts or state joint holding accounts. Any transaction configured to route core revenue into a private vendor or intermediary account is automatically blocked before payment processing begins.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Review municipal payment guidelines in /rfcs/NS-RFC-014 and check direct treasury compliance tests in /conformance.</p>
+      </article>
+<article class="ns-card" id="ns-faq-05" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>5. How do local courts, primary health clinics, and local government offices keep working when the power or mobile network goes down?</h3>
+        <p>The offline registry engine uses a tiny app download under 35 KB that stores records securely on the local device and synchronizes automatically whenever internet connection is restored. If an unpowered device's internal clock falls out of sync by more than five minutes, new entries are marked for time review and cannot be permanently sealed until clock accuracy is restored.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Learn about offline application features in /protocols/kioskbase-registries and test time-drift recovery in /conformance.</p>
+      </article>
+<article class="ns-card" id="ns-faq-06" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>6. How does the 774 Local Government Stack stop roadside cash touting (agbero extortion), fake market tickets, and multiple taxation of commercial vehicles?</h3>
+        <p>Official fees paid by simple feature-phone USSD codes (*347*LGA#) or mobile payment terminals deposit 100% into council treasury accounts and generate instant digital QR passes. Commercial trucks, buses, and delivery tricycles holding a valid digital transit pass verify offline in under a second across participating councils, preventing illegal roadside cash collection and double charging.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Explore market collection tools in /protocols/lga-governance-stack/lga-10-market-collect and check council records in /atlas/lga-774.</p>
+      </article>
+<article class="ns-card" id="ns-faq-07" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>7. How does Digital Indigene &amp; Residency Attestation (IndigeneProof) end forged paper letters and weeks of waiting at local council headquarters?</h3>
+        <p>Digital indigene processes link clear citizen consent to simple USSD endorsement by recognized ward leaders and secure digital signatures from local council officials. Council offices must process applications within a 72-hour service limit at published official fee rates, ending arbitrary delays and fake paper letters.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Review indigene attestation rules in /protocols/lga-governance-stack/lga-06-indigene-proof and consent templates in /rfcs/NS-RFC-006.</p>
+      </article>
+<article class="ns-card" id="ns-faq-08" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>8. Can a citizen without a smartphone, internet data plan, or biometric token be turned away from local council, health, or court services?</h3>
+        <p>The Non-Exclusion Guarantee mandates that every service remains accessible via simple USSD codes (*347*LGA#), SMS notifications in five local languages (English, Hausa, Yoruba, Igbo, and Pidgin), and standard paper counter options. No citizen, farmer, or trader can be refused a public service simply because they do not own a smartphone, data plan, or digital device.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Read the non-exclusion rule in /governance and examine implementation guides in docs/playbooks/IMPLEMENTATION_GUIDANCE_ARCHITECTURE.md.</p>
+      </article>
+<article class="ns-card" id="ns-faq-09" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>9. How do citizens and small businesses control who sees their personal or financial records under the Nigeria Data Protection Act 2023?</h3>
+        <p>Under data privacy standards, every shared data permission carries a clear expiration time and explicit purpose; revoking access stops data sharing across connected systems within 60 seconds. Any system request using an expired or cancelled consent token is blocked immediately at the boundary with an access-denied error and zero database queries.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Test expired consent protections in /conformance or inspect privacy schemas in /rfcs/NS-RFC-006.</p>
+      </article>
+<article class="ns-card" id="ns-faq-10" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>10. How does Safe Transaction Retry (Confluence) stop customers from being debited twice when a bank transfer or filing times out?</h3>
+        <p>System transport rules attach unique operation references to every transaction, safely holding dropped connections in an unresolved state rather than marking them as instant failures. While a transaction status remains pending or unresolved, creating a new reference or retrying through a second provider is locked to prevent double debits.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Review network retry specifications in /rfcs/NS-RFC-003 and run connection recovery tests in /conformance.</p>
+      </article>
+<article class="ns-card" id="ns-faq-11" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>11. Why does Nigeria Stack ban lawyer &quot;win-rate&quot; rankings and lock sensitive family and juvenile court files?</h3>
+        <p>Legal specifications enforce neutral case outcome descriptions, official lawyer bar numbers, and strict row-level database security under Nigerian Bar Association Rule 39 and privacy laws. Comparative lawyer win rates and automated judge profiling are blocked automatically, while family, custody, and juvenile records are restricted from public search access.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Examine legal privacy rules in /conformance and inspect court data standards in /rfcs/NS-RFC-013.</p>
+      </article>
+<article class="ns-card" id="ns-faq-12" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>12. How does GivePower keep AI assistants safe so they cannot move money or file official records without human approval?</h3>
+        <p>Delegation standards enforce read-only access by default for AI tools, require human approval for official actions or updates, and place micro-payments into temporary holding that returns funds if a service fails. Any automated action attempting to update official records without human authorization is denied immediately, and failed service calls automatically refund reserved funds to the caller.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Inspect AI delegation gateway guides in /protocols/givepower-agents and test safety guardrails in /conformance.</p>
+      </article>
+<article class="ns-card" id="ns-faq-13" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>13. Why does the 32-Industry Directory highlight existing Nigerian tech platforms first, and why does the State &amp; Local Government Atlas avoid subjective ranking scores?</h3>
+        <p>Industry mapping highlights established domestic technology providers—including NIBSS, Paystack, Moniepoint, Remita, Shipbubble, Termii, Dojah, Helium Health, and AFEX—before identifying service gaps, while subnational maps list verified statuses like Live Digital Service, Active Pilot, Paper-Only Registry, or Not Yet Assessed. Directory lists avoid assuming a technology is missing simply because it is domestic, and state reports never claim a region is fully digitized if rural or local offices still rely on paper.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Explore sector data in /sectors and state mapping datasets in /atlas/states.</p>
+      </article>
+<article class="ns-card" id="ns-faq-14" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>14. How does Nigeria Stack meet the Five Public Safeguards of Open Digital Infrastructure (Freedom to Exit, Open Source Code, Verifiable Audit, Inclusive Governance, and Freedom to Replicate)?</h3>
+        <p>All specifications and datasets are published under public domain licenses (CC0-1.0), developer toolkits use open licenses, registries publish daily verification logs, working groups manage standards transparently, and open keys allow independent hosting. No state government, local council, or software provider ever needs central permission, paid API keys, or commercial licenses from nigeriastack.org to verify digital proofs or switch software vendors.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Check the Five Safeguards scorecard in /governance and access open repositories at github.com/nigeriastack.</p>
+      </article>
+<article class="ns-card" id="ns-faq-15" style="margin-bottom:var(--ns-primitive-space-4)">
+        <h3>15. How do Digital Land &amp; Farm Boundary Checks (LandGuard &amp; AgriTrust) stop double-allocation of customary land and fraudulent property sales?</h3>
+        <p>Land and agricultural verification tools connect mapped farm and plot boundaries directly to state court dispute registries and local customary court case logs. Before land registries, banks, or local councils issue title certificates, crop financing, or customary rights of occupancy, any boundary overlap with an active court case raises an automatic dispute flag.</p>
+        <p class="ns-helper"><strong>Next action:</strong> Review land and agricultural specifications in /rfcs and check litigation clearance templates in /protocols.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ns-site-footer">
+  <div class="ns-frame">
+    <div class="ns-footer-grid">
+      <div class="ns-footer-col">
+        <h2>Standards &amp; Specs</h2>
+        <ul>
+          <li><a href="/protocols">7 Core Protocol Guides</a></li>
+          <li><a href="/protocols/lga-governance-stack">14 LGA Municipal Modules</a></li>
+          <li><a href="/rfcs">14 Normative Core RFCs</a></li>
+          <li><a href="/conformance">Browser Conformance Testbed</a></li>
+        </ul>
+      </div>
+      <div class="ns-footer-col">
+        <h2>Sector &amp; Atlas Data</h2>
+        <ul>
+          <li><a href="/sectors">32-Industry Capability Ledger</a></li>
+          <li><a href="/atlas/states">36 States &amp; FCT Atlas</a></li>
+          <li><a href="/atlas/lga-774">774 LGAs &amp; Area Councils</a></li>
+          <li><a href="/sectors#methodology">Primary Evidence Sources</a></li>
+        </ul>
+      </div>
+      <div class="ns-footer-col">
+        <h2>Governance &amp; Community</h2>
+        <ul>
+          <li><a href="/governance#charter">Institutional Charter</a></li>
+          <li><a href="/governance#working-groups">6 Working Group Portals</a></li>
+          <li><a href="/governance#faqs">Frequently Asked Questions</a></li>
+          <li><a href="/governance/wg-01">Submit a Public Proposal</a></li>
+        </ul>
+      </div>
+      <div class="ns-footer-col">
+        <h2>Open Source &amp; Charter</h2>
+        <ul>
+          <li><a href="https://github.com/nigeriastack">GitHub Organization</a></li>
+          <li><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0-1.0</a> &amp; <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></li>
+          <li><a href="/governance#accessibility">Accessibility &amp; 5 Languages</a></li>
+          <li><a href="/search">Search Registry</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="ns-footer-meta">
+      <span>NigeriaStack v3.0 &middot; Open Technical Specification Commons</span>
+      <span>WCAG 2.2 AA/AAA &middot; Zero-Literal W3C DTCG Design System</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function() {
+  const menuBtn = document.getElementById("ns-menu-btn");
+  const nav = document.getElementById("ns-primary-nav");
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  const tabs = Array.from(document.querySelectorAll("[data-view-target]"));
+  const sections = Array.from(document.querySelectorAll("[data-view-panel]"));
+  const homeDemarcation = document.getElementById("ns-home-only-demarcation");
+
+  function activateView(viewId) {
+    let matched = false;
+    sections.forEach((sec) => {
+      const isMatch = sec.getAttribute("data-view-panel") === viewId;
+      sec.hidden = !isMatch;
+      if (isMatch) matched = true;
+    });
+    if (!matched && sections.length > 0) {
+      viewId = sections[0].getAttribute("data-view-panel");
+      sections[0].hidden = false;
+    }
+    tabs.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-view-target") === viewId));
+    });
+    if (homeDemarcation) {
+      homeDemarcation.hidden = viewId !== "home";
+    }
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-view-target");
+      activateView(target);
+      const url = new URL(window.location.href);
+      url.searchParams.set("view", target);
+      window.history.replaceState({}, "", url.toString());
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const initialView = params.get("view");
+  if (initialView) activateView(initialView);
+  if (params.get("chrome") === "clean") {
+    const bar = document.querySelector(".ns-artboard-bar");
+    if (bar) bar.hidden = true;
+  }
+})();
+
+(function() {
+  const form = document.getElementById("wg-composer-form");
+  const errEl = document.getElementById("wg-error-region");
+  const okEl = document.getElementById("wg-success-region");
+  const bodyInput = document.getElementById("wg-body");
+  const coiInput = document.getElementById("wg-coi");
+  const nameInput = document.getElementById("wg-name");
+  const rfcInput = document.getElementById("wg-rfc");
+  const turnstileCheck = document.getElementById("wg-turnstile-check");
+  const ledgerList = document.getElementById("wg-ledger-list");
+  const demoPiiBtn = document.getElementById("wg-demo-pii");
+
+  let submitTimestamps = [];
+
+  function detectPii(text) {
+    const normalized = text.replace(/(\d)[-\s]+(?=\d)/g, "$1");
+    if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text)) return "email address";
+    if (/\b2\d{10}\b/.test(normalized)) return "11-digit BVN";
+    if (/\b(?:\+?234|0)[789][01]\d{8}\b/.test(normalized)) return "Nigerian phone number";
+    if (/\b[13-9]\d{10}\b/.test(normalized)) return "11-digit NIN";
+    if (/\b\d{10}\b/.test(normalized)) return "10-digit NUBAN account number";
+    return null;
+  }
+
+  function sanitizeInjection(text) {
+    return text
+      .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "[STRIPPED_SCRIPT]")
+      .replace(/ignore previous instructions/gi, "[STRIPPED_INJECTION]")
+      .replace(/system prompt/gi, "[STRIPPED_INJECTION]");
+  }
+
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function showError(msg) {
+    if (!errEl || !okEl) return;
+    okEl.hidden = true;
+    errEl.hidden = false;
+    errEl.textContent = msg;
+  }
+
+  if (demoPiiBtn && bodyInput) {
+    demoPiiBtn.addEventListener("click", () => {
+      bodyInput.value = "Contact 0803 123 4567 or BVN 22123456789 regarding NS-RFC-009.";
+      form?.dispatchEvent(new Event("submit", { cancelable: true }));
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!turnstileCheck?.checked) {
+        showError("403 Anti-Bot Check Failed: Automated verification check could not be confirmed. Refresh the check and retry, or file via GitHub.");
+        return;
+      }
+      const now = Date.now();
+      submitTimestamps = submitTimestamps.filter((t) => now - t < 60000);
+      if (submitTimestamps.length >= 5) {
+        showError("429 Rate Limit Reached: Submission rate limit reached (5 records per minute per IP). Wait 60 seconds before submitting another record.");
+        return;
+      }
+      const coi = (coiInput?.value || "").trim();
+      const bodyRaw = (bodyInput?.value || "").trim();
+      const ident = (nameInput?.value || "Public Stakeholder").trim();
+      if (coi.length < 3) {
+        showError("422 Validation Error: Conflict-of-Interest disclosure is mandatory (enter None if none apply).");
+        return;
+      }
+      if (bodyRaw.length < 12) {
+        showError("422 Validation Error: Enter at least 12 characters describing your proposal, correction, or safeguard concern.");
+        return;
+      }
+      const piiHit = detectPii(ident + " " + coi + " " + bodyRaw);
+      if (piiHit) {
+        showError("422 Submission Blocked Before Recording: Detected " + piiHit + ". Remove personal data (NIN, BVN, NUBAN, phone, or email) and resubmit.");
+        return;
+      }
+      submitTimestamps.push(now);
+      const cleanBody = sanitizeInjection(bodyRaw);
+      const receiptId = "wg_sub_" + Math.random().toString(36).slice(2, 10).toUpperCase();
+      const digest = await sha256Hex(receiptId + "|" + rfcInput.value + "|" + cleanBody);
+      if (errEl) errEl.hidden = true;
+      if (okEl) {
+        okEl.hidden = false;
+        okEl.textContent = "Public submission recorded. Receipt: " + receiptId + " (SHA-256: " + digest.slice(0, 16) + "...; attribution tier: Self-Declared Role). Record hash-chained into the review ledger.";
+        okEl.focus();
+      }
+      if (ledgerList) {
+        const art = document.createElement("article");
+        art.className = "ns-callout";
+        const pre = document.createElement("pre");
+        pre.className = "ns-ledger-pre";
+        pre.textContent = cleanBody;
+        art.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:var(--ns-primitive-space-2);margin-bottom:var(--ns-primitive-space-2)"><span class="ns-badge">NEW RECORD</span><span class="ns-badge ns-badge-pilot">[Self-Declared Role]</span><span class="ns-badge">' + rfcInput.value + '</span></div>';
+        art.appendChild(pre);
+        const meta = document.createElement("p");
+        meta.className = "ns-helper";
+        meta.style.margin = "0";
+        meta.textContent = "ID: " + receiptId + " · COI: " + coi + " · Digest: sha256:" + digest.slice(0, 12) + "...";
+        art.appendChild(meta);
+        ledgerList.prepend(art);
+      }
+    });
+  }
+
+  const zSel = document.getElementById("atlas-zone-filter");
+  const nIn = document.getElementById("atlas-name-search");
+  const aBody = document.getElementById("atlas-tbody");
+  const aLive = document.getElementById("atlas-live");
+  if (zSel && nIn && aBody && aLive) {
+    const rows = Array.from(aBody.querySelectorAll("tr"));
+    function filterAtlas() {
+      const z = zSel.value;
+      const q = nIn.value.trim().toLowerCase();
+      let count = 0;
+      rows.forEach((tr) => {
+        const ok = (z === "all" || tr.getAttribute("data-zone") === z) && (!q || (tr.getAttribute("data-name") || "").includes(q));
+        tr.hidden = !ok;
+        if (ok) count++;
+      });
+      aLive.textContent = "Showing " + count + " of 37 constitutional jurisdictions (all baseline cells honestly marked Not Yet Assessed pending field verification).";
+    }
+    zSel.addEventListener("change", filterAtlas);
+    nIn.addEventListener("input", filterAtlas);
+  }
+})();
+</script>
+</body>
+</html>

@@ -121,19 +121,25 @@ Every page on `nigeriastack.org` targets `WCAG 2.2 AA/AAA` contrast, full keyboa
 
 ## PART 2: The 6 Autonomous Working Group Sub-Portals (`/governance/wg-01` .. `/governance/wg-06`)
 
-### Shared Privacy-Safe Public Submission Composer Microcopy (All 6 D1-Backed Portals)
-*Every submission executes via `HTTP POST /api/governance/wg/:slug/submissions` to Cloudflare D1—zero query-string draft leakage.*
+### Shared Privacy-Safe, Security-Hardened Public Submission Composer Microcopy (All 6 D1-Backed Portals)
+*Every submission executes via `HTTP POST /api/governance/wg/:slug/submissions` to Cloudflare D1—zero query-string draft leakage, edge Turnstile verification, per-IP rate limiting (`5 req/min`), per-WG owned-RFC validation, and server-side PII + prompt-injection enforcement.*
 
 - **Composer Heading:** `Submit a Public Proposal, Correction, or Safeguard Concern`
 - **Submission Type (`<fieldset><legend>Submission Type</legend>`, `>=48px` rows):** `Specification Proposal` · `Technical or Statutory Correction` · `Public Safeguard or Privacy Concern`
-- **Target Specification (`<label for="wg-rfc">`):** `Target Core RFC` *(dropdown limited strictly to the Working Group's owned RFCs)*
+- **Target Specification (`<label for="wg-rfc">`):** `Target Core RFC` *(dropdown limited strictly to the Working Group's owned RFCs; enforced both in browser and on server)*
 - **Clause Reference (`<label for="wg-clause">`):** `Section or Clause Reference (optional)` *(placeholder: `e.g. Section 4.2 or Gherkin Scenario 2`)*
-- **Contributor Identity (`<label for="wg-name">`):** `Your Name and Organization or Civic Role`
+- **Contributor Identity (`<label for="wg-name">`):** `Your Name and Organization or Civic Role` *(helper: `Open submissions display a [Self-Declared Role] badge in the public ledger. Statutory delegates may attach an optional Ed25519 signature for [Ed25519 Verified] attribution.`)*
 - **Mandatory Conflict-of-Interest Disclosure (`<label for="wg-coi">`):** `Conflict-of-Interest Disclosure (Required)` *(helper: `Declare any commercial, regulatory, or vendor ties to the affected standard, or enter "None".`)*
 - **Submission Body (`<label for="wg-body">`):** `Technical Summary or Evidence`
-- **PII Warning (`id="wg-pii-warn"`, linked via `aria-describedby`):** `Public intake notice: submissions publish in the Working Group review ledger. Do NOT enter personal NINs, BVNs, private phone numbers, bank accounts, or confidential citizen data.`
+- **PII & Input Safety Warning (`id="wg-pii-warn"`, linked via `aria-describedby`):** `Public intake notice: submissions publish in the Working Group review ledger. Both your browser and the server check every field; personal identifiers (NIN, BVN, NUBAN account numbers, phone numbers, email addresses) are blocked (`422`) before recording, and active HTML/script or prompt-injection payloads are stripped.`
+- **Anti-Bot Verification Slot (`id="wg-turnstile-slot"`, WCAG 2.2 AA accessible):** `Automated spam protection check (Cloudflare Turnstile)` *(low-bandwidth / non-JS fallback note: `If this verification widget cannot load on your network, submit your plain-text proposal via the Working Group's public GitHub repository with the same mandatory COI header.`)*
 - **Submit Button (`>=48px`):** `Submit Public Record`
-- **Accessible Confirmation Banner (`tabindex="-1"`, `aria-live="polite"`):** `Public submission recorded. Your persistent tracking receipt is {receiptId}. This record is queued for review at the next open Working Group session.`
+- **Accessible Confirmation Banner (`tabindex="-1"`, `aria-live="polite"`):** `Public submission recorded. Your persistent tracking receipt is {receiptId} (SHA-256: {sha256Hash}; attribution tier: {Self-Declared Role | Ed25519 Verified}). This record is hash-chained into the review ledger and queued for the next open Working Group session.`
+- **Accessible Security & Validation Error States (`role="alert"`, `aria-live="assertive"`):**
+  - **PII Detected (`422`):** `Submission blocked before recording: remove detected personal data (NIN, BVN, NUBAN, phone number, or email address) and resubmit.`
+  - **Anti-Bot Verification Failed (`403`):** `Automated verification check could not be confirmed. Refresh the verification check and retry, or file via the public GitHub repository.`
+  - **Rate Limit Exceeded (`429`):** `Submission rate limit reached (5 records per minute per IP). Wait 60 seconds before submitting another record.`
+- **Minutes Integrity Label (All 6 Portals):** `Hash-chained SHA-256 decision ledger anchored to public Git commit digests`
 
 ---
 
@@ -142,7 +148,7 @@ Every page on `nigeriastack.org` targets `WCAG 2.2 AA/AAA` contrast, full keyboa
 - **Meta Description (`154 chars`):** `Inspect WG-01 charter remit, published baseline minutes, and file COI-declared proposals for NS-RFC-001, NS-RFC-002, and NS-RFC-003.`
 - **Status:** `[✓ Active Public Intake]` · **Cadence:** Bi-weekly open technical session · **Owned RFCs:** [NS-RFC-001](/rfcs/NS-RFC-001), [NS-RFC-002](/rfcs/NS-RFC-002), [NS-RFC-003](/rfcs/NS-RFC-003)
 - **Charter Remit:** Governs the 5-Layer Vendor-Neutral Hourglass, asynchronous signed message transport (`Ed25519`), and deterministic `UNKNOWN_TIMEOUT` safe-retry state machines preventing double debits and duplicate filings.
-- **Published Baseline Minutes (`MIN-WG01-2026-001`):** Locked `NS-RFC-001..003` to verified Git digests in [Protocol Specifications](https://github.com/nigeriastack/protocol-specifications) and confirmed permanent removal of unverified extended stubs (`NS-RFC-015..080`). Open stakeholder quorum call active; no closed-door votes recorded.
+- **Published Baseline Minutes (`MIN-WG01-2026-001`, hash-chained SHA-256 ledger anchored to public Git commit digests):** Locked `NS-RFC-001..003` to verified Git digests in [Protocol Specifications](https://github.com/nigeriastack/protocol-specifications) and confirmed permanent removal of unverified extended stubs (`NS-RFC-015..080`). Open stakeholder quorum call active; no closed-door votes recorded.
 
 ---
 

@@ -107,9 +107,9 @@
 +======================================================================================================================+
 | [<header> CLEAN GLOBAL HEADER — Governance Active · ZERO Demarcation Strip]                                          |
 +======================================================================================================================+
-| <nav aria-label="Breadcrumb"> Home > Governance, Safeguards & 15 FAQs                                                |
-| H1: Independent Stewardship, Anti-Capture Firewall & 15 Whole-of-Society FAQs                                        |
-| Jump Nav: [ Charter & Firewall ] [ Five Safeguards ] [ 6 Working Group Portals ] [ 15 Original FAQs ]                |
+| <nav aria-label="Breadcrumb"> Home > Governance, Safeguards & Public FAQs                                            |
+| H1: Independent Stewardship, Anti-Capture Firewall & Public FAQs                                                     |
+| Jump Nav: [ Charter & Firewall ] [ Five Safeguards ] [ 6 Working Group Portals ] [ Frequently Asked Questions ]      |
 +----------------------------------------------------------------------------------------------------------------------+
 | [BAND 1: INSTITUTIONAL CHARTER & FOUR-WALL ANTI-CAPTURE FIREWALL — 6 cols | 6 cols]                                  |
 | Stewardship Attribution: Independent public-domain commons attributed to DIGITECO (digiteco.org).                    |
@@ -126,7 +126,7 @@
 | | [ Open WG-04 Portal -> ]       | | [ Open WG-05 Portal -> ]       | | [ Open WG-06 Portal -> ]       |             |
 | +--------------------------------+ +--------------------------------+ +--------------------------------+             |
 +----------------------------------------------------------------------------------------------------------------------+
-| [BAND 3: RESTORED ORIGINAL 15 WHOLE-OF-SOCIETY FAQs (FAQPage JSON-LD · ZERO India Stack Q&A)]                        |
+| [BAND 3: FREQUENTLY ASKED QUESTIONS (Living FAQ Ledger · FAQPage JSON-LD · ZERO India Stack Q&A)]                    |
 | Group A: Governance, Registry Custody & Safeguards (NS-FAQ-01, 02, 13, 14)                                           |
 | Group B: Digital Evidence, Privacy, Retries, Legal Ethics & AI Safety (NS-FAQ-03, 05, 09, 10, 11, 12)                |
 | Group C: 774 LGA Fiscal Autonomy, Ending Roadside Extortion, Non-Exclusion & Land (NS-FAQ-04, 06, 07, 08, 15)        |
@@ -136,7 +136,7 @@
 +======================================================================================================================+
 ```
 
-### 4.2 Autonomous Working Group Sub-Portal (`/governance/wg-01..06` — Exemplar: `WG-03`, `1440 CSS px`)
+### 4.2 Autonomous Working Group Sub-Portal (`/governance/wg-01..06` — Exemplar: `WG-03`, `1440 CSS px`, Security-Hardened Rev 1.2)
 
 ```text
 +======================================================================================================================+
@@ -149,36 +149,43 @@
 | [LEFT COLUMN — 7 cols: Charter, Minutes & Public Intake Ledger]      | [RIGHT COLUMN — 5 cols: Public Submission]    |
 |                                                                      |                                               |
 | H2: Charter Remit & Owned Normative RFCs                             | H2: Submit a Public Proposal or Concern       |
-| Governs NDPA 2023 / NDPC GAID 2025 revocable consent envelopes and   | (HTTP POST to D1 backend · Zero query PII)    |
+| Governs NDPA 2023 / NDPC GAID 2025 revocable consent envelopes and   | (HTTP POST · Edge Turnstile · 5 req/min IP)   |
 | zero-escrow direct treasury pass-through routing (SC/CV/343/2024).   |                                               |
 | Owned Specs: [NS-RFC-006 ->]  [NS-RFC-009 ->]  [NS-RFC-014 ->]       | <fieldset><legend>Submission Type</legend>    |
 |                                                                      | (o) Specification Proposal       (48px row)   |
-| H2: Published Meeting Decision Minutes (SHA-256 Verified)            | ( ) Technical / Statutory Correction          |
+| H2: Published Decision Minutes (Hash-Chained SHA-256 · Git Anchored) | ( ) Technical / Statutory Correction          |
 | +------------------------------------------------------------------+ | ( ) Public Safeguard or Privacy Concern       |
 | | 2026-11-18 · Session #04 · Quorum: 11 participants               | |                                               |
-| | Decision: Confirmed <60s ClearAm revocation webhook timeout.     | | <label for="wg-rfc">Target RFC</label>      |
-| | Digest: sha256:4a9c...e21b  [ Expand Full Minutes ]              | | [ NS-RFC-006 v (48px, 16px font) ]          |
+| | Decision: Confirmed <60s ClearAm revocation webhook timeout.     | | <label for="wg-rfc">Target Core RFC</label> |
+| | Hash Chain: prev:0000... -> sha256:4a9c...e21b  [ Full Minutes ] | | [ NS-RFC-006 v (owned RFCs only · 48px) ]   |
 | +------------------------------------------------------------------+ | <label for="wg-clause">Clause Ref</label>     |
 |                                                                      | [ e.g. Section 4.2 (48px, 16px font) ]        |
-| H2: Live Community Submissions Ledger (D1 Persisted)                 |                                               |
-| Filter (?type=): [ All ] [ Proposals ] [ Corrections ] [ Concerns ]  | <label for="wg-coi">Mandatory COI</label>     |
-| +------------------------------------------------------------------+ | [ Declare ties or "None" (48px, 16px) ]       |
-| | ID: wg_sub_01JD... · [CORRECTION] · NS-RFC-009 s.3.1             | |                                               |
-| | Summary: Clarify remitter sub-account routing tag for state IRS. | | <label for="wg-body">Technical Summary</label>|
-| | COI Declared: None · Status: Logged for Next Session             | | <p id="wg-pii-warn">Do NOT enter NIN, BVN,  |
-| +------------------------------------------------------------------+ |  phone, or private citizen data.</p>          |
+| H2: Live Community Submissions Ledger (Escaped Data-Only Boundary)   | <label for="wg-name">Name & Civic Role</label>|
+| Filter (?type=): [ All ] [ Proposals ] [ Corrections ] [ Concerns ]  | [ Self-Declared or optional Ed25519 sig ]     |
+| +------------------------------------------------------------------+ | <label for="wg-coi">Mandatory COI</label>     |
+| | ID: wg_sub_01JD... · [CORRECTION] · [Self-Declared Role]         | | [ Declare ties or "None" (48px, 16px) ]       |
+| | Target: NS-RFC-009 s.3.1 · Digest: sha256:8f2e...                | |                                               |
+| | Summary (escaped text): Clarify remitter sub-account routing tag.| | <label for="wg-body">Technical Summary</label>|
+| | COI Declared: None · Status: Logged for Next Session             | | <p id="wg-pii-warn">Checked in browser and  |
+| +------------------------------------------------------------------+ |  server: NIN, BVN, NUBAN, phone & email are   |
+|                                                                      |  blocked (422); scripts/injections stripped.  |
 |                                                                      | [ textarea aria-describedby="wg-pii-warn" ]   |
 |                                                                      |                                               |
+|                                                                      | [ Turnstile Verification Slot (WCAG 2.2 AA) ] |
+|                                                                      | (Non-JS / low-bandwidth fallback: GitHub PR)  |
+|                                                                      |                                               |
 |                                                                      | [ Submit Public Record (HTTP POST)   (48px) ] |
+|                                                                      | <div role="alert" aria-live="assertive">      |
+|                                                                      | 422 PII Blocked | 403 Turnstile | 429 Limit   |
 |                                                                      | <div tabindex="-1" aria-live="polite">        |
-|                                                                      | Receipt ID: wg_sub_... (focus moved on submit)|
+|                                                                      | Receipt: wg_sub_... · SHA-256 · Tier Badge    |
 +----------------------------------------------------------------------+-----------------------------------------------+
 | [WG NAV RAIL] <- WG-02 (Digital Evidence) | [ All 6 Working Groups (/governance) ] | WG-04 (Commerce & Agri) ->      |
 +======================================================================================================================+
 | [<footer> BALANCED 4-COLUMN ARCHITECTURAL FOOTER — ZERO HOMEPAGE DEMARCATION STRIP]                                  |
 +======================================================================================================================+
 
-[768px / 390px / 320px Reflow]: Charter & Owned RFCs render first, followed by Published Decision Minutes, then the
-full-width Public Submission Composer (every radio, select, input, and button >= 48px height, 16px font preventing iOS
-auto-zoom, zero horizontal scroll at 320px @ 400% zoom), followed by the stacked Community Submissions Ledger.
+[768px / 390px / 320px Reflow]: Charter & Owned RFCs render first, followed by Hash-Chained Decision Minutes, then the
+full-width Public Submission Composer (every radio, select, input, Turnstile slot, and button >= 48px height, 16px font
+preventing iOS auto-zoom, zero horizontal scroll at 320px @ 400% zoom), followed by the escaped Community Submissions Ledger.
 ```

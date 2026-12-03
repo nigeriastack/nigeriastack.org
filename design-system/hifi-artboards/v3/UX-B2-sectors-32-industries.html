@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32 Nigerian Industries: Domestic Rails &amp; Open Standards (UX-B2)</title>
+<meta name="description" content="Audit active Nigerian platforms, statutory stewards, coordination gaps, and open protocol workflows across all 32 industries without vendor lock-in.">
+<style>
+:root {
+  /* LAYER 1: PRIMITIVE TOKENS (Resolved ONLY inside :root) */
+  --ns-primitive-color-parchment-50: #F8FAF8;
+  --ns-primitive-color-sheet-0: #FFFFFF;
+  --ns-primitive-color-grid-subtle-100: #EEF3EF;
+  --ns-primitive-color-emerald-tint-100: #E4F0E9;
+  --ns-primitive-color-hairline-200: #D4DDD7;
+  --ns-primitive-color-control-border-500: #52665B;
+  --ns-primitive-color-slate-600: #3B4D44;
+  --ns-primitive-color-forest-ink-900: #0D1512;
+  --ns-primitive-color-terminal-panel-850: #13201B;
+  --ns-primitive-color-terminal-border-700: #283D34;
+  --ns-primitive-color-terminal-muted-300: #B3C7BC;
+  --ns-primitive-color-terminal-accent-300: #6EE7B7;
+  --ns-primitive-color-federal-green-600: #008751;
+  --ns-primitive-color-emerald-action-700: #0A5C36;
+  --ns-primitive-color-emerald-hover-800: #064226;
+  --ns-primitive-color-amber-draft-100: #FEF3C7;
+  --ns-primitive-color-amber-draft-800: #78350F;
+  --ns-primitive-color-crimson-quarantine-100: #FEE2E2;
+  --ns-primitive-color-crimson-quarantine-800: #7F1D1D;
+  --ns-primitive-color-violet-restricted-100: #F3E8FF;
+  --ns-primitive-color-violet-restricted-800: #4A1D6E;
+
+  --ns-primitive-font-serif: 'Source Serif 4', Georgia, Cambria, serif;
+  --ns-primitive-font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ns-primitive-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+
+  --ns-primitive-space-0: 0px;
+  --ns-primitive-space-1: 4px;
+  --ns-primitive-space-2: 8px;
+  --ns-primitive-space-3: 12px;
+  --ns-primitive-space-4: 16px;
+  --ns-primitive-space-5: 20px;
+  --ns-primitive-space-6: 24px;
+  --ns-primitive-space-8: 32px;
+  --ns-primitive-space-10: 40px;
+  --ns-primitive-space-12: 48px;
+  --ns-primitive-space-16: 64px;
+  --ns-primitive-space-24: 96px;
+
+  --ns-primitive-border-hairline: 1px;
+  --ns-primitive-border-structural: 2px;
+  --ns-primitive-border-accent: 4px;
+  --ns-primitive-border-focus: 3px;
+
+  --ns-primitive-radius-sharp: 0px;
+  --ns-primitive-radius-technical: 2px;
+  --ns-primitive-radius-badge: 4px;
+
+  /* LAYER 2: SEMANTIC TOKENS (Consumed across all UI components & HTML5 artboards) */
+  --ns-surface-canvas: var(--ns-primitive-color-parchment-50);
+  --ns-surface-panel: var(--ns-primitive-color-sheet-0);
+  --ns-surface-well: var(--ns-primitive-color-grid-subtle-100);
+  --ns-surface-accent-tint: var(--ns-primitive-color-emerald-tint-100);
+  --ns-surface-terminal: var(--ns-primitive-color-forest-ink-900);
+  --ns-surface-terminal-elevated: var(--ns-primitive-color-terminal-panel-850);
+
+  --ns-text-primary: var(--ns-primitive-color-forest-ink-900);
+  --ns-text-secondary: var(--ns-primitive-color-slate-600);
+  --ns-text-on-primary: var(--ns-primitive-color-sheet-0);
+  --ns-text-on-terminal: var(--ns-primitive-color-parchment-50);
+  --ns-text-on-terminal-muted: var(--ns-primitive-color-terminal-muted-300);
+  --ns-text-on-terminal-accent: var(--ns-primitive-color-terminal-accent-300);
+
+  --ns-border-grid-hairline: var(--ns-primitive-color-hairline-200);
+  --ns-border-control: var(--ns-primitive-color-control-border-500);
+  --ns-border-structural: var(--ns-primitive-color-forest-ink-900);
+  --ns-border-terminal: var(--ns-primitive-color-terminal-border-700);
+  --ns-border-focus: var(--ns-primitive-color-emerald-action-700);
+
+  --ns-action-primary-bg: var(--ns-primitive-color-emerald-action-700);
+  --ns-action-primary-hover-bg: var(--ns-primitive-color-emerald-hover-800);
+  --ns-brand-accent: var(--ns-primitive-color-federal-green-600);
+
+  --ns-status-ratified-bg: var(--ns-primitive-color-emerald-tint-100);
+  --ns-status-ratified-ink: var(--ns-primitive-color-emerald-action-700);
+  --ns-status-ratified-border: var(--ns-primitive-color-emerald-action-700);
+
+  --ns-status-draft-bg: var(--ns-primitive-color-amber-draft-100);
+  --ns-status-draft-ink: var(--ns-primitive-color-amber-draft-800);
+  --ns-status-draft-border: var(--ns-primitive-color-amber-draft-800);
+
+  --ns-status-restricted-bg: var(--ns-primitive-color-violet-restricted-100);
+  --ns-status-restricted-ink: var(--ns-primitive-color-violet-restricted-800);
+  --ns-status-restricted-border: var(--ns-primitive-color-violet-restricted-800);
+
+  --ns-status-failed-bg: var(--ns-primitive-color-crimson-quarantine-100);
+  --ns-status-failed-ink: var(--ns-primitive-color-crimson-quarantine-800);
+  --ns-status-failed-border: var(--ns-primitive-color-crimson-quarantine-800);
+
+  --ns-font-heading: var(--ns-primitive-font-serif);
+  --ns-font-body: var(--ns-primitive-font-sans);
+  --ns-font-code: var(--ns-primitive-font-mono);
+
+  --ns-touch-target-min: 44px;
+  --ns-touch-target-form: 48px;
+  --ns-layout-max-width: 1360px;
+  --ns-reading-measure: 68ch;
+  --ns-gutter: clamp(16px, 3vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  margin: var(--ns-primitive-space-0);
+  background-color: var(--ns-surface-canvas);
+  color: var(--ns-text-primary);
+  font-family: var(--ns-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--ns-font-heading);
+  color: var(--ns-text-primary);
+  line-height: 1.2;
+  margin: 0 0 var(--ns-primitive-space-3);
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+h1 { font-size: clamp(1.65rem, 3.2vw, 2.55rem); font-weight: 700; }
+h2 { font-size: clamp(1.25rem, 2.1vw, 1.65rem); font-weight: 600; }
+h3 { font-size: clamp(1.05rem, 1.5vw, 1.22rem); font-weight: 600; }
+
+p {
+  margin: 0 0 var(--ns-primitive-space-4);
+  max-width: var(--ns-reading-measure);
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--ns-action-primary-bg);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+a:hover {
+  color: var(--ns-action-primary-hover-bg);
+  text-decoration-thickness: 2px;
+}
+
+code, pre, .ns-mono {
+  font-family: var(--ns-font-code);
+  font-variant-numeric: tabular-nums;
+}
+code {
+  font-size: 0.88em;
+  background: var(--ns-surface-well);
+  padding: 1px 5px;
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  border-radius: var(--ns-primitive-radius-technical);
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: var(--ns-primitive-border-focus) solid var(--ns-border-focus);
+  outline-offset: 2px;
+}
+
+.ns-frame {
+  width: min(100% - var(--ns-gutter) * 2, var(--ns-layout-max-width));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+/* SKIP LINK */
+.ns-skip {
+  position: absolute;
+  left: var(--ns-primitive-space-4);
+  top: -120px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-4);
+  background: var(--ns-surface-terminal);
+  color: var(--ns-text-on-terminal);
+  font-weight: 600;
+  text-decoration: none;
+  border: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+}
+.ns-skip:focus { top: var(--ns-primitive-space-3); }
+
+/* ARTBOARD TEMPLATE SWITCHER (Discreet, Accessible Swiss Engineering Strip) */
+.ns-artboard-bar {
+  background: var(--ns-surface-terminal);
+  color: var(--ns-text-on-terminal);
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-terminal);
+  font-size: 0.84rem;
+}
+.ns-artboard-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ns-primitive-space-2);
+  padding-block: var(--ns-primitive-space-2);
+}
+.ns-artboard-label {
+  font-family: var(--ns-font-code);
+  color: var(--ns-text-on-terminal-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ns-artboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ns-primitive-space-2);
+}
+.ns-artboard-tab {
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-3);
+  background: var(--ns-surface-terminal-elevated);
+  color: var(--ns-text-on-terminal);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-terminal);
+  border-radius: var(--ns-primitive-radius-technical);
+  font-family: var(--ns-font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ns-artboard-tab[aria-pressed="true"] {
+  background: var(--ns-action-primary-bg);
+  color: var(--ns-text-on-primary);
+  border-color: var(--ns-text-on-terminal);
+}
+
+/* CLEAN GLOBAL HEADER (Zero Top Demarcation Strip) */
+.ns-site-header {
+  background: var(--ns-surface-panel);
+  border-bottom: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.ns-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ns-primitive-space-3);
+  padding-block: var(--ns-primitive-space-3);
+}
+.ns-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ns-primitive-space-3);
+  min-height: var(--ns-touch-target-min);
+  color: var(--ns-text-primary);
+  text-decoration: none;
+  font-family: var(--ns-font-body);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.ns-stack-symbol {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 22px;
+}
+.ns-stack-symbol i {
+  display: block;
+  height: 4px;
+  background: var(--ns-border-structural);
+}
+.ns-stack-symbol i:nth-child(2) {
+  background: var(--ns-brand-accent);
+  width: 17px;
+}
+.ns-nav-toggle {
+  display: none;
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-3);
+  background: var(--ns-surface-panel);
+  color: var(--ns-text-primary);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+  font-family: var(--ns-font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ns-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ns-primitive-space-1);
+}
+.ns-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-3);
+  color: var(--ns-text-primary);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+}
+.ns-nav a:hover {
+  color: var(--ns-action-primary-bg);
+  border-bottom-color: var(--ns-border-grid-hairline);
+}
+.ns-nav a[aria-current="page"] {
+  color: var(--ns-action-primary-bg);
+  font-weight: 700;
+  border-bottom-color: var(--ns-brand-accent);
+}
+.ns-nav a.ns-nav-search {
+  margin-left: var(--ns-primitive-space-2);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+  background: var(--ns-surface-well);
+  gap: var(--ns-primitive-space-2);
+  font-weight: 600;
+}
+.ns-kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: var(--ns-font-code);
+  font-size: 0.78rem;
+  background: var(--ns-surface-panel);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+}
+
+/* BREADCRUMB & PAGE HEADER */
+.ns-breadcrumb {
+  padding-block: var(--ns-primitive-space-3);
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  background: var(--ns-surface-panel);
+  font-size: 0.88rem;
+  color: var(--ns-text-secondary);
+}
+.ns-breadcrumb ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ns-primitive-space-2);
+}
+.ns-breadcrumb li + li::before {
+  content: "/";
+  margin-right: var(--ns-primitive-space-2);
+  color: var(--ns-border-control);
+}
+
+/* BANDS & SWISS GRIDS */
+.ns-band {
+  padding-block: clamp(28px, 4vw, 52px);
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+}
+.ns-band-panel { background: var(--ns-surface-panel); }
+.ns-band-well { background: var(--ns-surface-well); }
+
+.ns-eyebrow {
+  font-family: var(--ns-font-code);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ns-action-primary-bg);
+  margin-bottom: var(--ns-primitive-space-2);
+  display: block;
+}
+.ns-lead {
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
+  color: var(--ns-text-secondary);
+  max-width: var(--ns-reading-measure);
+}
+
+.ns-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ns-primitive-space-6);
+}
+.ns-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ns-primitive-space-5);
+}
+.ns-grid-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--ns-primitive-space-8);
+  align-items: start;
+}
+.ns-grid-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--ns-primitive-space-6);
+  align-items: start;
+}
+
+/* CARDS, CALLOUTS, BADGES & TECHNICAL DRAWERS */
+.ns-card {
+  background: var(--ns-surface-panel);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  border-top: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+  padding: var(--ns-primitive-space-5);
+  min-width: 0;
+}
+.ns-card-accent {
+  border-top: var(--ns-primitive-border-accent) solid var(--ns-brand-accent);
+}
+.ns-callout {
+  background: var(--ns-surface-well);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-action-primary-bg);
+  padding: var(--ns-primitive-space-4) var(--ns-primitive-space-5);
+  margin-block: var(--ns-primitive-space-4);
+}
+.ns-callout-warn {
+  background: var(--ns-status-draft-bg);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-status-draft-border);
+  color: var(--ns-status-draft-ink);
+  padding: var(--ns-primitive-space-4);
+  margin-block: var(--ns-primitive-space-4);
+}
+.ns-callout-error {
+  background: var(--ns-status-failed-bg);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-status-failed-border);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-status-failed-border);
+  color: var(--ns-status-failed-ink);
+  padding: var(--ns-primitive-space-4);
+  margin-block: var(--ns-primitive-space-4);
+}
+.ns-callout-pass {
+  background: var(--ns-status-ratified-bg);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-status-ratified-border);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-status-ratified-border);
+  color: var(--ns-status-ratified-ink);
+  padding: var(--ns-primitive-space-4);
+  margin-block: var(--ns-primitive-space-4);
+}
+
+.ns-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  font-family: var(--ns-font-code);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--ns-primitive-radius-badge);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  background: var(--ns-surface-well);
+  color: var(--ns-text-primary);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.ns-badge-live {
+  background: var(--ns-status-ratified-bg);
+  color: var(--ns-status-ratified-ink);
+  border-color: var(--ns-status-ratified-border);
+}
+.ns-badge-pilot {
+  background: var(--ns-status-draft-bg);
+  color: var(--ns-status-draft-ink);
+  border-color: var(--ns-status-draft-border);
+}
+.ns-badge-paper {
+  background: var(--ns-status-restricted-bg);
+  color: var(--ns-status-restricted-ink);
+  border-color: var(--ns-status-restricted-border);
+}
+.ns-badge-unassessed {
+  background: var(--ns-surface-well);
+  color: var(--ns-text-secondary);
+  border-color: var(--ns-border-control);
+}
+
+/* TECHNICAL DRAWER (Encapsulates raw IND/MECH/BB/ULID codes per AGENTS.md) */
+details.ns-tech-drawer {
+  margin-top: var(--ns-primitive-space-5);
+  background: var(--ns-surface-well);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+}
+details.ns-tech-drawer summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--ns-touch-target-min);
+  padding: var(--ns-primitive-space-2) var(--ns-primitive-space-4);
+  font-family: var(--ns-font-code);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ns-text-primary);
+  cursor: pointer;
+}
+details.ns-tech-drawer .ns-tech-drawer-body {
+  padding: var(--ns-primitive-space-4);
+  border-top: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  font-family: var(--ns-font-code);
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+}
+
+/* BUTTONS & FORM CONTROLS (>=48px on forms, 16px font preventing iOS auto-zoom) */
+.ns-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ns-primitive-space-2);
+  min-height: var(--ns-touch-target-form);
+  padding: 0 var(--ns-primitive-space-5);
+  font-family: var(--ns-font-body);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--ns-primitive-radius-technical);
+  cursor: pointer;
+  border: var(--ns-primitive-border-structural) solid transparent;
+}
+.ns-btn-primary {
+  background: var(--ns-action-primary-bg);
+  color: var(--ns-text-on-primary);
+  border-color: var(--ns-action-primary-bg);
+}
+.ns-btn-primary:hover {
+  background: var(--ns-action-primary-hover-bg);
+  border-color: var(--ns-action-primary-hover-bg);
+  color: var(--ns-text-on-primary);
+}
+.ns-btn-secondary {
+  background: var(--ns-surface-panel);
+  color: var(--ns-text-primary);
+  border-color: var(--ns-border-control);
+}
+.ns-btn-secondary:hover {
+  background: var(--ns-surface-well);
+  color: var(--ns-text-primary);
+}
+.ns-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ns-primitive-space-3);
+  margin-block: var(--ns-primitive-space-4);
+}
+
+.ns-field {
+  margin-bottom: var(--ns-primitive-space-4);
+}
+.ns-field label, .ns-field legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--ns-primitive-space-1);
+  color: var(--ns-text-primary);
+}
+.ns-helper {
+  font-size: 0.88rem;
+  color: var(--ns-text-secondary);
+  margin: var(--ns-primitive-space-1) 0 var(--ns-primitive-space-2);
+}
+.ns-input, .ns-select, .ns-textarea {
+  width: 100%;
+  min-height: var(--ns-touch-target-form);
+  padding: 10px 12px;
+  font-family: var(--ns-font-body);
+  font-size: 16px;
+  color: var(--ns-text-primary);
+  background: var(--ns-surface-panel);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+}
+.ns-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.ns-fieldset {
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  padding: var(--ns-primitive-space-3) var(--ns-primitive-space-4);
+  margin: 0 0 var(--ns-primitive-space-4);
+}
+.ns-radio-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ns-primitive-space-3);
+  min-height: var(--ns-touch-target-form);
+  cursor: pointer;
+}
+.ns-radio-row input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  accent-color: var(--ns-action-primary-bg);
+}
+
+/* TABLES (Accessible, Overflow-Safe at 320px) */
+.ns-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  background: var(--ns-surface-panel);
+  margin-block: var(--ns-primitive-space-4);
+}
+table.ns-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+table.ns-table th, table.ns-table td {
+  padding: var(--ns-primitive-space-3) var(--ns-primitive-space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  overflow-wrap: break-word;
+}
+table.ns-table thead th {
+  background: var(--ns-surface-well);
+  font-weight: 700;
+  color: var(--ns-text-primary);
+  border-bottom: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+}
+
+/* DARK-MODE TECHNICAL INSPECTOR & USSD TERMINAL */
+.ns-terminal {
+  background: var(--ns-surface-terminal);
+  color: var(--ns-text-on-terminal);
+  border: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+  border-radius: var(--ns-primitive-radius-technical);
+  overflow: hidden;
+  min-width: 0;
+}
+.ns-terminal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ns-primitive-space-2);
+  padding: var(--ns-primitive-space-2) var(--ns-primitive-space-4);
+  background: var(--ns-surface-terminal-elevated);
+  border-bottom: var(--ns-primitive-border-hairline) solid var(--ns-border-terminal);
+}
+.ns-terminal-title {
+  font-family: var(--ns-font-code);
+  font-size: 0.82rem;
+  color: var(--ns-text-on-terminal-accent);
+  font-weight: 600;
+}
+.ns-terminal pre {
+  margin: 0;
+  padding: var(--ns-primitive-space-4);
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ns-text-on-terminal);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ns-terminal pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* FILTER TABS & CHIPS */
+.ns-tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ns-primitive-space-2);
+  margin-block: var(--ns-primitive-space-3);
+}
+.ns-tab {
+  min-height: var(--ns-touch-target-min);
+  padding: 0 var(--ns-primitive-space-3);
+  background: var(--ns-surface-panel);
+  color: var(--ns-text-primary);
+  border: var(--ns-primitive-border-hairline) solid var(--ns-border-control);
+  border-radius: var(--ns-primitive-radius-technical);
+  font-family: var(--ns-font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ns-tab[aria-selected="true"], .ns-tab[aria-pressed="true"] {
+  background: var(--ns-action-primary-bg);
+  color: var(--ns-text-on-primary);
+  border-color: var(--ns-action-primary-bg);
+}
+
+/* BALANCED 4-COLUMN ARCHITECTURAL FOOTER */
+.ns-site-footer {
+  background: var(--ns-surface-panel);
+  border-top: var(--ns-primitive-border-structural) solid var(--ns-border-structural);
+  padding-top: var(--ns-primitive-space-10);
+  padding-bottom: var(--ns-primitive-space-8);
+}
+.ns-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ns-primitive-space-6);
+}
+.ns-footer-col h2 {
+  font-family: var(--ns-font-code);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ns-text-secondary);
+  margin-bottom: var(--ns-primitive-space-3);
+}
+.ns-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ns-footer-col li {
+  margin-bottom: var(--ns-primitive-space-2);
+}
+.ns-footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--ns-text-primary);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.ns-footer-col a:hover {
+  color: var(--ns-action-primary-bg);
+  text-decoration: underline;
+}
+.ns-home-demarcation {
+  margin-top: var(--ns-primitive-space-8);
+  padding: var(--ns-primitive-space-4);
+  background: var(--ns-surface-well);
+  border-top: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  border-left: var(--ns-primitive-border-accent) solid var(--ns-brand-accent);
+  font-size: 0.9rem;
+  color: var(--ns-text-secondary);
+}
+.ns-footer-meta {
+  margin-top: var(--ns-primitive-space-6);
+  padding-top: var(--ns-primitive-space-4);
+  border-top: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ns-primitive-space-3);
+  font-size: 0.85rem;
+  color: var(--ns-text-secondary);
+}
+
+/* RESPONSIVE BREAKPOINTS (768px Tablet, 390px Mobile, 320px 400% Zoom) */
+@media (max-width: 960px) {
+  .ns-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ns-grid-editorial, .ns-grid-split { grid-template-columns: minmax(0, 1fr); }
+  .ns-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .ns-nav-toggle { display: inline-flex; align-items: center; }
+  .ns-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: var(--ns-primitive-space-2);
+    border-top: var(--ns-primitive-border-hairline) solid var(--ns-border-grid-hairline);
+  }
+  .ns-nav.is-open { display: flex; }
+  .ns-nav a.ns-nav-search { margin-left: 0; }
+  .ns-grid-2, .ns-grid-3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .ns-footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .ns-btn { width: 100%; }
+  .ns-desktop-only-tabs { display: none; }
+  .ns-mobile-only-select { display: block; }
+}
+@media (min-width: 481px) {
+  .ns-mobile-only-select { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ns-home-demarcation,
+  .ns-card,
+  .ns-badge,
+  .ns-tech-drawer,
+  .ns-terminal,
+  button,
+  select,
+  input,
+  textarea,
+  table,
+  th,
+  td {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText !important;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<a class="ns-skip" href="#main-content">Skip to main content</a>
+<div class="ns-artboard-bar" role="region" aria-label="Artboard template switcher">
+  <div class="ns-frame ns-artboard-bar-inner">
+    <span class="ns-artboard-label">NigeriaStack v3.0 Hi-Fi Artboard &middot; UX-B2: /sectors Hub &amp; Industry Profiles (IND-01, IND-18)</span>
+    <div class="ns-artboard-tabs">
+      <button type="button" class="ns-artboard-tab" data-view-target="hub" aria-pressed="true">32-Industry Hub (/sectors)</button>
+        <button type="button" class="ns-artboard-tab" data-view-target="ind01" aria-pressed="false">IND-01: Payments</button>
+        <button type="button" class="ns-artboard-tab" data-view-target="ind18" aria-pressed="false">IND-18: Climate &amp; Weather</button>
+    </div>
+  </div>
+</div>
+<header class="ns-site-header">
+  <div class="ns-frame ns-header-inner">
+    <a class="ns-wordmark" href="/" aria-label="NigeriaStack home">
+      <span class="ns-stack-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Nigeria<strong>Stack</strong></span>
+    </a>
+    <button type="button" class="ns-nav-toggle" aria-expanded="false" aria-controls="ns-primary-nav" id="ns-menu-btn">Menu</button>
+    <nav class="ns-nav" id="ns-primary-nav" aria-label="Primary">
+      <a href="/sectors" aria-current="page">Industries</a>
+      <a href="/protocols">Protocols</a>
+      <a href="/rfcs">RFCs</a>
+      <a href="/conformance">Conformance</a>
+      <a href="/atlas">Atlas</a>
+      <a href="/governance">Governance</a>
+      <a class="ns-nav-search" href="/search">Search registry <span class="ns-kbd" aria-hidden="true">/</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+
+<section data-view-panel="hub">
+  <nav class="ns-breadcrumb" aria-label="Breadcrumb">
+    <div class="ns-frame"><ol><li><a href="/">Home</a></li><li aria-current="page">32 Nigerian Industries</li></ol></div>
+  </nav>
+  <div class="ns-band ns-band-panel">
+    <div class="ns-frame">
+      <span class="ns-eyebrow">Whole-of-Economy Capability Ledger</span>
+      <h1>Interoperability Standards Across 32 Nigerian Industries</h1>
+      <p class="ns-lead">Nigeria's digital economy is not empty. Payment switches clear billions daily, health startups run busy clinic networks, and clearing portals move cargo through federal ports. The real drag begins where one system hands work to another.</p>
+      <div class="ns-grid-2">
+        <div class="ns-card">
+          <h2>How does Nigeria Stack work alongside existing Nigerian platforms?</h2>
+          <p>Across 32 industries, NigeriaStack builds on live domestic services—including <a href="https://nibss-plc.com.ng/national-payment-stack/">NIBSS</a>, Paystack, Moniepoint, Remita, Shipbubble, Termii, Dojah, Workpay, Curacel, Helium Health, and AFEX. Open protocols for consent, offline proof, safe retries, and direct settlement connect missing inter-platform links while every provider keeps its own customers and database.</p>
+        </div>
+        <div class="ns-card">
+          <h2>What are the eight everyday digital bottlenecks slowing down Nigeria's 32 industries?</h2>
+          <p>Eight recurring bottlenecks stall cross-agency work across Nigeria: locked registry data, uneven coverage across states and 774 councils, clashing file formats, timed-out multi-party payments, paper records that cannot be checked offline, dropped rural connections, steep aggregator commissions, and statutes trapped inside unindexed paper gazettes.</p>
+          <details class="ns-tech-drawer">
+            <summary>Technical Diagnostic Codes (MECH-01..MECH-08)</summary>
+            <div class="ns-tech-drawer-body">MECH-01 (Restricted Registry Access) · MECH-02 (Sub-National 36+774 Fragmentation) · MECH-03 (Schema Mismatch) · MECH-04 (Ambiguous Multi-Party Settlement) · MECH-05 (Unverifiable Digital Evidence) · MECH-06 (Offline Edge Disconnection) · MECH-07 (Closed Aggregator Toll-Taking) · MECH-08 (Unindexed Statutory Text)</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ns-band">
+    <div class="ns-frame">
+      <div class="ns-grid-2">
+        <div class="ns-field">
+          <label for="sector-filter">Filter by macro-sector</label>
+          <select id="sector-filter" class="ns-select">
+            <option value="all">All 32 Industries</option>
+            <option value="Finance, revenue &amp; fiscal systems">Finance, revenue &amp; fiscal systems</option><option value="Identity, civil registration &amp; labour">Identity, civil registration &amp; labour</option><option value="Commerce, logistics &amp; transport">Commerce, logistics &amp; transport</option><option value="Energy, industry &amp; digital addressing">Energy, industry &amp; digital addressing</option><option value="Agriculture, land &amp; environment">Agriculture, land &amp; environment</option><option value="Healthcare, education &amp; creative industries">Healthcare, education &amp; creative industries</option><option value="Justice, legal records &amp; digital governance">Justice, legal records &amp; digital governance</option><option value="Telecommunications, cybersecurity &amp; infrastructure">Telecommunications, cybersecurity &amp; infrastructure</option>
+          </select>
+        </div>
+        <div class="ns-field">
+          <label for="sector-search">Find an industry, regulator, or platform</label>
+          <input id="sector-search" class="ns-input" type="search" placeholder="e.g. NIBSS, NiMet, judiciary, hospital">
+        </div>
+      </div>
+      <div id="sector-live" class="ns-callout" role="status" aria-live="polite">Showing 32 of 32 corroborated Nigerian industries.</div>
+      <div class="ns-table-wrap">
+        <table class="ns-table" aria-label="32 Nigerian industries capability ledger">
+          <thead>
+            <tr>
+              <th scope="col">Industry &amp; Macro-Sector</th>
+              <th scope="col">Statutory Public Stewards</th>
+              <th scope="col">Documented Domestic Platforms</th>
+              <th scope="col">Evidence Status</th>
+            </tr>
+          </thead>
+          <tbody id="sector-tbody">
+            <tr data-sector="Finance, revenue &amp; fiscal systems" data-search="ind-01 payments and money movement central bank of nigeria (cbn) nibss nibss nip paystack flutterwave moniepoint interswitch remita">
+        <td><strong>Payments and Money Movement</strong><br><span class="ns-helper">Finance, revenue &amp; fiscal systems</span></td>
+        <td>Central Bank of Nigeria (CBN), NIBSS</td>
+        <td>NIBSS NIP, Paystack, Flutterwave, Moniepoint</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Finance, revenue &amp; fiscal systems" data-search="ind-02 banking, lending and open finance central bank of nigeria (cbn) ndpc cbn open banking registry mono stitch onepipe lendsqr">
+        <td><strong>Banking, Lending and Open Finance</strong><br><span class="ns-helper">Finance, revenue &amp; fiscal systems</span></td>
+        <td>Central Bank of Nigeria (CBN), NDPC</td>
+        <td>CBN Open Banking Registry, Mono, Stitch, OnePipe</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Finance, revenue &amp; fiscal systems" data-search="ind-03 insurance and micro-claims naicom nhia curacel turaco reliance health leadway">
+        <td><strong>Insurance and Micro-Claims</strong><br><span class="ns-helper">Finance, revenue &amp; fiscal systems</span></td>
+        <td>NAICOM, NHIA</td>
+        <td>Curacel, Turaco, Reliance Health, Leadway</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Finance, revenue &amp; fiscal systems" data-search="ind-04 investment, capital markets and funds securities and exchange commission (sec) ngx fmdq cscs cscs depository bamboo chaka trove">
+        <td><strong>Investment, Capital Markets and Funds</strong><br><span class="ns-helper">Finance, revenue &amp; fiscal systems</span></td>
+        <td>Securities and Exchange Commission (SEC), NGX, FMDQ</td>
+        <td>CSCS Depository, Bamboo, Chaka, Trove</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Finance, revenue &amp; fiscal systems" data-search="ind-05 tax, e-invoicing and treasury igr nigeria revenue service (nrs / firs) joint tax board (jtb) 36 state irs nrs atrs e-invoicing api remita interswitch paydirect digitax">
+        <td><strong>Tax, e-Invoicing and Treasury IGR</strong><br><span class="ns-helper">Finance, revenue &amp; fiscal systems</span></td>
+        <td>Nigeria Revenue Service (NRS / FIRS), Joint Tax Board (JTB), 36 State IRS</td>
+        <td>NRS ATRS e-Invoicing API, Remita, Interswitch PayDirect, Digitax</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Finance, revenue &amp; fiscal systems" data-search="ind-06 accounting, erp and corporate treasury financial reporting council (frc) nrs cac sage nigeria quickbooks zoho books accounteer">
+        <td><strong>Accounting, ERP and Corporate Treasury</strong><br><span class="ns-helper">Finance, revenue &amp; fiscal systems</span></td>
+        <td>Financial Reporting Council (FRC), NRS, CAC</td>
+        <td>Sage Nigeria, QuickBooks, Zoho Books, Accounteer</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Identity, civil registration &amp; labour" data-search="ind-07 identity, biometrics and kyb/kyc nimc cac nibss ndpc nimc nin cac portal dojah prembly (identitypass) youverify smile id">
+        <td><strong>Identity, Biometrics and KYB/KYC</strong><br><span class="ns-helper">Identity, civil registration &amp; labour</span></td>
+        <td>NIMC, CAC, NIBSS</td>
+        <td>NIMC NIN, CAC Portal, Dojah, Prembly (Identitypass)</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Identity, civil registration &amp; labour" data-search="ind-08 employment, payroll and pensions pencom federal ministry of labour itf nsitf state irs seamlesshr workpay bento africa pension fund custodians">
+        <td><strong>Employment, Payroll and Pensions</strong><br><span class="ns-helper">Identity, civil registration &amp; labour</span></td>
+        <td>PENCOM, Federal Ministry of Labour, ITF</td>
+        <td>SeamlessHR, Workpay, Bento Africa, Pension Fund Custodians</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Commerce, logistics &amp; transport" data-search="ind-09 logistics, courier and haulage nipost frsc npa shipbubble bob go kobo360 gigl topship">
+        <td><strong>Logistics, Courier and Haulage</strong><br><span class="ns-helper">Commerce, logistics &amp; transport</span></td>
+        <td>NIPOST, FRSC, NPA</td>
+        <td>Shipbubble, Bob Go, Kobo360, GIGL</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Commerce, logistics &amp; transport" data-search="ind-10 cross-border trade, customs and ports nigeria customs service (ncs) npa son nafdac nepc ncs b'odogwu single window npa port community soncap">
+        <td><strong>Cross-Border Trade, Customs and Ports</strong><br><span class="ns-helper">Commerce, logistics &amp; transport</span></td>
+        <td>Nigeria Customs Service (NCS), NPA, SON</td>
+        <td>NCS B'Odogwu Single Window, NPA Port Community, SONCAP</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Commerce, logistics &amp; transport" data-search="ind-11 retail and open digital commerce fccpc fmcide standards organisation of nigeria (son) jumia konga omnibiz tradedepot bumpa">
+        <td><strong>Retail and Open Digital Commerce</strong><br><span class="ns-helper">Commerce, logistics &amp; transport</span></td>
+        <td>FCCPC, FMCIDE, Standards Organisation of Nigeria (SON)</td>
+        <td>Jumia, Konga, Omnibiz, TradeDepot</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Energy, industry &amp; digital addressing" data-search="ind-12 energy, smart grids and utilities nerc tcn rea 11 electricity discos buypower baxi sparkmeter steamaco">
+        <td><strong>Energy, Smart Grids and Utilities</strong><br><span class="ns-helper">Energy, industry &amp; digital addressing</span></td>
+        <td>NERC, TCN, REA</td>
+        <td>BuyPower, Baxi, SparkMeter, SteamaCo</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Commerce, logistics &amp; transport" data-search="ind-13 connected vehicles and fleets frsc state vios federal ministry of transportation autochek max.ng local gps telematics providers">
+        <td><strong>Connected Vehicles and Fleets</strong><br><span class="ns-helper">Commerce, logistics &amp; transport</span></td>
+        <td>FRSC, State VIOs, Federal Ministry of Transportation</td>
+        <td>Autochek, MAX.ng, Local GPS Telematics Providers</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Commerce, logistics &amp; transport" data-search="ind-14 mobility, mass transit and ticketing lamata nigerian railway corporation (nrc) niwa cowry card (touch and pay) nrc e-ticketing">
+        <td><strong>Mobility, Mass Transit and Ticketing</strong><br><span class="ns-helper">Commerce, logistics &amp; transport</span></td>
+        <td>LAMATA, Nigerian Railway Corporation (NRC), NIWA</td>
+        <td>Cowry Card (Touch and Pay), NRC e-Ticketing</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Agriculture, land &amp; environment" data-search="ind-15 agriculture, inputs and food security federal ministry of agriculture (fmard) nirsal sec (commodities) afex thriveagric hello tractor crop2cash">
+        <td><strong>Agriculture, Inputs and Food Security</strong><br><span class="ns-helper">Agriculture, land &amp; environment</span></td>
+        <td>Federal Ministry of Agriculture (FMARD), NIRSAL, SEC (Commodities)</td>
+        <td>AFEX, ThriveAgric, Hello Tractor, Crop2Cash</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Energy, industry &amp; digital addressing" data-search="ind-16 manufacturing and industrial iot son nesrea federal ministry of industry, trade &amp; investment industrial plc/scada installations (tier-1 plants)">
+        <td><strong>Manufacturing and Industrial IoT</strong><br><span class="ns-helper">Energy, industry &amp; digital addressing</span></td>
+        <td>SON, NESREA, Federal Ministry of Industry, Trade &amp; Investment</td>
+        <td>Industrial PLC/SCADA Installations (Tier-1 Plants)</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Agriculture, land &amp; environment" data-search="ind-17 construction, land and property titles 36 state land bureaus (lagis, agis, rivgis) state high courts lagis agis private proptech listing portals">
+        <td><strong>Construction, Land and Property Titles</strong><br><span class="ns-helper">Agriculture, land &amp; environment</span></td>
+        <td>36 State Land Bureaus (LAGIS, AGIS, RIVGIS), State High Courts</td>
+        <td>LAGIS, AGIS, Private PropTech Listing Portals</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Agriculture, land &amp; environment" data-search="ind-18 climate, weather and environmental data nimet nihsa (hydrological services) nesrea nimet seasonal bulletins global satellite feeds">
+        <td><strong>Climate, Weather and Environmental Data</strong><br><span class="ns-helper">Agriculture, land &amp; environment</span></td>
+        <td>NiMet, NIHSA (Hydrological Services), NESREA</td>
+        <td>NiMet Seasonal Bulletins, Global Satellite Feeds</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Healthcare, education &amp; creative industries" data-search="ind-19 healthcare, emrs and e-prescriptions federal ministry of health (fmoh / ndhi) nhia nafdac ndpc helium health wellahealth remedial health carepay">
+        <td><strong>Healthcare, EMRs and e-Prescriptions</strong><br><span class="ns-helper">Healthcare, education &amp; creative industries</span></td>
+        <td>Federal Ministry of Health (FMOH / NDHI), NHIA, NAFDAC</td>
+        <td>Helium Health, Wellahealth, Remedial Health, CarePay</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Healthcare, education &amp; creative industries" data-search="ind-20 education, credentials and skilling nuc nbte waec jamb trcn waec scratch/verify portal jamb e-facility ulesson altschool">
+        <td><strong>Education, Credentials and Skilling</strong><br><span class="ns-helper">Healthcare, education &amp; creative industries</span></td>
+        <td>NUC, NBTE, WAEC</td>
+        <td>WAEC Scratch/Verify Portal, JAMB e-Facility, uLesson, AltSchool</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Justice, legal records &amp; digital governance" data-search="ind-21 judiciary, justice and legal practice national judicial council (njc) 36 state judiciaries nigerian bar association (nba) njc ncms (federal/superior gated) lagos comis rivers rivcomis lawpavilion legalpedia">
+        <td><strong>Judiciary, Justice and Legal Practice</strong><br><span class="ns-helper">Justice, legal records &amp; digital governance</span></td>
+        <td>National Judicial Council (NJC), 36 State Judiciaries, Nigerian Bar Association (NBA)</td>
+        <td>NJC NCMS (Federal/Superior Gated), Lagos CoMiS, Rivers RivCoMiS, LawPavilion</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Commerce, logistics &amp; transport" data-search="ind-22 travel, tourism and hospitality ncaa faan ntdc nigeria immigration service (nis) wakanow travelstart hotels.ng">
+        <td><strong>Travel, Tourism and Hospitality</strong><br><span class="ns-helper">Commerce, logistics &amp; transport</span></td>
+        <td>NCAA, FAAN, NTDC</td>
+        <td>Wakanow, Travelstart, Hotels.ng</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Commerce, logistics &amp; transport" data-search="ind-23 food service and hyperlocal delivery nafdac fccpc state environmental health agencies chowdeck glovo nigeria foodcourt eden life">
+        <td><strong>Food Service and Hyperlocal Delivery</strong><br><span class="ns-helper">Commerce, logistics &amp; transport</span></td>
+        <td>NAFDAC, FCCPC, State Environmental Health Agencies</td>
+        <td>Chowdeck, Glovo Nigeria, FoodCourt, Eden Life</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Healthcare, education &amp; creative industries" data-search="ind-24 media, creative rights and entertainment nigerian copyright commission (ncc) nbc coson avrs boomplay mdundo audiomack">
+        <td><strong>Media, Creative Rights and Entertainment</strong><br><span class="ns-helper">Healthcare, education &amp; creative industries</span></td>
+        <td>Nigerian Copyright Commission (NCC), NBC, COSON</td>
+        <td>Boomplay, Mdundo, Audiomack</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Telecommunications, cybersecurity &amp; infrastructure" data-search="ind-25 communications and telecom network apis nigerian communications commission (ncc) termii africa's talking mtn chenosis airtel glo 9mobile">
+        <td><strong>Communications and Telecom Network APIs</strong><br><span class="ns-helper">Telecommunications, cybersecurity &amp; infrastructure</span></td>
+        <td>Nigerian Communications Commission (NCC)</td>
+        <td>Termii, Africa's Talking, MTN Chenosis, Airtel</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Telecommunications, cybersecurity &amp; infrastructure" data-search="ind-26 network intelligence and anti-fraud ncc cbn nfiu onsa nfiu goaml commercial fraud apis (smile id, dojah)">
+        <td><strong>Network Intelligence and Anti-Fraud</strong><br><span class="ns-helper">Telecommunications, cybersecurity &amp; infrastructure</span></td>
+        <td>NCC, CBN, NFIU</td>
+        <td>NFIU goAML, Commercial Fraud APIs (Smile ID, Dojah)</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Justice, legal records &amp; digital governance" data-search="ind-27 ai and nigerian indigenous languages fmcide national ai strategy nitda ninlan awarri masakhane lelapa ai n-atlas">
+        <td><strong>AI and Nigerian Indigenous Languages</strong><br><span class="ns-helper">Justice, legal records &amp; digital governance</span></td>
+        <td>FMCIDE National AI Strategy, NITDA, NINLAN</td>
+        <td>Awarri, Masakhane, Lelapa AI, N-ATLAS</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Energy, industry &amp; digital addressing" data-search="ind-28 geospatial, maps and digital addressing osgof nipost 36 state gis bureaus nipost digital postcode google maps openstreetmap nigeria">
+        <td><strong>Geospatial, Maps and Digital Addressing</strong><br><span class="ns-helper">Energy, industry &amp; digital addressing</span></td>
+        <td>OSGOF, NIPOST, 36 State GIS Bureaus</td>
+        <td>NIPOST Digital Postcode, Google Maps, OpenStreetMap Nigeria</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Telecommunications, cybersecurity &amp; infrastructure" data-search="ind-29 security, authentication and pki cryptography nitda ndpc onsa (ngcert) commercial ssl/tls cas remita pki etranzact">
+        <td><strong>Security, Authentication and PKI Cryptography</strong><br><span class="ns-helper">Telecommunications, cybersecurity &amp; infrastructure</span></td>
+        <td>NITDA, NDPC, ONSA (ngCERT)</td>
+        <td>Commercial SSL/TLS CAs, Remita PKI, eTranzact</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Telecommunications, cybersecurity &amp; infrastructure" data-search="ind-30 developer infrastructure, testing and chaos simulation nitda it project clearance cloudflare workers aws github">
+        <td><strong>Developer Infrastructure, Testing and Chaos Simulation</strong><br><span class="ns-helper">Telecommunications, cybersecurity &amp; infrastructure</span></td>
+        <td>NITDA IT Project Clearance</td>
+        <td>Cloudflare Workers, AWS, GitHub</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Justice, legal records &amp; digital governance" data-search="ind-31 data products, statutory asts and search nbs cbn national assembly / state houses of assembly stears briter bridges dataphyte nbs data portal">
+        <td><strong>Data Products, Statutory ASTs and Search</strong><br><span class="ns-helper">Justice, legal records &amp; digital governance</span></td>
+        <td>NBS, CBN, National Assembly / State Houses of Assembly</td>
+        <td>Stears, Briter Bridges, Dataphyte, NBS Data Portal</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+<tr data-sector="Justice, legal records &amp; digital governance" data-search="ind-32 autonomous agent governance and mcp safety fmcide nitda ndpc aaif model context protocol (mcp) anthropic claude langchain">
+        <td><strong>Autonomous Agent Governance and MCP Safety</strong><br><span class="ns-helper">Justice, legal records &amp; digital governance</span></td>
+        <td>FMCIDE, NITDA, NDPC</td>
+        <td>AAIF Model Context Protocol (MCP), Anthropic Claude, LangChain</td>
+        <td><span class="ns-badge ns-badge-live">[Corroborated Baseline]</span></td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="ind01" hidden>
+  <nav class="ns-breadcrumb" aria-label="Breadcrumb">
+    <div class="ns-frame"><ol><li><a href="/">Home</a></li><li><a href="/sectors">Industries</a></li><li aria-current="page">Payments and Money Movement</li></ol></div>
+  </nav>
+  <div class="ns-band ns-band-panel">
+    <div class="ns-frame ns-grid-editorial">
+      <article>
+        <span class="ns-badge ns-badge-live">[Corroborated Regulatory Baseline]</span>
+        <h1>Payments and Money Movement</h1>
+        <p class="ns-lead">Single-leg instant transfers work well across Nigeria's payment rails. The breakdown happens when a mobile network drops mid-flight. Without a shared pending state, a wallet app retries a timed-out transfer and debits the customer twice. Card and bank rails also break down on sub-kobo machine calls where flat fees wipe out transaction value.</p>
+        <h2>Verified Statutory Stewards &amp; Active Domestic Rails</h2>
+        <div class="ns-table-wrap">
+          <table class="ns-table">
+            <thead><tr><th scope="col">Statutory Public Stewards</th><th scope="col">Active Domestic Platforms &amp; Public Rails</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><a href="https://www.cbn.gov.ng/PaymentsSystem/">Central Bank of Nigeria (CBN) Payments Supervision</a>, <a href="https://nibss-plc.com.ng/national-payment-stack/">Nigeria Inter-Bank Settlement System (NIBSS)</a></td>
+                <td><a href="https://nibss-plc.com.ng/national-payment-stack/">NIBSS NIP &amp; National Payment Stack</a>, Paystack, Flutterwave, Moniepoint, Interswitch, Remita</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Step-by-Step Interoperable Workflow</h2>
+        <ol class="ns-link-list">
+          <li>Attach a deterministic idempotency key and hold dropped transfers in an explicit unresolved state using the <a href="/protocols/confluence-gateway">Confluence Async Transport Guide</a>.</li>
+          <li>Enforce signed asynchronous webhook callbacks and retry locks defined in <a href="/rfcs/NS-RFC-002">NS-RFC-002</a> and <a href="/rfcs/NS-RFC-003">NS-RFC-003</a>.</li>
+          <li>Route statutory government levies straight to designated public sub-accounts with zero vendor holding under <a href="/rfcs/NS-RFC-009">NS-RFC-009</a>.</li>
+          <li>Verify timeout recovery and zero-escrow routing offline in the <a href="/conformance?preset=confluence">Browser Conformance Testbed</a>.</li>
+          <li>Propose switch or settlement refinements through <a href="/governance/wg-01">Working Group 01: Architecture and Reliable Data Exchange</a>.</li>
+        </ol>
+        <div class="ns-callout"><strong>Statutory Boundary:</strong> NigeriaStack publishes open message formats and retry state rules. It never holds funds, operates a payment switch, or reads private bank ledgers.</div>
+        <details class="ns-tech-drawer">
+          <summary>Technical Metadata &amp; Protocol Bindings (IND-01)</summary>
+          <div class="ns-tech-drawer-body">Industry Code: IND-01 · Residual Gaps: MECH-03, MECH-04, MECH-07 · Building Blocks: BB-03, BB-06 · Bound RFCs: NS-RFC-002, NS-RFC-003, NS-RFC-009 · Evidence Keys: CBN-PAYMENTS-SUPERVISION, NIBSS-NPS-NIP.</div>
+        </details>
+      </article>
+      <aside class="ns-card ns-card-accent">
+        <span class="ns-eyebrow">Quick Engineering Actions</span>
+        <h2>Implement &amp; Verify</h2>
+        <div class="ns-btn-row" style="flex-direction:column">
+          <a class="ns-btn ns-btn-primary" href="/conformance?preset=confluence">Test Safe Retry Rules</a>
+          <a class="ns-btn ns-btn-secondary" href="/rfcs/NS-RFC-002">Read NS-RFC-002</a>
+          <a class="ns-btn ns-btn-secondary" href="/governance/wg-01">Open WG-01 Portal</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="ind18" hidden>
+  <nav class="ns-breadcrumb" aria-label="Breadcrumb">
+    <div class="ns-frame"><ol><li><a href="/">Home</a></li><li><a href="/sectors">Industries</a></li><li aria-current="page">Climate, Weather and Environmental Data</li></ol></div>
+  </nav>
+  <div class="ns-band ns-band-panel">
+    <div class="ns-frame ns-grid-editorial">
+      <article>
+        <span class="ns-badge ns-badge-live">[Corroborated Regulatory Baseline]</span>
+        <h1>Climate, Weather and Environmental Data</h1>
+        <p class="ns-lead">Every rainy season, rural farmers along the Niger and Benue floodplains wait on weather alerts that arrive too late or in formats software cannot read. <a href="https://nimet.gov.ng/datarequest">NiMet</a> issues detailed seasonal climate predictions and <a href="https://nihsa.gov.ng/">NIHSA</a> publishes annual flood outlooks, yet both circulate largely as static PDF documents.</p>
+        <p>Parametric crop insurers cannot trigger automatic drought payouts from a PDF, and local council disaster officers lack verified geo-alerts they can forward by SMS or USSD when river gauges spike.</p>
+        <h2>Verified Statutory Stewards &amp; Active Domestic Rails</h2>
+        <div class="ns-table-wrap">
+          <table class="ns-table">
+            <thead><tr><th scope="col">Statutory Public Stewards</th><th scope="col">Active Domestic Rails &amp; Data Portals</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><a href="https://nimet.gov.ng/datarequest">Nigerian Meteorological Agency (NiMet)</a>, <a href="https://nihsa.gov.ng/">NIHSA</a>, <a href="https://nesrea.gov.ng/">NESREA</a>, <a href="https://environment.gov.ng/">FMEnv</a></td>
+                <td><a href="https://nimet.gov.ng/datarequest">NiMet Weather Data Portal</a>, <a href="https://nihsa.gov.ng/">NIHSA Flood Outlooks</a>, satellite earth-observation feeds</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Step-by-Step Interoperable Workflow</h2>
+        <ol class="ns-link-list">
+          <li>Publish and subscribe to signed, machine-readable flood and rainfall alerts using <a href="/protocols/confluence-gateway">Confluence</a> and <a href="/rfcs/NS-RFC-002">NS-RFC-002</a>.</li>
+          <li>Bind hyper-local rainfall thresholds and affected farm boundaries for parametric insurance payouts under <a href="/rfcs/NS-RFC-012">NS-RFC-012 (AgriTrust)</a>.</li>
+          <li>Seal official disaster advisories and environmental compliance notices for insurer or court verification via <a href="/protocols/sure-evidence">SureEvidence</a>.</li>
+          <li>Test signed asynchronous alert payloads offline in the <a href="/conformance?preset=confluence">Browser Conformance Testbed</a>.</li>
+          <li>Propose climate telemetry or Common Alerting Protocol extensions through <a href="/governance/wg-04">Working Group 04</a>.</li>
+        </ol>
+        <div class="ns-callout"><strong>Statutory Boundary:</strong> NiMet, NIHSA, NESREA, and FMEnv remain the sole authoritative publishers of Nigerian weather forecasts, hydrological warnings, and environmental standards.</div>
+        <details class="ns-tech-drawer">
+          <summary>Technical Metadata &amp; Protocol Bindings (IND-18)</summary>
+          <div class="ns-tech-drawer-body">Industry Code: IND-18 · Residual Gaps: MECH-01, MECH-02, MECH-03 · Building Blocks: BB-03, BB-10 · Bound RFCs: NS-RFC-002, NS-RFC-012 · Evidence Keys: NIMET-CLIMATE, NIHSA, NESREA, FMENV.</div>
+        </details>
+      </article>
+      <aside class="ns-card ns-card-accent">
+        <span class="ns-eyebrow">Quick Engineering Actions</span>
+        <h2>Implement &amp; Verify</h2>
+        <div class="ns-btn-row" style="flex-direction:column">
+          <a class="ns-btn ns-btn-primary" href="/rfcs/NS-RFC-012">Read AgriTrust (NS-RFC-012)</a>
+          <a class="ns-btn ns-btn-secondary" href="/conformance?preset=confluence">Test Signed Alert Feed</a>
+          <a class="ns-btn ns-btn-secondary" href="/governance/wg-04">Open WG-04 Portal</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ns-site-footer">
+  <div class="ns-frame">
+    <div class="ns-footer-grid">
+      <div class="ns-footer-col">
+        <h2>Standards &amp; Specs</h2>
+        <ul>
+          <li><a href="/protocols">7 Core Protocol Guides</a></li>
+          <li><a href="/protocols/lga-governance-stack">14 LGA Municipal Modules</a></li>
+          <li><a href="/rfcs">14 Normative Core RFCs</a></li>
+          <li><a href="/conformance">Browser Conformance Testbed</a></li>
+        </ul>
+      </div>
+      <div class="ns-footer-col">
+        <h2>Sector &amp; Atlas Data</h2>
+        <ul>
+          <li><a href="/sectors">32-Industry Capability Ledger</a></li>
+          <li><a href="/atlas/states">36 States &amp; FCT Atlas</a></li>
+          <li><a href="/atlas/lga-774">774 LGAs &amp; Area Councils</a></li>
+          <li><a href="/sectors#methodology">Primary Evidence Sources</a></li>
+        </ul>
+      </div>
+      <div class="ns-footer-col">
+        <h2>Governance &amp; Community</h2>
+        <ul>
+          <li><a href="/governance#charter">Institutional Charter</a></li>
+          <li><a href="/governance#working-groups">6 Working Group Portals</a></li>
+          <li><a href="/governance#faqs">Frequently Asked Questions</a></li>
+          <li><a href="/governance/wg-01">Submit a Public Proposal</a></li>
+        </ul>
+      </div>
+      <div class="ns-footer-col">
+        <h2>Open Source &amp; Charter</h2>
+        <ul>
+          <li><a href="https://github.com/nigeriastack">GitHub Organization</a></li>
+          <li><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0-1.0</a> &amp; <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></li>
+          <li><a href="/governance#accessibility">Accessibility &amp; 5 Languages</a></li>
+          <li><a href="/search">Search Registry</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="ns-footer-meta">
+      <span>NigeriaStack v3.0 &middot; Open Technical Specification Commons</span>
+      <span>WCAG 2.2 AA/AAA &middot; Zero-Literal W3C DTCG Design System</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function() {
+  const menuBtn = document.getElementById("ns-menu-btn");
+  const nav = document.getElementById("ns-primary-nav");
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  const tabs = Array.from(document.querySelectorAll("[data-view-target]"));
+  const sections = Array.from(document.querySelectorAll("[data-view-panel]"));
+  const homeDemarcation = document.getElementById("ns-home-only-demarcation");
+
+  function activateView(viewId) {
+    let matched = false;
+    sections.forEach((sec) => {
+      const isMatch = sec.getAttribute("data-view-panel") === viewId;
+      sec.hidden = !isMatch;
+      if (isMatch) matched = true;
+    });
+    if (!matched && sections.length > 0) {
+      viewId = sections[0].getAttribute("data-view-panel");
+      sections[0].hidden = false;
+    }
+    tabs.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-view-target") === viewId));
+    });
+    if (homeDemarcation) {
+      homeDemarcation.hidden = viewId !== "home";
+    }
+  }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-view-target");
+      activateView(target);
+      const url = new URL(window.location.href);
+      url.searchParams.set("view", target);
+      window.history.replaceState({}, "", url.toString());
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const initialView = params.get("view");
+  if (initialView) activateView(initialView);
+  if (params.get("chrome") === "clean") {
+    const bar = document.querySelector(".ns-artboard-bar");
+    if (bar) bar.hidden = true;
+  }
+})();
+
+(function() {
+  const select = document.getElementById("sector-filter");
+  const search = document.getElementById("sector-search");
+  const tbody = document.getElementById("sector-tbody");
+  const live = document.getElementById("sector-live");
+  if (!select || !search || !tbody || !live) return;
+  const rows = Array.from(tbody.querySelectorAll("tr"));
+  function apply() {
+    const sec = select.value;
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    rows.forEach((tr) => {
+      const okSec = sec === "all" || tr.getAttribute("data-sector") === sec;
+      const okQ = !q || (tr.getAttribute("data-search") || "").includes(q);
+      const show = okSec && okQ;
+      tr.hidden = !show;
+      if (show) visible++;
+    });
+    live.textContent = "Showing " + visible + " of 32 corroborated Nigerian industries.";
+  }
+  select.addEventListener("change", apply);
+  search.addEventListener("input", apply);
+})();
+</script>
+</body>
+</html>
