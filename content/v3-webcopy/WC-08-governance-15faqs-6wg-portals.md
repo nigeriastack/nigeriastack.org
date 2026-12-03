@@ -1,11 +1,11 @@
-# NigeriaStack v3.0 Production Webcopy — Batch `WC-08` (Governance Hub, Restored Original 15 FAQs & 6 Working Group Portals)
+# NigeriaStack v3.0 Production Webcopy — Batch `WC-08` (Governance Hub, Public FAQs & 6 Working Group Portals)
 
-**Batch ID:** `WC-08` (Phase 2, Batch 8 of 10)  
+**Batch ID:** `WC-08` (Phase 2, Batch 8 of 10 · Rev 1.1 Living FAQ Framing)  
 **Governing Wireframe:** `design-system/wireframes/v3/WF-B4-atlas-governance-6wg-portals.md` (Rev 1.1)  
 **Governing Charter:** `docs/v3-plan/V3.0-BASELINE-AUDIT-AND-STYLE-GUIDE.md` (Rev 1.1 — Ultra-Humanization Craft & Homepage-Footer-Only Demarcation)  
 **External Links Registry:** `control/v3-external-links-registry.json` (100% verified official statutory, open-license, DIGITECO, and `github.com/nigeriastack/*` HTTPS URLs)  
 **Covered Routes (`7` routes):** `/governance` + all `6` Autonomous D1-Backed Working Group Sub-Portals (`/governance/wg-01` .. `/governance/wg-06`)  
-**Canonical FAQ Source Restored:** `content/canonical/audited-faq-nigeriastack-15.json` (`NS-FAQ-01` through `NS-FAQ-15` — permanently retires diluted `reviewed-v2.1/faq.json` and its irrelevant India Stack Q&A)  
+**Canonical Baseline FAQ Seed:** `content/canonical/audited-faq-nigeriastack-15.json` (`NS-FAQ-01` through `NS-FAQ-15` restored as the initial living FAQ baseline, permanently retiring diluted `reviewed-v2.1/faq.json` and its irrelevant India Stack Q&A; public headings omit fixed counts so the FAQ grows naturally as Working Groups publish new guidance)  
 **Demarcation Rule Verified:** Zero Homepage-only demarcation strip appears in the header or footer of `/governance` or any `/governance/wg-*` sub-portal.
 
 ---
@@ -13,16 +13,16 @@
 ## PART 1: Governance Hub (`/governance`)
 
 - **Route:** `/governance`
-- **SEO Title (`59 chars`):** `Governance Charter, 6 Working Groups & 15 Original FAQs`
-- **Meta Description (`154 chars`):** `Inspect NigeriaStack's Four-Wall Anti-Capture Firewall, Five Public Safeguards, 6 autonomous Working Group portals, and 15 Nigerian civic FAQs.`
+- **SEO Title (`53 chars`):** `Governance Charter, Working Groups & Public FAQs`
+- **Meta Description (`155 chars`):** `Inspect NigeriaStack's Four-Wall Anti-Capture Firewall, Five Public Safeguards, autonomous Working Group portals, and Nigerian civic & technical FAQs.`
 - **Canonical URL:** `https://nigeriastack.org/governance`
-- **Schema.org JSON-LD:** `WebPage` + `FAQPage` (exact 1:1 match with visible `NS-FAQ-01` through `NS-FAQ-15` Q&As below).
+- **Schema.org JSON-LD:** `WebPage` + `FAQPage` (exact 1:1 match with visible FAQs below; expandable as new Working Group Q&As are ratified).
 
-# Independent Stewardship, Anti-Capture Firewall and 15 Whole-of-Society FAQs
+# Independent Stewardship, Anti-Capture Firewall and Public FAQs
 
 Open technical infrastructure only lasts when no single ministry, vendor, or donor can quietly capture the rules. NigeriaStack operates as an independent public-domain specification and conformance commons attributed to [Digital Economic Development Initiative | DIGITECO](https://digiteco.org). Every standard publishes under [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/), every reference toolkit ships under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), and every specification change passes through public Working Groups with recorded conflict-of-interest disclosure.
 
-**In-Page Navigation:** [Charter & Four-Wall Firewall](#charter) · [Five Public Safeguards](#safeguards) · [6 Working Group Portals](#working-groups) · [15 Whole-of-Society FAQs](#faqs) · [Accessibility & 5 Languages](#accessibility)
+**In-Page Navigation:** [Charter & Four-Wall Firewall](#charter) · [Five Public Safeguards](#safeguards) · [Working Group Portals](#working-groups) · [Frequently Asked Questions](#faqs) · [Accessibility & 5 Languages](#accessibility)
 
 ---
 
@@ -59,9 +59,9 @@ Pick the topic group matching your question, RFC clause, or sector evidence. Eve
 
 ---
 
-### Section 4: Restored Original 15 Whole-of-Society FAQs {#faqs}
+### Section 4: Frequently Asked Questions {#faqs}
 
-*Exact canonical restoration of `NS-FAQ-01` through `NS-FAQ-15` (`audited-faq-nigeriastack-15.json`), grouped into three civic themes with active links:*
+*Living public FAQ maintained openly alongside Working Group guidance—seeded from NigeriaStack's canonical whole-of-society baseline (`NS-FAQ-01` through `NS-FAQ-15`) and expanded as new sector, state, or council questions are ratified:*
 
 #### Theme A — Institutional Boundaries, Base Registries & Open Safeguards
 

@@ -34,7 +34,7 @@
 | :--- | :--- | :--- | :--- |
 | [7 Core Protocol Guides](/protocols) | [32-Industry Capability Ledger](/sectors) | [Institutional Charter](/governance#charter) | [GitHub Organization](https://github.com/nigeriastack) |
 | [14 LGA Municipal Modules](/protocols/lga-governance-stack) | [36 States & FCT Atlas](/atlas/states) | [6 Working Group Portals](/governance#working-groups) | [CC0-1.0 Public Domain](https://creativecommons.org/publicdomain/zero/1.0/) & [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
-| [14 Normative Core RFCs](/rfcs) | [774 LGAs & Area Councils](/atlas/lga-774) | [15 Whole-of-Society FAQs](/governance#faqs) | [Accessibility & 5 Languages](/governance#accessibility) |
+| [14 Normative Core RFCs](/rfcs) | [774 LGAs & Area Councils](/atlas/lga-774) | [Frequently Asked Questions](/governance#faqs) | [Accessibility & 5 Languages](/governance#accessibility) |
 | [Browser Conformance Testbed](/conformance) | [Primary Evidence Sources](/sectors#methodology) | [Submit a Public Proposal](/governance/wg-01) | [Search Registry](/search) |
 
 - **Homepage-Only Footer Demarcation Strip (`data-slot-id="home-footer-demarcation"` — RENDERED EXCLUSIVELY ON `/` FOOTER; OMITTED ON ALL OTHER `894` ROUTES):**
@@ -66,7 +66,7 @@ NigeriaStack publishes free, public-domain technical rules ([CC0-1.0](https://cr
 | Whole-of-Economy Coverage | `32` Nigerian Industries (corroborated across primary statutory sources) | [Inspect 32-Industry Ledger](/sectors) |
 | Normative Specifications | `14` Core RFCs (`NS-RFC-001` to `NS-RFC-014`, [GitHub Specifications](https://github.com/nigeriastack/protocol-specifications)) | [Read 14 Core RFCs](/rfcs) |
 | Sub-National Scope | `36` States, the FCT, and `774` Constitutional LGAs & Area Councils | [Explore State & LGA Atlas](/atlas) |
-| Multi-Stakeholder Governance | `6` Autonomous Working Groups (`WG-01` to `WG-06`) & `15` Original FAQs | [Open Governance & 6 Working Groups](/governance) |
+| Multi-Stakeholder Governance | `6` Autonomous Working Groups (`WG-01` to `WG-06`) & Public FAQs | [Open Governance & Working Groups](/governance) |
 
 **Immediate Operational Action:** [Test an integration payload free in your browser](/conformance)
 
@@ -91,8 +91,8 @@ Audit domestic capability gaps, check state and local council coverage, and revi
   See which Nigerian statutory agencies and private platforms already operate in your sector, where data handoffs break down, and which open protocols close each gap ([Industry Capability Ledger repo](https://github.com/nigeriastack/industry-capability-ledger)).
 - **[Explore the 36-State & 774-LGA Readiness Atlas](/atlas)**  
   Look up any state, FCT Area Council, or Local Government Area. Every profile separates verified constitutional identity from unassessed live deployment telemetry, with zero invented rankings ([Sub-National Atlas repo](https://github.com/nigeriastack/subnational-readiness-atlas)).
-- **[Review the Charter, 6 Working Groups & 15 FAQs](/governance)**  
-  Check the Four-Wall Anti-Capture Firewall, read published meeting decision minutes, file a conflict-of-interest-declared proposal in any Working Group portal, or browse the 15 whole-of-society FAQs.
+- **[Review the Charter, Working Groups & Public FAQs](/governance)**  
+  Check the Four-Wall Anti-Capture Firewall, read published meeting decision minutes, file a conflict-of-interest-declared proposal in any Working Group portal, or browse the Frequently Asked Questions.
 
 ---
 
@@ -137,7 +137,7 @@ Every specification satisfies five public safeguards. Citizens hold a hard right
 | **04 / Govern** | Six topic Working Groups (`WG-01..WG-06`) accept public proposals, corrections, and concerns with mandatory conflict-of-interest disclosure under [DIGITECO](https://digiteco.org) neutral stewardship. |
 | **05 / Fork** | Any federal agency, state government, local council, or private engineering team can self-host every schema and verifier from [github.com/nigeriastack](https://github.com/nigeriastack) with zero central permission. |
 
-- **Next Actions:** [Read the Charter, 6 Working Groups & 15 Original FAQs](/governance) · [Inspect Open Source Code on GitHub](https://github.com/nigeriastack)
+- **Next Actions:** [Read the Charter, Working Groups & Public FAQs](/governance) · [Inspect Open Source Code on GitHub](https://github.com/nigeriastack)
 
 ---
 
@@ -168,7 +168,7 @@ Look up a protocol by name, enter a specification number like `NS-RFC-005`, sear
 - `Protocols & LGA Modules (22)`
 - `Core RFCs (14)`
 - `State & LGA Atlas (811)`
-- `Governance, WGs & 15 FAQs (7)`
+- `Governance, Working Groups & FAQs (7)`
 
 **Intent Filter Chips (URL-persisted `?intent=`):**
 - `All Intents`
@@ -189,7 +189,7 @@ Look up a protocol by name, enter a specification number like `NS-RFC-005`, sear
 - **Zero-Results Recovery Copy:**  
   `No verified records matched "{query}" under the current filters. Clear your filters to search all 895 routes, or open a collection directly:`
   - **Reset Button:** `Reset Search & Filters`
-  - **Direct Browse Links:** [32 Industries](/sectors) · [7 Core Protocols](/protocols) · [14 LGA Modules](/protocols/lga-governance-stack) · [14 Core RFCs](/rfcs) · [36 States & 774 LGAs](/atlas) · [6 Working Groups & 15 FAQs](/governance)
+  - **Direct Browse Links:** [32 Industries](/sectors) · [7 Core Protocols](/protocols) · [14 LGA Modules](/protocols/lga-governance-stack) · [14 Core RFCs](/rfcs) · [36 States & 774 LGAs](/atlas) · [Working Groups & Public FAQs](/governance)
 
 **Authority Ranking Note (Left Rail):**  
-Search results follow NigeriaStack's public precedence order: `1. Normative Core RFCs` -> `2. Protocol & LGA Guides` -> `3. 32-Industry Capability Profiles` -> `4. State & 774 LGA Atlas Nodes` -> `5. Working Groups & 15 Original FAQs`.
+Search results follow NigeriaStack's public precedence order: `1. Normative Core RFCs` -> `2. Protocol & LGA Guides` -> `3. 32-Industry Capability Profiles` -> `4. State & 774 LGA Atlas Nodes` -> `5. Working Groups & Public FAQs`.
