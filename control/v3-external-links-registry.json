@@ -69,6 +69,17 @@
     "NBS": "https://www.nigerianstat.gov.ng/",
     "NBS-LGA-META": "https://microdata.nigerianstat.gov.ng/index.php/catalog/82/variable/F93/V3866?name=lga",
     "INEC-FCT": "https://wp1.inecnigeria.org/remarks-by-the-honourable-chairman-independent-national-electoral-commission-inec-prof-joash-amupitan-san-at-the-first-regular-consultative-meeting-with-media-executives-held-at-the-inec-confer/",
-    "UNODC-CYBER": "https://www.unodc.org/conig/uploads/documents/Cybercrime_Assessment_in_Nigeria_WEB.pdf"
+    "UNODC-CYBER": "https://www.unodc.org/conig/uploads/documents/Cybercrime_Assessment_in_Nigeria_WEB.pdf",
+    "NIHSA": "https://nihsa.gov.ng/",
+    "FMENV": "https://environment.gov.ng/",
+    "NUC": "https://www.nuc.edu.ng/",
+    "NBA": "https://nigerianbar.org.ng/",
+    "FAAN": "https://faan.gov.ng/",
+    "NIS": "https://immigration.gov.ng/",
+    "NCC-COPYRIGHT": "https://copyright.gov.ng/",
+    "NBC": "https://www.nbc.gov.ng/",
+    "NFIU": "https://nfiu.gov.ng/",
+    "NITDA": "https://nitda.gov.ng/",
+    "NASS": "https://nass.gov.ng/"
   }
 }
